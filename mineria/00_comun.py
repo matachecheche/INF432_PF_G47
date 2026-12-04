@@ -218,10 +218,41 @@ def metricas_pronostico(real, pred) -> dict:
     }
 
 
+def _sin_titulo_superior(ruta):
+    """Quita la banda del título superior del PNG.
+
+    Los notebooks titulan cada figura para poder leerlas sueltas, pero el informe y
+    las diapositivas ya ponen su propio epígrafe numerado. Si se dejara el título
+    dentro de la imagen habría dos numeraciones distintas para la misma figura.
+    Se recorta solo la primera banda de texto, hasta el primer hueco en blanco.
+    """
+    import numpy as np
+    from PIL import Image
+    img = Image.open(ruta)
+    g = np.array(img.convert("L"))
+    tinta = (g < 200).sum(axis=1)
+    con = np.where(tinta > 2)[0]
+    if len(con) == 0:
+        return
+    top = int(con[0])
+    corte, run = None, 0
+    for y in range(top, min(g.shape[0], int(g.shape[0] * 0.20))):
+        if tinta[y] <= 2:
+            run += 1
+            if run >= 6:
+                corte = y - run + 1
+                break
+        else:
+            run = 0
+    if corte and corte > top:
+        img.crop((0, corte, img.width, img.height)).save(ruta)
+
+
 def guardar_fig(nombre: str, fig=None):
     f = fig or plt.gcf()
     ruta = FIG / nombre
     f.savefig(ruta, bbox_inches="tight", facecolor="white")
+    _sin_titulo_superior(ruta)
     print(f"[figura] {ruta.relative_to(RAIZ)}")
     return ruta
 
