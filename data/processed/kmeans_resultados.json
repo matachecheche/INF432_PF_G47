@@ -1,0 +1,133 @@
+{
+  "codigo_corrida": "KMEANS_PROD_v1_G47",
+  "k": 4,
+  "n_productos": 207,
+  "variables": [
+    "log_unidades",
+    "margen_pct",
+    "regularidad",
+    "cv_demanda",
+    "log_precio"
+  ],
+  "tabla_k": [
+    {
+      "k": 2,
+      "inercia": 649.2059120845934,
+      "silueta": 0.38167848319526615,
+      "davies_bouldin": 1.006753390052964,
+      "calinski": 121.82234719444914
+    },
+    {
+      "k": 3,
+      "inercia": 398.13616744337554,
+      "silueta": 0.4340766809519156,
+      "davies_bouldin": 0.8615383366479538,
+      "calinski": 163.16053710446818
+    },
+    {
+      "k": 4,
+      "inercia": 269.9278262176921,
+      "silueta": 0.43962363790904113,
+      "davies_bouldin": 0.8603577893170112,
+      "calinski": 191.79157808472127
+    },
+    {
+      "k": 5,
+      "inercia": 221.1934707543768,
+      "silueta": 0.43248436401562473,
+      "davies_bouldin": 0.7468666299721001,
+      "calinski": 185.79766205007112
+    },
+    {
+      "k": 6,
+      "inercia": 184.83570474706335,
+      "silueta": 0.47061873356263234,
+      "davies_bouldin": 0.7288630149850014,
+      "calinski": 184.9026123818269
+    },
+    {
+      "k": 7,
+      "inercia": 152.49359608195556,
+      "silueta": 0.47226183028696034,
+      "davies_bouldin": 0.8108638168053474,
+      "calinski": 192.9056752966321
+    },
+    {
+      "k": 8,
+      "inercia": 132.31452344819834,
+      "silueta": 0.48249564150689345,
+      "davies_bouldin": 0.7443829791666353,
+      "calinski": 193.9474056129125
+    }
+  ],
+  "silueta": 0.43962363790904113,
+  "ari_medio": 1.0,
+  "perfiles": [
+    {
+      "cluster": 0,
+      "productos": 41,
+      "unidades_12m": 17.22,
+      "venta_neta_12m": 4209.055,
+      "margen_pct": 0.199,
+      "regularidad": 0.043,
+      "cv_demanda": 5.488,
+      "precio_promedio": 280.273,
+      "stock_actual": 263.171,
+      "silueta": 0.329
+    },
+    {
+      "cluster": 1,
+      "productos": 64,
+      "unidades_12m": 371.984,
+      "venta_neta_12m": 81830.575,
+      "margen_pct": 0.128,
+      "regularidad": 0.188,
+      "cv_demanda": 2.468,
+      "precio_promedio": 270.054,
+      "stock_actual": 348.781,
+      "silueta": 0.421
+    },
+    {
+      "cluster": 2,
+      "productos": 66,
+      "unidades_12m": 836.788,
+      "venta_neta_12m": 647742.058,
+      "margen_pct": 0.075,
+      "regularidad": 0.875,
+      "cv_demanda": 1.628,
+      "precio_promedio": 839.867,
+      "stock_actual": 162.515,
+      "silueta": 0.46
+    },
+    {
+      "cluster": 3,
+      "productos": 36,
+      "unidades_12m": 2133.639,
+      "venta_neta_12m": 49209.963,
+      "margen_pct": 0.507,
+      "regularidad": 0.986,
+      "cv_demanda": 0.931,
+      "precio_promedio": 29.766,
+      "stock_actual": 288.556,
+      "silueta": 0.562
+    }
+  ],
+  "etiquetas": {
+    "3": "A · Rotacion continua alto margen",
+    "2": "B · Alto valor demanda continua",
+    "1": "C · Rotacion media intermitente",
+    "0": "D · Cola larga bajo pedido"
+  },
+  "politicas": {
+    "3": "Revision semanal, stock de seguridad alto, no perder venta",
+    "2": "Revision continua, proteger quiebre, compra por pronostico",
+    "1": "Revision quincenal, lote minimo, vigilar exceso",
+    "0": "Comprar contra pedido, no inmovilizar capital"
+  },
+  "riesgos": {
+    "Exceso de stock": 72,
+    "Cobertura adecuada": 64,
+    "Quiebre inminente": 53,
+    "Reponer pronto": 18
+  }
+}

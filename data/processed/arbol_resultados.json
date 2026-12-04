@@ -1,0 +1,151 @@
+{
+  "codigo_corrida": "ARBOL_RECOMPRA_v1_G47",
+  "n_clientes": 5909,
+  "positivos": 1232,
+  "tasa_positiva": 0.20849551531562024,
+  "variables": [
+    "recencia_dias",
+    "frecuencia",
+    "monto",
+    "ticket_promedio",
+    "tenure_dias",
+    "categorias",
+    "unidades",
+    "lineas",
+    "margen_pct",
+    "pct_descuento",
+    "es_tienda"
+  ],
+  "mejores_parametros": {
+    "criterion": "entropy",
+    "max_depth": 6,
+    "min_samples_leaf": 50
+  },
+  "auc_cv": 0.7409682067980204,
+  "metricas_test": {
+    "auc_roc": 0.7768151258885401,
+    "auc_pr": 0.5201780495565115,
+    "exactitud": 0.7501410039481106,
+    "precision": 0.4337568058076225,
+    "recall": 0.6459459459459459,
+    "f1": 0.5190010857763301,
+    "baseline_mayoritaria": 0.7913141567963903
+  },
+  "matriz_confusion": [
+    [
+      1091,
+      312
+    ],
+    [
+      131,
+      239
+    ]
+  ],
+  "importancias": {
+    "margen_pct": 0.35108333140780223,
+    "ticket_promedio": 0.2788417289596308,
+    "recencia_dias": 0.20289698183203056,
+    "tenure_dias": 0.1459570196788509,
+    "monto": 0.021220938121685535,
+    "frecuencia": 0.0,
+    "categorias": 0.0,
+    "unidades": 0.0,
+    "lineas": 0.0,
+    "pct_descuento": 0.0,
+    "es_tienda": 0.0
+  },
+  "lift_top30": 2.1477782867613375,
+  "captura_top30": 0.6432432432432432,
+  "lift_deciles": [
+    {
+      "decil": 1,
+      "clientes": 178,
+      "recompradores": 116,
+      "prob_media": 0.8996279166143673,
+      "tasa_recompra": 0.651685393258427,
+      "lift": 3.1228059520194353,
+      "captura_acumulada": 0.31351351351351353
+    },
+    {
+      "decil": 2,
+      "clientes": 177,
+      "recompradores": 73,
+      "prob_media": 0.6295411383323952,
+      "tasa_recompra": 0.4124293785310734,
+      "lift": 1.9763169949610626,
+      "captura_acumulada": 0.5108108108108108
+    },
+    {
+      "decil": 3,
+      "clientes": 177,
+      "recompradores": 49,
+      "prob_media": 0.5936527881655502,
+      "tasa_recompra": 0.2768361581920904,
+      "lift": 1.3265689418231792,
+      "captura_acumulada": 0.6432432432432432
+    },
+    {
+      "decil": 4,
+      "clientes": 177,
+      "recompradores": 21,
+      "prob_media": 0.46454140503327446,
+      "tasa_recompra": 0.11864406779661017,
+      "lift": 0.5685295464956482,
+      "captura_acumulada": 0.7
+    },
+    {
+      "decil": 5,
+      "clientes": 178,
+      "recompradores": 35,
+      "prob_media": 0.4276840719485775,
+      "tasa_recompra": 0.19662921348314608,
+      "lift": 0.9422259337989676,
+      "captura_acumulada": 0.7945945945945946
+    },
+    {
+      "decil": 6,
+      "clientes": 177,
+      "recompradores": 25,
+      "prob_media": 0.4094529139904626,
+      "tasa_recompra": 0.14124293785310735,
+      "lift": 0.6768208886852956,
+      "captura_acumulada": 0.8621621621621621
+    },
+    {
+      "decil": 7,
+      "clientes": 177,
+      "recompradores": 17,
+      "prob_media": 0.33326465841436814,
+      "tasa_recompra": 0.096045197740113,
+      "lift": 0.46023820430600093,
+      "captura_acumulada": 0.9081081081081082
+    },
+    {
+      "decil": 8,
+      "clientes": 177,
+      "recompradores": 17,
+      "prob_media": 0.2517792862427038,
+      "tasa_recompra": 0.096045197740113,
+      "lift": 0.46023820430600093,
+      "captura_acumulada": 0.9540540540540541
+    },
+    {
+      "decil": 9,
+      "clientes": 177,
+      "recompradores": 9,
+      "prob_media": 0.20457269766187391,
+      "tasa_recompra": 0.05084745762711865,
+      "lift": 0.2436555199267064,
+      "captura_acumulada": 0.9783783783783784
+    },
+    {
+      "decil": 10,
+      "clientes": 178,
+      "recompradores": 8,
+      "prob_media": 0.12707455411995527,
+      "tasa_recompra": 0.0449438202247191,
+      "lift": 0.2153659277254783,
+      "captura_acumulada": 1.0
+    }
+  ]
+}
