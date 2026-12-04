@@ -1,0 +1,199 @@
+// ============================================================================
+// INF432 · Proyecto final · Grupo 47
+// powerbi/03_medidas_DAX.dax
+//
+// 24 medidas DAX. Crear cada una con: Inicio -> Nueva medida, pegar el bloque.
+// Todas viven en la tabla "_Medidas". Cada medida indica qué decisión apoya.
+// Formato sugerido entre paréntesis después del nombre.
+// ============================================================================
+
+// ---------------------------------------------------------------------------
+// BLOQUE 1 · VENTAS Y MARGEN  (páginas 1, 2 y 5 · decisiones D1, D2, D4)
+// ---------------------------------------------------------------------------
+
+// 1 (USD, 0 decimales)
+Venta Neta = SUM ( fact_venta_detalle[venta_neta] )
+
+// 2 (USD, 0 decimales)
+Margen Bruto = SUM ( fact_venta_detalle[margen_bruto] )
+
+// 3 (porcentaje, 2 decimales)
+Margen % = DIVIDE ( [Margen Bruto], [Venta Neta], 0 )
+
+// 4 (entero)
+Pedidos = DISTINCTCOUNT ( fact_venta_detalle[sales_order_id] )
+
+// 5 (entero)
+Clientes con Compra = DISTINCTCOUNT ( fact_venta_detalle[cliente_key] )
+
+// 6 (entero)
+Unidades = SUM ( fact_venta_detalle[cantidad] )
+
+// 7 (USD, 2 decimales)
+Ticket Promedio = DIVIDE ( [Venta Neta], [Pedidos], 0 )
+
+// 8 (USD, 0 decimales) · variación interanual de la venta, para la página 2
+Venta Año Anterior =
+CALCULATE ( [Venta Neta], SAMEPERIODLASTYEAR ( dim_fecha[fecha] ) )
+
+// 9 (porcentaje, 1 decimal)
+Crecimiento Interanual % =
+DIVIDE ( [Venta Neta] - [Venta Año Anterior], [Venta Año Anterior], BLANK () )
+
+// 10 (USD, 0 decimales) · media móvil de 4 semanas sobre la serie Online
+Venta Media 4 Semanas =
+AVERAGEX (
+    DATESINPERIOD ( dim_fecha[fecha], LASTDATE ( dim_fecha[fecha] ), -28, DAY ),
+    [Venta Neta]
+)
+
+// ---------------------------------------------------------------------------
+// BLOQUE 2 · PLAN COMERCIAL  (página 5 · decisión D2)
+// ---------------------------------------------------------------------------
+
+// 11 (USD, 0 decimales)
+Meta Ingresos = SUM ( fact_meta_ventas[meta_ingresos] )
+
+// 12 (USD, 0 decimales)
+Presupuesto Marketing = SUM ( fact_meta_ventas[presupuesto_marketing] )
+
+// 13 (porcentaje, 1 decimal) · KPI de la decisión D2
+Cumplimiento Meta % = DIVIDE ( [Venta Neta], [Meta Ingresos], BLANK () )
+
+// 14 (USD, 0 decimales) · positivo = por encima de la meta
+Desvio Meta USD = [Venta Neta] - [Meta Ingresos]
+
+// 15 (texto) · semáforo que se muestra en la tabla de territorios
+Semaforo Meta =
+SWITCH (
+    TRUE (),
+    ISBLANK ( [Meta Ingresos] ), "Sin meta",
+    [Cumplimiento Meta %] >= 1.10, "Sobrecumplido",
+    [Cumplimiento Meta %] >= 1.00, "En meta",
+    [Cumplimiento Meta %] >= 0.90, "En riesgo",
+    "Bajo la meta"
+)
+
+// 16 (entero) · cuántos territorio-mes están bajo la meta en el filtro actual
+Territorios Bajo Meta =
+CALCULATE (
+    COUNTROWS ( VALUES ( fact_meta_ventas[meta_key] ) ),
+    FILTER ( fact_meta_ventas, [Cumplimiento Meta %] < 1 )
+)
+
+// ---------------------------------------------------------------------------
+// BLOQUE 3 · PRONÓSTICO  (página 4 · decisión D1)
+// ---------------------------------------------------------------------------
+
+// 17 (USD, 0 decimales) · pronóstico del modelo elegido en el horizonte futuro
+Pronostico 8 Semanas =
+CALCULATE (
+    SUM ( fact_pronostico[yhat] ),
+    fact_pronostico[tipo] = "FUTURO",
+    fact_pronostico[modelo] = "PROPHET"
+)
+
+// 18 (USD, 0 decimales)
+Pronostico Piso 95 =
+CALCULATE (
+    SUM ( fact_pronostico[yhat_lo95] ),
+    fact_pronostico[tipo] = "FUTURO",
+    fact_pronostico[modelo] = "PROPHET"
+)
+
+// 19 (USD, 0 decimales)
+Pronostico Techo 95 =
+CALCULATE (
+    SUM ( fact_pronostico[yhat_hi95] ),
+    fact_pronostico[tipo] = "FUTURO",
+    fact_pronostico[modelo] = "PROPHET"
+)
+
+// 20 (USD, 0 decimales) · la reserva de reposición rápida que recomienda el informe
+Reserva Reposicion USD = [Pronostico Techo 95] - [Pronostico 8 Semanas]
+
+// 21 (porcentaje, 2 decimales) · MAPE del período de prueba, por modelo
+MAPE Prueba % =
+DIVIDE (
+    CALCULATE ( SUM ( fact_pronostico[error_abs] ), fact_pronostico[tipo] = "PRUEBA" ),
+    CALCULATE ( SUM ( fact_pronostico[y_real] ), fact_pronostico[tipo] = "PRUEBA" ),
+    BLANK ()
+)
+
+// 22 (porcentaje, 1 decimal) · cuántas semanas reales cayeron dentro del intervalo
+Cobertura Intervalo 95 % =
+VAR Semanas = CALCULATETABLE ( fact_pronostico, fact_pronostico[tipo] = "PRUEBA" )
+VAR Dentro =
+    COUNTROWS (
+        FILTER (
+            Semanas,
+            fact_pronostico[y_real] >= fact_pronostico[yhat_lo95]
+                && fact_pronostico[y_real] <= fact_pronostico[yhat_hi95]
+        )
+    )
+RETURN DIVIDE ( Dentro, COUNTROWS ( Semanas ), BLANK () )
+
+// ---------------------------------------------------------------------------
+// BLOQUE 4 · MINERÍA: SEGMENTOS Y RECOMPRA  (página 6 · decisiones D3 y D4)
+// ---------------------------------------------------------------------------
+
+// 23 (entero) · productos con quiebre inminente según el resultado de k-means
+Productos Quiebre Inminente =
+CALCULATE (
+    DISTINCTCOUNT ( fact_segmento_producto[producto_key] ),
+    fact_segmento_producto[cobertura_semanas] < 2
+)
+
+// 24 (entero) · clientes a contactar en el tramo superior de probabilidad
+Clientes Prioridad Alta =
+CALCULATE (
+    DISTINCTCOUNT ( fact_score_cliente[cliente_key] ),
+    fact_score_cliente[prob_recompra] >= 0.60
+)
+
+// ---------------------------------------------------------------------------
+// MEDIDAS AUXILIARES OPCIONALES (no cuentan para el mínimo, ayudan en la defensa)
+// ---------------------------------------------------------------------------
+
+// Probabilidad media de recompra (porcentaje, 1 decimal)
+Prob Recompra Media = AVERAGE ( fact_score_cliente[prob_recompra] )
+
+// Recompra real observada (porcentaje, 1 decimal)
+Tasa Recompra Real = AVERAGE ( fact_score_cliente[clase_real] )
+
+// Lift del filtro actual frente a la base (número, 2 decimales)
+Lift Recompra = DIVIDE ( [Tasa Recompra Real], CALCULATE ( [Tasa Recompra Real], ALL ( fact_score_cliente ) ), BLANK () )
+
+// Cobertura mediana de stock en semanas (número, 1 decimal)
+Cobertura Mediana Semanas = MEDIAN ( fact_segmento_producto[cobertura_semanas] )
+
+// ============================================================================
+// COLUMNAS CALCULADAS (no medidas) · crear con Nueva columna
+// ============================================================================
+
+// En fact_pronostico: separa el modelo elegido del resto para el gráfico
+// Columna calculada en fact_pronostico
+Es Modelo Elegido = IF ( fact_pronostico[modelo] = "PROPHET", "Elegido", "Comparación" )
+
+// En fact_score_cliente: tramo de contacto de la campaña
+// Columna calculada en fact_score_cliente
+Tramo Campaña =
+SWITCH (
+    TRUE (),
+    fact_score_cliente[prob_recompra] >= 0.60, "1 · Contactar ya",
+    fact_score_cliente[prob_recompra] >= 0.40, "2 · Contactar este mes",
+    fact_score_cliente[prob_recompra] >= 0.20, "3 · Nurture",
+    "4 · No contactar"
+)
+
+// En fact_segmento_producto: riesgo de inventario
+// Columna calculada en fact_segmento_producto
+Riesgo Inventario =
+SWITCH (
+    TRUE (),
+    ISBLANK ( fact_segmento_producto[cobertura_semanas] ), "Sin demanda",
+    fact_segmento_producto[cobertura_semanas] < 2, "Quiebre inminente",
+    fact_segmento_producto[cobertura_semanas] < 6, "Reponer pronto",
+    fact_segmento_producto[cobertura_semanas] > 26, "Exceso de stock",
+    "Cobertura adecuada"
+)
