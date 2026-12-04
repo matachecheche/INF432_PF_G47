@@ -1,0 +1,208 @@
+product_number,product_name,categoria,unidades_12m,venta_neta_12m,clase_abc,semanas_activas,cv_demanda,demanda_semanal,stock_actual,cobertura_semanas,etiqueta_segmento,punto_reorden_sugerido,accion_sugerida
+BK-M68B-38,"Mountain-200 Black, 38",Bikes,1548,2497105.1794,A,52,1.5134434836041586,29.76923076923077,188,6.315245478036176,B · Alto valor demanda continua,160,Cobertura adecuada
+BK-M68B-42,"Mountain-200 Black, 42",Bikes,1301,2170013.7950999998,A,52,1.3531911519955877,25.01923076923077,148,5.915449654112221,B · Alto valor demanda continua,151,Reponer en el proximo ciclo
+BK-M68S-38,"Mountain-200 Silver, 38",Bikes,1209,2064568.3809999998,A,52,1.3204954859884304,23.25,137,5.89247311827957,B · Alto valor demanda continua,147,Reponer en el proximo ciclo
+BK-M68B-46,"Mountain-200 Black, 46",Bikes,1099,1889137.5425,A,52,1.224595259882872,21.134615384615383,137,6.482256596906279,B · Alto valor demanda continua,143,Cobertura adecuada
+BK-M68S-42,"Mountain-200 Silver, 42",Bikes,1072,1847732.1397,A,52,1.3372292675577,20.615384615384617,223,10.817164179104477,B · Alto valor demanda continua,142,Cobertura adecuada
+BK-M68S-46,"Mountain-200 Silver, 46",Bikes,1050,1828296.8874,A,52,1.2799787691094173,20.192307692307693,140,6.933333333333333,B · Alto valor demanda continua,141,Cobertura adecuada
+BK-R79Y-48,"Road-350-W Yellow, 48",Bikes,1493,1645180.3481,A,50,1.694768647350621,28.71153846153846,227,7.906229068988614,B · Alto valor demanda continua,158,Cobertura adecuada
+BK-T79U-60,"Touring-1000 Blue, 60",Bikes,1062,1641203.3242000001,A,50,1.7711549372542843,20.423076923076923,129,6.31638418079096,B · Alto valor demanda continua,141,Cobertura adecuada
+BK-R79Y-40,"Road-350-W Yellow, 40",Bikes,1364,1544843.3704000001,A,52,1.6231558967203121,26.23076923076923,185,7.052785923753666,B · Alto valor demanda continua,153,Cobertura adecuada
+BK-T79U-46,"Touring-1000 Blue, 46",Bikes,942,1503030.4945,A,46,1.6718024748214377,18.115384615384617,185,10.212314225053078,B · Alto valor demanda continua,137,Cobertura adecuada
+BK-T79Y-60,"Touring-1000 Yellow, 60",Bikes,1059,1476173.4693,A,49,1.794567502932734,20.365384615384617,151,7.414542020774315,B · Alto valor demanda continua,141,Cobertura adecuada
+BK-T79Y-46,"Touring-1000 Yellow, 46",Bikes,923,1363814.8726000001,A,49,1.6960542781280306,17.75,148,8.338028169014084,B · Alto valor demanda continua,136,Cobertura adecuada
+BK-R89B-44,"Road-250 Black, 44",Bikes,711,1178183.3699999999,A,50,1.651698870809564,13.673076923076923,134,9.80028129395218,B · Alto valor demanda continua,128,Cobertura adecuada
+BK-R89B-48,"Road-250 Black, 48",Bikes,657,1114656.27,A,50,1.5399254121620256,12.634615384615385,165,13.059360730593607,B · Alto valor demanda continua,126,Cobertura adecuada
+BK-R79Y-42,"Road-350-W Yellow, 42",Bikes,869,1043458.0272,A,50,1.4711187092443638,16.71153846153846,148,8.856156501726122,B · Alto valor demanda continua,134,Cobertura adecuada
+BK-T79U-50,"Touring-1000 Blue, 50",Bikes,620,1028964.6120000001,A,49,1.5573334210966874,11.923076923076923,148,12.412903225806451,B · Alto valor demanda continua,124,Cobertura adecuada
+BK-T79Y-50,"Touring-1000 Yellow, 50",Bikes,618,952006.8324000001,A,48,1.5976765185082973,11.884615384615385,137,11.527508090614885,B · Alto valor demanda continua,124,Cobertura adecuada
+BK-R89B-52,"Road-250 Black, 52",Bikes,526,909903.5399999999,A,46,1.5646535718125973,10.115384615384615,188,18.58555133079848,B · Alto valor demanda continua,121,Cobertura adecuada
+BK-R89R-58,"Road-250 Red, 58",Bikes,412,731050.32,A,47,1.4987755116980468,7.923076923076923,227,28.650485436893202,B · Alto valor demanda continua,116,Exceso de stock
+BK-T44U-54,"Touring-2000 Blue, 54",Bikes,952,730025.2323,A,45,1.8448021254233822,18.307692307692307,129,7.046218487394959,B · Alto valor demanda continua,137,Cobertura adecuada
+BK-T79U-54,"Touring-1000 Blue, 54",Bikes,399,722373.21,A,48,1.4035858181782852,7.673076923076923,133,17.333333333333332,B · Alto valor demanda continua,116,Cobertura adecuada
+BK-R89B-58,"Road-250 Black, 58",Bikes,406,716390.22,A,51,1.4667052676981147,7.8076923076923075,148,18.95566502463054,B · Alto valor demanda continua,116,Cobertura adecuada
+BK-R79Y-44,"Road-350-W Yellow, 44",Bikes,513,670530.258,A,51,1.27445305093526,9.865384615384615,133,13.481481481481483,B · Alto valor demanda continua,120,Cobertura adecuada
+BK-T79Y-54,"Touring-1000 Yellow, 54",Bikes,391,662580.7344000001,A,45,1.4438237036317179,7.519230769230769,75,9.974424552429667,B · Alto valor demanda continua,116,Cobertura adecuada
+BK-R64Y-38,"Road-550-W Yellow, 38",Bikes,849,658611.9207,A,51,1.5505096052985972,16.326923076923077,148,9.064782096584217,B · Alto valor demanda continua,133,Cobertura adecuada
+BK-R64Y-48,"Road-550-W Yellow, 48",Bikes,850,654094.1051,A,50,1.5521956897870337,16.346153846153847,134,8.197647058823529,B · Alto valor demanda continua,133,Cobertura adecuada
+BK-T44U-60,"Touring-2000 Blue, 60",Bikes,774,602168.5869999999,A,44,1.88535019888151,14.884615384615385,165,11.085271317829458,B · Alto valor demanda continua,130,Cobertura adecuada
+BK-R64Y-40,"Road-550-W Yellow, 40",Bikes,717,570352.7162,A,51,1.4717579352331027,13.788461538461538,133,9.645746164574616,B · Alto valor demanda continua,128,Cobertura adecuada
+BK-R19B-48,"Road-750 Black, 48",Bikes,1436,539741.8747,A,52,1.4988585856451662,27.615384615384617,155,5.612813370473537,B · Alto valor demanda continua,156,Reponer en el proximo ciclo
+BK-R64Y-42,"Road-550-W Yellow, 42",Bikes,633,530888.162,A,51,1.2744802809030287,12.173076923076923,227,18.647709320695103,B · Alto valor demanda continua,125,Cobertura adecuada
+BK-R19B-52,"Road-750 Black, 52",Bikes,1239,483375.9365,A,52,1.3766643045515112,23.826923076923077,194,8.142050040355125,B · Alto valor demanda continua,148,Cobertura adecuada
+BK-R64Y-44,"Road-550-W Yellow, 44",Bikes,490,423097.024,A,51,1.3291866167592148,9.423076923076923,129,13.689795918367347,B · Alto valor demanda continua,119,Cobertura adecuada
+BK-T44U-46,"Touring-2000 Blue, 46",Bikes,508,416028.2981,A,49,1.7105205860470556,9.76923076923077,133,13.614173228346456,B · Alto valor demanda continua,120,Cobertura adecuada
+FR-M94S-38,"HL Mountain Frame - Silver, 38",Components,453,370871.1,A,11,2.1025851866932905,8.711538461538462,738,84.71523178807946,C · Rotacion media intermitente,518,Exceso de stock
+FR-M94B-42,"HL Mountain Frame - Black, 42",Components,444,359533.44,A,11,2.1236741060529623,8.538461538461538,0,0.0,C · Rotacion media intermitente,18,URGENTE: reponer esta semana
+BK-R19B-58,"Road-750 Black, 58",Bikes,846,345809.596,A,51,1.229622637855257,16.26923076923077,153,9.404255319148936,B · Alto valor demanda continua,133,Cobertura adecuada
+BK-T18Y-44,"Touring-3000 Yellow, 44",Bikes,795,342220.7527,A,34,1.9339441150052699,15.288461538461538,168,10.988679245283018,B · Alto valor demanda continua,131,Cobertura adecuada
+BK-T18Y-62,"Touring-3000 Yellow, 62",Bikes,794,337350.2686,A,37,1.985561574030342,15.26923076923077,163,10.67506297229219,B · Alto valor demanda continua,131,Cobertura adecuada
+BK-T18U-50,"Touring-3000 Blue, 50",Bikes,779,330976.6739,A,34,1.9659103961102404,14.98076923076923,164,10.947368421052632,B · Alto valor demanda continua,130,Cobertura adecuada
+FR-T98Y-54,"HL Touring Frame - Yellow, 54",Components,516,308811.9519,A,11,2.3116653099966507,9.923076923076923,0,0.0,C · Rotacion media intermitente,20,URGENTE: reponer esta semana
+BK-M38S-40,"Mountain-400-W Silver, 40",Bikes,585,308621.8167,A,46,1.6294434435134013,11.25,153,13.6,B · Alto valor demanda continua,123,Cobertura adecuada
+FR-T98U-54,"HL Touring Frame - Blue, 54",Components,485,291788.8509,A,11,2.2150330877855877,9.326923076923077,0,0.0,C · Rotacion media intermitente,19,URGENTE: reponer esta semana
+BK-R19B-44,"Road-750 Black, 44",Bikes,641,284790.726,B,52,0.9733094078110403,12.326923076923077,153,12.41185647425897,B · Alto valor demanda continua,125,Cobertura adecuada
+BK-T18Y-50,"Touring-3000 Yellow, 50",Bikes,653,282376.9497,B,37,1.9157547396003864,12.557692307692308,174,13.85604900459418,B · Alto valor demanda continua,126,Cobertura adecuada
+BK-T18U-54,"Touring-3000 Blue, 54",Bikes,651,279678.5072,B,36,1.9258723715596275,12.51923076923077,163,13.019969278033793,B · Alto valor demanda continua,126,Cobertura adecuada
+BK-T44U-50,"Touring-2000 Blue, 50",Bikes,313,278686.58999999997,B,49,1.4372552509009668,6.019230769230769,227,37.712460063897765,B · Alto valor demanda continua,113,Exceso de stock
+BK-M38S-38,"Mountain-400-W Silver, 38",Bikes,401,230693.102,B,50,1.2528759202643258,7.711538461538462,150,19.45137157107232,B · Alto valor demanda continua,116,Cobertura adecuada
+RA-H123,Hitch Rack - 4-Bike,Accessories,2925,219790.884,B,50,1.8909080582933973,56.25,0,0.0,A · Rotacion continua alto margen,61,URGENTE: reponer esta semana
+BK-M38S-46,"Mountain-400-W Silver, 46",Bikes,381,218113.7873,B,49,1.3431738825708284,7.326923076923077,164,22.383202099737534,B · Alto valor demanda continua,115,Cobertura adecuada
+FR-T98Y-60,"HL Touring Frame - Yellow, 60",Components,358,214910.2262,B,11,2.2830139753324166,6.884615384615385,0,0.0,C · Rotacion media intermitente,14,URGENTE: reponer esta semana
+BK-M38S-42,"Mountain-400-W Silver, 42",Bikes,365,208223.994,B,49,1.3186072451864357,7.019230769230769,154,21.93972602739726,B · Alto valor demanda continua,115,Cobertura adecuada
+BK-T18U-58,"Touring-3000 Blue, 58",Bikes,457,203847.4546,B,37,1.8291018871039315,8.788461538461538,204,23.212253829321664,B · Alto valor demanda continua,118,Cobertura adecuada
+FR-M94B-38,"HL Mountain Frame - Black, 38",Components,250,202440.0,B,11,2.1478350248838125,4.8076923076923075,834,173.472,C · Rotacion media intermitente,510,Exceso de stock
+FR-R72Y-44,"ML Road Frame-W - Yellow, 44",Components,567,202361.166,B,11,2.3115206488057747,10.903846153846153,0,0.0,C · Rotacion media intermitente,22,URGENTE: reponer esta semana
+FR-M94S-46,"HL Mountain Frame - Silver, 46",Components,242,198125.4,B,11,2.123281121246062,4.653846153846154,0,0.0,C · Rotacion media intermitente,10,URGENTE: reponer esta semana
+FR-T98U-60,"HL Touring Frame - Blue, 60",Components,328,195820.07450000002,B,11,2.2590252050384443,6.3076923076923075,0,0.0,C · Rotacion media intermitente,13,URGENTE: reponer esta semana
+BK-T18Y-54,"Touring-3000 Yellow, 54",Bikes,420,187439.6638,B,34,1.8662397804529396,8.076923076923077,162,20.057142857142857,B · Alto valor demanda continua,117,Cobertura adecuada
+FR-M63S-40,"ML Mountain Frame-W - Silver, 40",Components,805,175291.7131,B,11,2.099188509585134,15.48076923076923,0,0.0,C · Rotacion media intermitente,31,URGENTE: reponer esta semana
+FR-R92R-62,"HL Road Frame - Red, 62",Components,181,155460.9,B,8,2.9284367775388556,3.480769230769231,0,0.0,C · Rotacion media intermitente,7,URGENTE: reponer esta semana
+FR-R92B-44,"HL Road Frame - Black, 44",Components,179,153743.1,B,8,2.875493419413874,3.4423076923076925,0,0.0,C · Rotacion media intermitente,7,URGENTE: reponer esta semana
+FR-R92R-44,"HL Road Frame - Red, 44",Components,177,152025.3,B,8,2.8479143331397596,3.4038461538461537,0,0.0,C · Rotacion media intermitente,7,URGENTE: reponer esta semana
+BK-M18S-52,"Mountain-500 Silver, 52",Bikes,473,147055.59720000002,B,37,1.8478503225834353,9.096153846153847,194,21.327695560253698,B · Alto valor demanda continua,119,Cobertura adecuada
+BK-M18B-48,"Mountain-500 Black, 48",Bikes,411,145257.31,B,40,1.7977183489019382,7.903846153846154,164,20.749391727493915,B · Alto valor demanda continua,116,Cobertura adecuada
+VE-C304-S,"Classic Vest, S",Clothing,3905,144548.75149999998,B,49,1.9691092146024651,75.09615384615384,180,2.3969270166453267,A · Rotacion continua alto margen,80,Reponer en el proximo ciclo
+CS-9183,HL Crankset,Components,568,137867.0198,B,11,2.210742474545954,10.923076923076923,923,84.5,C · Rotacion media intermitente,522,Exceso de stock
+BK-M18S-48,"Mountain-500 Silver, 48",Bikes,433,134761.4148,B,38,1.9051789689132421,8.326923076923077,155,18.61431870669746,B · Alto valor demanda continua,117,Cobertura adecuada
+BK-M18S-40,"Mountain-500 Silver, 40",Bikes,414,132885.64800000002,B,35,1.9378755438065642,7.961538461538462,154,19.342995169082126,B · Alto valor demanda continua,116,Cobertura adecuada
+BK-T18U-62,"Touring-3000 Blue, 62",Bikes,272,132728.4687,B,35,1.8999635764128484,5.230769230769231,159,30.397058823529413,B · Alto valor demanda continua,111,Exceso de stock
+SH-W890-S,"Women's Mountain Shorts, S",Clothing,3103,129585.2605,B,49,1.8742090806166087,59.67307692307692,216,3.619722848855946,A · Rotacion continua alto margen,64,Reponer en el proximo ciclo
+BK-M18S-42,"Mountain-500 Silver, 42",Bikes,420,129269.712,B,34,1.8899254113740986,8.076923076923077,164,20.304761904761904,B · Alto valor demanda continua,117,Cobertura adecuada
+BK-M18B-42,"Mountain-500 Black, 42",Bikes,364,128517.62000000001,B,36,1.9109842344450985,7.0,153,21.857142857142858,B · Alto valor demanda continua,114,Cobertura adecuada
+BK-T18U-44,"Touring-3000 Blue, 44",Bikes,272,127686.0567,B,37,1.8927835107453324,5.230769230769231,163,31.16176470588235,B · Alto valor demanda continua,111,Exceso de stock
+FR-R72Y-38,"ML Road Frame-W - Yellow, 38",Components,356,127055.68800000001,B,11,2.1615780242380884,6.846153846153846,796,116.26966292134831,C · Rotacion media intermitente,514,Exceso de stock
+SH-W890-L,"Women's Mountain Shorts, L",Clothing,2999,127003.602,B,51,1.8123743444771456,57.67307692307692,288,4.993664554851618,A · Rotacion continua alto margen,62,Reponer en el proximo ciclo
+FR-R72Y-48,"ML Road Frame-W - Yellow, 48",Components,352,125628.096,B,11,2.1123218172738265,6.769230769230769,0,0.0,C · Rotacion media intermitente,14,URGENTE: reponer esta semana
+FR-M63S-42,"ML Mountain Frame-W - Silver, 42",Components,574,125392.596,B,11,2.0949045731184777,11.038461538461538,0,0.0,C · Rotacion media intermitente,23,URGENTE: reponer esta semana
+BK-T18Y-58,"Touring-3000 Yellow, 58",Bikes,275,124870.694,B,30,2.0273717952181394,5.288461538461538,197,37.25090909090909,B · Alto valor demanda continua,111,Exceso de stock
+BK-M18B-44,"Mountain-500 Black, 44",Bikes,331,119769.782,B,35,1.8512709742751245,6.365384615384615,154,24.193353474320244,B · Alto valor demanda continua,113,Cobertura adecuada
+SJ-0194-X,"Short-Sleeve Classic Jersey, XL",Clothing,3530,119026.0949,B,52,1.8215289865718918,67.88461538461539,72,1.0606232294617564,B · Alto valor demanda continua,72,URGENTE: reponer esta semana
+FR-M94S-42,"HL Mountain Frame - Silver, 42",Components,140,114618.0,B,8,3.3918906186354993,2.6923076923076925,0,0.0,C · Rotacion media intermitente,6,URGENTE: reponer esta semana
+BK-M18S-44,"Mountain-500 Silver, 44",Bikes,356,113811.5856,B,34,1.9599955836343632,6.846153846153846,153,22.348314606741575,B · Alto valor demanda continua,114,Cobertura adecuada
+HL-U509-B,"Sport-100 Helmet, Blue",Accessories,4014,111823.9427,B,52,1.038824317730146,77.1923076923077,216,2.798206278026906,A · Rotacion continua alto margen,82,Reponer en el proximo ciclo
+HL-U509-R,"Sport-100 Helmet, Red",Accessories,3902,111410.5322,B,52,0.9817156843369182,75.03846153846153,288,3.83803177857509,A · Rotacion continua alto margen,80,Reponer en el proximo ciclo
+HL-U509,"Sport-100 Helmet, Black",Accessories,3984,110792.5566,B,52,1.035190732239703,76.61538461538461,324,4.228915662650603,A · Rotacion continua alto margen,81,Reponer en el proximo ciclo
+FR-R38B-52,"LL Road Frame - Black, 52",Components,519,104775.87259999999,B,11,2.2981013175516227,9.98076923076923,0,0.0,C · Rotacion media intermitente,20,URGENTE: reponer esta semana
+HY-1023-70,Hydration Pack - 70 oz.,Accessories,2568,99084.2706,B,52,1.590295968315363,49.38461538461539,108,2.1869158878504673,A · Rotacion continua alto margen,54,Reponer en el proximo ciclo
+LJ-0192-L,"Long-Sleeve Logo Jersey, L",Clothing,2979,95828.6505,B,52,1.8041976256984817,57.28846153846154,216,3.7703927492447127,B · Alto valor demanda continua,62,Reponer en el proximo ciclo
+BK-M18B-40,"Mountain-500 Black, 40",Bikes,260,94390.25200000001,B,35,1.6658036981542312,5.0,150,30.0,B · Alto valor demanda continua,110,Exceso de stock
+BK-M18B-52,"Mountain-500 Black, 52",Bikes,262,93742.264,B,32,1.7095748248954319,5.038461538461538,153,30.36641221374046,B · Alto valor demanda continua,111,Exceso de stock
+FR-M21S-42,"LL Mountain Frame - Silver, 42",Components,582,91914.2207,B,11,2.132547984164899,11.192307692307692,0,0.0,C · Rotacion media intermitente,23,URGENTE: reponer esta semana
+SJ-0194-L,"Short-Sleeve Classic Jersey, L",Clothing,2613,90998.1635,C,52,1.773157188754629,50.25,36,0.7164179104477612,B · Alto valor demanda continua,55,URGENTE: reponer esta semana
+FR-M21B-44,"LL Mountain Frame - Black, 44",Components,562,84142.361,C,11,2.070098401168088,10.807692307692308,0,0.0,C · Rotacion media intermitente,22,URGENTE: reponer esta semana
+VE-C304-M,"Classic Vest, M",Clothing,2047,81373.1862,C,49,1.9438307411702151,39.36538461538461,216,5.487054225696141,A · Rotacion continua alto margen,44,Reponer en el proximo ciclo
+SJ-0194-S,"Short-Sleeve Classic Jersey, S",Clothing,1768,65475.967599999996,C,52,1.6976694473142058,34.0,324,9.529411764705882,B · Alto valor demanda continua,38,Cobertura adecuada
+FR-M21S-40,"LL Mountain Frame - Silver, 40",Components,409,64706.086200000005,C,11,2.2662448905975765,7.865384615384615,682,86.70904645476773,C · Rotacion media intermitente,516,Exceso de stock
+FR-T98U-50,"HL Touring Frame - Blue, 50",Components,106,63848.676,C,8,2.568348940662375,2.0384615384615383,0,0.0,C · Rotacion media intermitente,5,URGENTE: reponer esta semana
+FR-T67Y-62,"LL Touring Frame - Yellow, 62",Components,310,62016.119999999995,C,11,2.262221528206337,5.961538461538462,0,0.0,C · Rotacion media intermitente,12,URGENTE: reponer esta semana
+FR-T98U-46,"HL Touring Frame - Blue, 46",Components,102,61439.292,C,8,2.5797456095165185,1.9615384615384615,0,0.0,C · Rotacion media intermitente,4,URGENTE: reponer esta semana
+LJ-0192-M,"Long-Sleeve Logo Jersey, M",Clothing,1772,61132.3762,C,50,1.6565206131330645,34.07692307692308,180,5.28216704288939,B · Alto valor demanda continua,39,Reponer en el proximo ciclo
+FR-M21S-52,"LL Mountain Frame - Silver, 52",Components,381,60361.83,C,11,2.1941926022579037,7.326923076923077,0,0.0,C · Rotacion media intermitente,15,URGENTE: reponer esta semana
+FR-T67U-50,"LL Touring Frame - Blue, 50",Components,292,58415.183999999994,C,11,2.3814427709508004,5.615384615384615,0,0.0,C · Rotacion media intermitente,12,URGENTE: reponer esta semana
+FR-M21B-42,"LL Mountain Frame - Black, 42",Components,385,57701.49,C,11,2.249639975958389,7.403846153846154,0,0.0,C · Rotacion media intermitente,15,URGENTE: reponer esta semana
+SH-W890-M,"Women's Mountain Shorts, M",Clothing,1081,54746.178,C,50,1.4516140591028157,20.78846153846154,252,12.122109158186863,A · Rotacion continua alto margen,25,Cobertura adecuada
+FR-R38B-58,"LL Road Frame - Black, 58",Components,268,54224.975999999995,C,11,2.237953207994152,5.153846153846154,0,0.0,C · Rotacion media intermitente,11,URGENTE: reponer esta semana
+FR-M21S-44,"LL Mountain Frame - Silver, 44",Components,342,54183.060000000005,C,8,2.464652908908916,6.576923076923077,0,0.0,C · Rotacion media intermitente,14,URGENTE: reponer esta semana
+FR-T67Y-44,"LL Touring Frame - Yellow, 44",Components,269,53698.091199999995,C,11,2.444498277060684,5.173076923076923,0,0.0,C · Rotacion media intermitente,11,URGENTE: reponer esta semana
+FR-M21B-48,"LL Mountain Frame - Black, 48",Components,353,52905.522,C,8,2.4107257417623575,6.788461538461538,0,0.0,C · Rotacion media intermitente,14,URGENTE: reponer esta semana
+TI-M823,HL Mountain Tire,Accessories,1341,46935.0,C,52,0.3016718556046185,25.78846153846154,499,19.34973900074571,A · Rotacion continua alto margen,526,Cobertura adecuada
+FB-9873,Front Brakes,Components,725,46209.710999999996,C,11,2.24381131073896,13.942307692307692,767,55.01241379310345,C · Rotacion media intermitente,528,Exceso de stock
+LJ-0192-X,"Long-Sleeve Logo Jersey, XL",Clothing,1250,45357.2068,C,52,1.5374675995310738,24.03846153846154,252,10.4832,B · Alto valor demanda continua,29,Cobertura adecuada
+FE-6654,Fender Set - Mountain,Accessories,2021,44421.58,C,52,0.28944654082076177,38.86538461538461,108,2.7788223651657598,A · Rotacion continua alto margen,43,Reponer en el proximo ciclo
+FR-T98Y-46,"HL Touring Frame - Yellow, 46",Components,73,43971.258,C,7,3.055744110920559,1.4038461538461537,0,0.0,C · Rotacion media intermitente,3,URGENTE: reponer esta semana
+FR-T67Y-50,"LL Touring Frame - Yellow, 50",Components,213,42611.076,C,11,2.134462320205931,4.096153846153846,0,0.0,C · Rotacion media intermitente,9,URGENTE: reponer esta semana
+CS-4759,LL Crankset,Components,399,42012.306,C,11,2.2529854818652044,7.673076923076923,885,115.33834586466165,C · Rotacion media intermitente,516,Exceso de stock
+FD-2342,Front Derailleur,Components,759,41519.9918,C,11,2.199870796027067,14.596153846153847,853,58.440052700922266,C · Rotacion media intermitente,530,Exceso de stock
+FR-T98Y-50,"HL Touring Frame - Yellow, 50",Components,67,40357.182,C,7,3.180907294454431,1.2884615384615385,0,0.0,C · Rotacion media intermitente,3,URGENTE: reponer esta semana
+FR-R92R-48,"HL Road Frame - Red, 48",Components,45,38650.5,C,2,5.1527262915173475,0.8653846153846154,0,0.0,D · Cola larga bajo pedido,2,URGENTE: reponer esta semana
+FR-T67U-54,"LL Touring Frame - Blue, 54",Components,192,38409.984,C,11,2.1557116840903716,3.6923076923076925,0,0.0,C · Rotacion media intermitente,8,URGENTE: reponer esta semana
+ST-1401,All-Purpose Bike Stand,Accessories,237,37683.0,C,49,0.5037398287606129,4.5576923076923075,144,31.59493670886076,A · Rotacion continua alto margen,9,Exceso de stock
+BB-9108,HL Bottom Bracket,Components,509,37103.046,C,11,2.220460066207381,9.788461538461538,970,99.09626719056975,C · Rotacion media intermitente,520,Exceso de stock
+GL-H102-M,"Half-Finger Gloves, M",Clothing,2190,36372.0313,C,51,1.7125780914972384,42.11538461538461,0,0.0,A · Rotacion continua alto margen,47,URGENTE: reponer esta semana
+PD-M562,HL Mountain Pedal,Components,733,35524.7085,C,11,2.152411136823281,14.096153846153847,503,35.68349249658936,C · Rotacion media intermitente,529,Exceso de stock
+FR-R92B-48,"HL Road Frame - Black, 48",Components,41,35214.899999999994,C,2,5.062818227196029,0.7884615384615384,0,0.0,D · Cola larga bajo pedido,2,URGENTE: reponer esta semana
+FR-M63S-46,"ML Mountain Frame-W - Silver, 46",Components,157,34297.278,C,8,3.296146155772823,3.019230769230769,0,0.0,C · Rotacion media intermitente,7,URGENTE: reponer esta semana
+TI-M602,ML Mountain Tire,Accessories,1087,32599.129999999997,C,51,0.3262823504390698,20.903846153846153,669,32.00367985280589,A · Rotacion continua alto margen,521,Exceso de stock
+CA-1098,AWC Logo Cap,Clothing,4671,32344.7338,C,52,1.1683224020282026,89.82692307692308,288,3.2061657032755297,A · Rotacion continua alto margen,94,Reponer en el proximo ciclo
+PD-R853,HL Road Pedal,Components,618,30031.092,C,11,2.176291955011461,11.884615384615385,906,76.23300970873787,C · Rotacion media intermitente,524,Exceso de stock
+WB-H098,Water Bottle - 30 oz.,Accessories,6411,27165.0851,C,52,0.7687183626992411,123.28846153846153,252,2.0439868975198876,A · Rotacion continua alto margen,128,Reponer en el proximo ciclo
+GL-H102-S,"Half-Finger Gloves, S",Clothing,1497,26438.5812,C,52,1.4992954519231747,28.78846153846154,324,11.254509018036071,A · Rotacion continua alto margen,33,Cobertura adecuada
+TI-R982,HL Road Tire,Accessories,803,26177.800000000003,C,52,0.27813623962259676,15.442307692307692,527,34.127023661270236,A · Rotacion continua alto margen,516,Exceso de stock
+TI-T723,Touring Tire,Accessories,883,25598.17,C,52,0.38827418338686365,16.98076923076923,482,28.385050962627407,A · Rotacion continua alto margen,517,Exceso de stock
+HB-M763,ML Mountain Handlebars,Components,660,24469.446500000002,C,11,2.2068625993193636,12.692307692307692,850,66.96969696969697,C · Rotacion media intermitente,526,Exceso de stock
+RD-2308,Rear Derailleur,Components,328,23903.328,C,8,2.492198930832379,6.3076923076923075,847,134.28048780487805,C · Rotacion media intermitente,513,Exceso de stock
+PD-R563,ML Road Pedal,Components,605,22538.67,C,11,2.1215919789017006,11.634615384615385,494,42.4595041322314,C · Rotacion media intermitente,524,Exceso de stock
+TI-R628,ML Road Tire,Accessories,892,22291.079999999998,C,52,0.3415606677406677,17.153846153846153,574,33.46188340807175,A · Rotacion continua alto margen,518,Exceso de stock
+TI-R092,LL Road Tire,Accessories,983,21124.67,C,52,0.30689447817745635,18.903846153846153,488,25.814852492370296,A · Rotacion continua alto margen,519,Cobertura adecuada
+SJ-0194-M,"Short-Sleeve Classic Jersey, M",Clothing,384,20732.16,C,52,0.3969872671138769,7.384615384615385,0,0.0,A · Rotacion continua alto margen,12,URGENTE: reponer esta semana
+LJ-0192-S,"Long-Sleeve Logo Jersey, S",Clothing,407,20345.93,C,51,0.47517610951801825,7.826923076923077,144,18.398034398034397,A · Rotacion continua alto margen,12,Cobertura adecuada
+TI-M267,LL Mountain Tire,Accessories,804,20091.96,C,51,0.3625922752362858,15.461538461538462,609,39.38805970149254,A · Rotacion continua alto margen,516,Exceso de stock
+BC-M005,Mountain Bottle Cage,Accessories,1942,19400.58,C,52,0.3019602498418319,37.34615384615385,288,7.711637487126674,A · Rotacion continua alto margen,42,Cobertura adecuada
+HB-R956,HL Road Handlebars,Components,263,18978.606,C,8,2.534882054570492,5.0576923076923075,811,160.34980988593156,C · Rotacion media intermitente,511,Exceso de stock
+PD-R347,LL Road Pedal,Components,777,18876.438000000002,C,11,2.085535030631686,14.942307692307692,498,33.32818532818533,C · Rotacion media intermitente,530,Exceso de stock
+GL-H102-L,"Half-Finger Gloves, L",Clothing,896,17340.2033,C,52,1.2559049825444888,17.23076923076923,36,2.0892857142857144,A · Rotacion continua alto margen,22,Reponer en el proximo ciclo
+FR-R72Y-40,"ML Road Frame-W - Yellow, 40",Components,48,17131.104,C,5,4.257506506838647,0.9230769230769231,0,0.0,D · Cola larga bajo pedido,2,URGENTE: reponer esta semana
+CL-9009,Bike Wash - Dissolver,Accessories,3051,17064.0314,C,52,1.492071672821195,58.67307692307692,36,0.6135693215339233,A · Rotacion continua alto margen,63,URGENTE: reponer esta semana
+SE-M940,HL Mountain Seat/Saddle,Components,486,15349.824,C,11,2.2465523642133864,9.346153846153847,355,37.983539094650205,C · Rotacion media intermitente,519,Exceso de stock
+BC-R205,Road Bottle Cage,Accessories,1691,15202.09,C,52,0.27175575675329616,32.51923076923077,324,9.96333530455352,A · Rotacion continua alto margen,37,Cobertura adecuada
+HB-M918,HL Mountain Handlebars,Components,210,15154.02,C,8,2.5686383866290923,4.038461538461538,840,208.0,C · Rotacion media intermitente,509,Exceso de stock
+RB-9231,Rear Brakes,Components,230,14697.0,C,8,2.9458903179468625,4.423076923076923,723,163.4608695652174,C · Rotacion media intermitente,509,Exceso de stock
+TT-M928,Mountain Tire Tube,Accessories,2926,14600.74,C,52,0.282974350487377,56.26923076923077,529,9.40123034859877,A · Rotacion continua alto margen,557,Cobertura adecuada
+SO-R809-L,"Racing Socks, L",Clothing,2287,12782.616899999999,C,50,1.8479285730160868,43.98076923076923,288,6.54831657192829,A · Rotacion continua alto margen,48,Cobertura adecuada
+SE-T924,HL Touring Seat/Saddle,Components,397,12538.848,C,11,2.3130324203798636,7.634615384615385,989,129.54156171284635,C · Rotacion media intermitente,516,Exceso de stock
+VE-C304-L,"Classic Vest, L",Clothing,199,12331.7,C,50,0.5848056955802459,3.826923076923077,252,65.84924623115577,A · Rotacion continua alto margen,8,Exceso de stock
+FR-R38B-44,"LL Road Frame - Black, 44",Components,59,11937.588,C,7,3.7879565957696566,1.1346153846153846,0,0.0,C · Rotacion media intermitente,3,URGENTE: reponer esta semana
+PD-M340,ML Mountain Pedal,Components,312,11623.248,C,8,2.4876601775647322,6.0,507,84.5,C · Rotacion media intermitente,512,Exceso de stock
+BB-7421,LL Bottom Bracket,Components,350,11337.9,C,8,2.516549528344603,6.730769230769231,814,120.93714285714286,C · Rotacion media intermitente,514,Exceso de stock
+SE-M798,ML Mountain Seat/Saddle,Components,481,11267.357,C,11,2.200286566519526,9.25,422,45.62162162162162,C · Rotacion media intermitente,519,Exceso de stock
+HB-T928,HL Touring Handlebars,Components,194,10658.748,C,8,2.7356150992456363,3.730769230769231,792,212.28865979381442,C · Rotacion media intermitente,508,Exceso de stock
+HB-M243,LL Mountain Handlebars,Components,401,10628.7227,C,11,2.320753993327357,7.711538461538462,859,111.39152119700748,C · Rotacion media intermitente,516,Exceso de stock
+PD-M282,LL Mountain Pedal,Components,409,9936.246000000001,C,8,2.5522464168261227,7.865384615384615,512,65.09535452322739,C · Rotacion media intermitente,516,Exceso de stock
+FR-R38B-60,"LL Road Frame - Black, 60",Components,44,8902.608,C,2,5.182615568632444,0.8461538461538461,0,0.0,D · Cola larga bajo pedido,2,URGENTE: reponer esta semana
+CH-0234,Chain,Components,734,8891.9502,C,11,2.2885310334390847,14.115384615384615,589,41.72752043596731,C · Rotacion media intermitente,529,Exceso de stock
+TT-R982,Road Tire Tube,Accessories,2222,8865.78,C,52,0.2606021866137301,42.73076923076923,505,11.818181818181817,A · Rotacion continua alto margen,543,Cobertura adecuada
+SO-R809-M,"Racing Socks, M",Clothing,1440,8752.8366,C,50,1.7634089632382914,27.692307692307693,252,9.1,A · Rotacion continua alto margen,32,Cobertura adecuada
+CS-6583,ML Crankset,Components,52,8002.488,C,2,5.05266382858645,1.0,905,905.0,D · Cola larga bajo pedido,502,Exceso de stock
+PK-7098,Patch Kit/8 Patches,Accessories,3615,7737.0416000000005,C,52,0.39792713853116785,69.51923076923077,180,2.589211618257261,A · Rotacion continua alto margen,74,Reponer en el proximo ciclo
+TT-T092,Touring Tire Tube,Accessories,1403,7000.97,C,52,0.3383803651228234,26.98076923076923,502,18.60584461867427,A · Rotacion continua alto margen,527,Cobertura adecuada
+PD-T852,Touring Pedal,Components,128,6220.032,C,7,3.475624150464794,2.4615384615384617,885,359.53125,C · Rotacion media intermitente,505,Exceso de stock
+FR-T67Y-58,"LL Touring Frame - Yellow, 58",Components,31,6201.611999999999,C,2,5.369176753205435,0.5961538461538461,0,0.0,D · Cola larga bajo pedido,2,URGENTE: reponer esta semana
+BK-R50R-60,"Road-650 Red, 60",Bikes,11,6201.2808,C,4,4.008660208634195,0.21153846153846154,185,874.5454545454545,D · Cola larga bajo pedido,101,Exceso de stock
+FR-M21S-48,"LL Mountain Frame - Silver, 48",Components,37,5861.91,C,2,5.141891630751097,0.7115384615384616,0,0.0,D · Cola larga bajo pedido,2,URGENTE: reponer esta semana
+BK-R50R-44,"Road-650 Red, 44",Bikes,10,5637.528,C,4,3.572882617170403,0.19230769230769232,137,712.4,D · Cola larga bajo pedido,101,Exceso de stock
+BK-R89R-48,"Road-250 Red, 48",Bikes,3,5277.636,C,1,7.211102550927978,0.057692307692307696,185,3206.6666666666665,D · Cola larga bajo pedido,101,Exceso de stock
+SE-M236,LL Mountain Seat/Saddle,Components,304,4937.2611,C,8,2.4915737089257344,5.846153846153846,809,138.38157894736844,C · Rotacion media intermitente,512,Exceso de stock
+FR-T67U-44,"LL Touring Frame - Blue, 44",Components,23,4601.196,C,2,5.093251764487427,0.4423076923076923,0,0.0,D · Cola larga bajo pedido,1,URGENTE: reponer esta semana
+BK-R50R-62,"Road-650 Red, 62",Bikes,8,4510.0224,C,4,3.7272183814132887,0.15384615384615385,148,962.0,D · Cola larga bajo pedido,101,Exceso de stock
+SE-R995,HL Road Seat/Saddle,Components,109,3442.656,C,5,4.330585449631085,2.0961538461538463,467,222.78899082568807,C · Rotacion media intermitente,505,Exceso de stock
+BK-R50B-58,"Road-650 Black, 58",Bikes,6,3382.5168,C,5,3.280629091060961,0.11538461538461539,134,1161.3333333333333,D · Cola larga bajo pedido,101,Exceso de stock
+BK-R50B-52,"Road-650 Black, 52",Bikes,5,2818.764,C,3,4.7232424887828,0.09615384615384616,227,2360.7999999999997,D · Cola larga bajo pedido,101,Exceso de stock
+FR-T67U-62,"LL Touring Frame - Blue, 62",Components,14,2800.728,C,2,5.25873194835807,0.2692307692307692,0,0.0,D · Cola larga bajo pedido,1,URGENTE: reponer esta semana
+HB-R504,LL Road Handlebars,Components,79,2111.196,C,2,5.119380323160588,1.5192307692307692,831,546.9873417721519,D · Cola larga bajo pedido,504,Exceso de stock
+FR-M21B-52,"LL Mountain Frame - Black, 52",Components,13,1948.362,C,1,7.211102550927978,0.25,0,0.0,D · Cola larga bajo pedido,1,URGENTE: reponer esta semana
+SE-T762,ML Touring Seat/Saddle,Components,70,1643.88,C,7,3.0108035431077322,1.3461538461538463,402,298.62857142857143,C · Rotacion media intermitente,503,Exceso de stock
+FR-M63S-38,"ML Mountain Frame-W - Silver, 38",Components,6,1310.724,C,1,7.211102550927978,0.11538461538461539,826,7158.666666666666,D · Cola larga bajo pedido,501,Exceso de stock
+HB-T721,LL Touring Handlebars,Components,47,1299.738,C,2,5.10668543117633,0.9038461538461539,802,887.3191489361702,D · Cola larga bajo pedido,502,Exceso de stock
+SE-T312,LL Touring Seat/Saddle,Components,74,1204.128,C,2,5.237044177697907,1.4230769230769231,801,562.8648648648649,D · Cola larga bajo pedido,503,Exceso de stock
+BK-R50R-48,"Road-650 Red, 48",Bikes,2,1127.5056,C,2,5.048781642974013,0.038461538461538464,223,5798.0,D · Cola larga bajo pedido,101,Exceso de stock
+FR-M21B-40,"LL Mountain Frame - Black, 40",Components,7,1049.118,C,1,7.211102550927979,0.1346153846153846,719,5341.142857142858,D · Cola larga bajo pedido,501,Exceso de stock
+FR-T67U-58,"LL Touring Frame - Blue, 58",Components,4,800.208,C,1,7.211102550927977,0.07692307692307693,0,0.0,D · Cola larga bajo pedido,1,URGENTE: reponer esta semana
+TG-W091-S,"Women's Tights, S",Clothing,16,779.896,C,4,3.6712315612707664,0.3076923076923077,324,1053.0,D · Cola larga bajo pedido,5,Exceso de stock
+RW-M762,ML Mountain Rear Wheel,Components,4,698.634,C,1,7.211102550927977,0.07692307692307693,812,10556.0,D · Cola larga bajo pedido,501,Exceso de stock
+SB-M891-M,"Men's Bib-Shorts, M",Clothing,10,584.935,C,4,3.718317139909017,0.19230769230769232,108,561.6,D · Cola larga bajo pedido,5,Exceso de stock
+BK-R50B-48,"Road-650 Black, 48",Bikes,1,563.7528,C,1,7.211102550927977,0.019230769230769232,133,6916.0,D · Cola larga bajo pedido,101,Exceso de stock
+TG-W091-L,"Women's Tights, L",Clothing,11,536.1785,C,4,3.8978198411233844,0.21153846153846154,36,170.1818181818182,D · Cola larga bajo pedido,5,Exceso de stock
+FR-R38R-48,"LL Road Frame - Red, 48",Components,2,499.0856,C,2,5.048781642974013,0.038461538461538464,0,0.0,D · Cola larga bajo pedido,1,URGENTE: reponer esta semana
+FR-R38R-60,"LL Road Frame - Red, 60",Components,2,499.0856,C,1,7.211102550927977,0.038461538461538464,0,0.0,D · Cola larga bajo pedido,1,URGENTE: reponer esta semana
+FR-R38R-62,"LL Road Frame - Red, 62",Components,2,499.0856,C,2,5.048781642974013,0.038461538461538464,0,0.0,D · Cola larga bajo pedido,1,URGENTE: reponer esta semana
+FW-R762,ML Road Front Wheel,Components,2,367.6098,C,1,7.211102550927977,0.038461538461538464,793,20618.0,D · Cola larga bajo pedido,501,Exceso de stock
+GL-F110-L,"Full-Finger Gloves, L",Clothing,13,321.0155,C,3,4.401425793945394,0.25,144,576.0,D · Cola larga bajo pedido,5,Exceso de stock
+FR-M63B-48,"ML Mountain Frame - Black, 48",Components,1,258.0824,C,1,7.211102550927977,0.019230769230769232,0,0.0,D · Cola larga bajo pedido,1,URGENTE: reponer esta semana
+GL-F110-M,"Full-Finger Gloves, M",Clothing,9,222.2415,C,4,3.917201635307812,0.17307692307692307,108,624.0,D · Cola larga bajo pedido,5,Exceso de stock
+GL-F110-S,"Full-Finger Gloves, S",Clothing,7,172.8545,C,4,3.900113377036814,0.1346153846153846,72,534.8571428571429,D · Cola larga bajo pedido,5,Exceso de stock
+RW-R623,LL Road Rear Wheel,Components,2,166.5962,C,2,5.048781642974013,0.038461538461538464,799,20774.0,D · Cola larga bajo pedido,501,Exceso de stock
+SE-R581,LL Road Seat/Saddle,Components,9,146.44799999999998,C,1,7.211102550927978,0.17307692307692307,906,5234.666666666667,D · Cola larga bajo pedido,501,Exceso de stock
+SB-M891-S,"Men's Bib-Shorts, S",Clothing,2,116.987,C,1,7.211102550927977,0.038461538461538464,72,1872.0,D · Cola larga bajo pedido,5,Exceso de stock
+SH-M897-M,"Men's Sports Shorts, M",Clothing,2,77.987,C,1,7.211102550927977,0.038461538461538464,108,2808.0,D · Cola larga bajo pedido,5,Exceso de stock
+LO-C100,Cable Lock,Accessories,1,15.0,C,1,7.211102550927977,0.019230769230769232,252,13104.0,D · Cola larga bajo pedido,5,Exceso de stock

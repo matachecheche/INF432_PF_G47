@@ -1,0 +1,8 @@
+consulta,tecnica,filas,resultado_principal
+C1,ROLLUP zona/territorio/categoría,54,"Total del período: 50,003,347.67 USD; margen 12.59 %"
+C2,LAG 1/52 + media móvil 4 + acumulado,155,"Última semana 2025-05-19: 478,327 USD · YoY +292.9 % · media móvil 4 455,715"
+C3,RANK / DENSE_RANK / NTILE / Pareto,30,"Top 30 concentra 81.1 % del margen; nº1 Mountain-200 Black, 38 (562,167 USD)"
+C4,Cohortes + NTILE + ventana acumulada,10,Decil 1 recompra 63.3 % vs decil 10 26.3 %
+C5,ABC con ventana + unión con k-means,207,42 productos clase A; 53 con quiebre inminente
+C6,CUBE + GROUPING_ID,108,8 combinaciones de agregación
+C7,Ventanas de error sobre los resultados de minería,4,Mejor modelo: PROPHET · MAPE 8.21 %
