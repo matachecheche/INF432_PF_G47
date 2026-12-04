@@ -137,6 +137,14 @@ def tabla(encabezados, filas, titulo=None, anchos=None, fs=8.5):
         for row in t.rows:
             for i, w in enumerate(anchos):
                 row.cells[i].width = Cm(w)
+    # Ninguna fila se parte entre páginas y el encabezado se repite si la tabla
+    # continúa en la página siguiente (si no, el encabezado quedaba cortado).
+    for row in t.rows:
+        trPr = row._tr.get_or_add_trPr()
+        trPr.append(OxmlElement("w:cantSplit"))
+    trPr = t.rows[0]._tr.get_or_add_trPr()
+    encabezado = OxmlElement("w:tblHeader"); encabezado.set(qn("w:val"), "true")
+    trPr.append(encabezado)
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
     return t
 
@@ -748,12 +756,12 @@ par("Variables usadas: log1p(unidades_12m), margen_pct, regularidad, cv_demanda 
 figura(FIGM / "k01_eleccion_k.png", "Figura 15. Elección del número de grupos.",
        "La silueta sigue subiendo hasta k=8, pero la mejora de k=4 a k=8 es de 0,04 y obligaría a operar ocho "
        "políticas de inventario. Se elige k=4 por interpretabilidad operativa, y se documenta el compromiso.")
-tabla(["Grupo", "Productos", "Unidades 12m\n(media)", "Venta 12m USD\n(media)", "Margen %", "Regularidad", "CV demanda", "Política"],
+tabla(["Grupo", "Prods.", "Unidades 12m\n(media)", "Venta 12m USD\n(media)", "Margen %", "Regularidad", "CV demanda", "Política"],
       [[p["cluster"], p["productos"], n(p["unidades_12m"], 0), n(p["venta_neta_12m"], 0),
         f"{p['margen_pct']*100:.1f}", f"{p['regularidad']:.3f}", f"{p['cv_demanda']:.2f}",
         {0: "Comprar contra pedido", 1: "Revisión quincenal", 2: "Revisión continua", 3: "Stock de seguridad alto"}[p["cluster"]]]
        for p in KME["perfiles"]],
-      anchos=[1.4, 1.8, 2.0, 2.6, 1.6, 2.0, 1.8, 3.4], fs=7.5)
+      anchos=[1.2, 1.6, 2.1, 2.5, 2.0, 3.0, 1.7, 2.5], fs=7.5)
 par("Las columnas de unidades y de venta son medias por producto dentro del grupo, no totales del grupo.", size=9)
 figura(FIGM / "k02_centroides.png", "Figura 16. Perfil de los centroides en unidades de desvío estándar.",
        "El grupo 3 combina alto margen con demanda muy regular; el grupo 0 es la cola larga errática.")

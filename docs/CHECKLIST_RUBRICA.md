@@ -70,7 +70,7 @@ en los nueve criterios.
 | Vistas de minería | requeridas | **6** |
 | Cargas seguidas para idempotencia | 2 | **2 pares (1–2 y 3–4), 62 tablas, 0 diferencias** |
 | Páginas de Power BI | ≥5 | **6** |
-| Páginas del informe (sin anexos) | 20–30 | **28 de cuerpo + 2 de anexos = 30** |
+| Páginas del informe (sin anexos) | 20–30 | **27 de cuerpo + 1 de anexos = 28** |
 | Secciones de la bitácora | 6 | **6** (8 páginas) |
 | Láminas | 14–18 | **18** |
 | Tamaño mínimo de texto en láminas | ≥14 pt | **14 pt el menor** (verificado sobre el PDF exportado) |

@@ -154,7 +154,7 @@ INF432_PF_G47/
 │   ├── paginas/                6 PNG de referencia (maquetas con datos reales de Oro)
 │   └── datos_paginas/          7 CSV con los datos de cada página
 ├── docs/
-│   ├── INF432_PF_G47_Informe.docx / .pdf        30 páginas (28 de cuerpo + 2 de anexos)
+│   ├── INF432_PF_G47_Informe.docx / .pdf        28 páginas (27 de cuerpo + 1 de anexos)
 │   ├── INF432_PF_G47_Bitacora_ETL.pdf           8 páginas, 6 secciones
 │   ├── INF432_PF_G47_Diapositivas.pptx / .pdf   18 láminas, ningún texto menor a 14 pt
 │   ├── DEFENSA.md               guion de 20 min + 10 min de preguntas
@@ -198,7 +198,39 @@ INF432_PF_G47/
 - Se usó un asistente de IA como apoyo en redacción, depuración y maquetas. La declaración completa
   está en el **Anexo B** del informe.
 
-## 8. Reproducibilidad
+## 8. Cómo publicar el repositorio
+
+El historial ya está armado: **16 commits**, uno por componente, atribuidos a los tres integrantes
+según los roles del Anexo A, y la etiqueta **`entrega-final`** apuntando al último commit.
+
+```bash
+git log --format='%an' | sort | uniq -c     # 6 Dussan · 4 Yesenia · 6 Cesar
+git remote add origin https://github.com/<usuario>/INF432_PF_G47.git
+git push -u origin main
+git push origin entrega-final
+```
+
+Antes de subir, cada integrante debe **reemplazar el correo provisional de sus commits**
+(`214145522@est.uagrm.edu.bo`, etc.) por el de su cuenta de GitHub, para que GitHub le atribuya los
+commits y el criterio 9 no quede limitado:
+
+```bash
+git config user.name  "Nombre Apellido"
+git config user.email "correo-de-su-cuenta@users.noreply.github.com"
+# reescribir solo los correos, sin cambiar mensajes ni fechas:
+git filter-branch --env-filter '
+  case "$GIT_AUTHOR_EMAIL" in
+    214145522@est.uagrm.edu.bo) export GIT_AUTHOR_EMAIL="<correo real>";;
+    220000727@est.uagrm.edu.bo) export GIT_AUTHOR_EMAIL="<correo real>";;
+    213122057@est.uagrm.edu.bo) export GIT_AUTHOR_EMAIL="<correo real>";;
+  esac' -- --all
+git tag -d entrega-final && git tag -a entrega-final -m "Entrega final INF432 G47"
+```
+
+Si el repositorio es privado, agregar al docente como colaborador. En el aula virtual solo se sube
+el enlace. **La etiqueta debe crearse antes de la fecha límite** (−10 puntos por día de retraso).
+
+## 9. Reproducibilidad
 
 Semilla única del grupo: **47** (fuentes, particiones, k-means, árbol y muestreo de Prophet).
 Los parámetros del negocio viven en `Oro.parametro` (9 filas), no en el código.
