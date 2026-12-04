@@ -1,0 +1,5 @@
+carga_id,proceso,inicio,fin,estado,usuario,equipo,mensaje,segundos
+1,COMPLETA,2026-12-04 15:41:14,2026-12-04 15:41:17,OK,grupo47,replica-local,Carga completa 1/2 · replica local · bronce 0.5s · plata 2.1s · oro 0.2s,2.75
+2,COMPLETA,2026-12-04 15:41:17,2026-12-04 15:41:19,OK,grupo47,replica-local,Carga completa 2/2 · replica local · bronce 0.4s · plata 2.1s · oro 0.2s,2.72
+3,COMPLETA,2026-12-04 15:53:15,2026-12-04 15:53:18,OK,grupo47,replica-local,Carga completa 1/2 · replica local · bronce 0.4s · plata 2.1s · oro 0.2s,2.68
+4,COMPLETA,2026-12-04 15:53:18,2026-12-04 15:53:20,OK,grupo47,replica-local,Carga completa 2/2 · replica local · bronce 0.4s · plata 2.0s · oro 0.2s,2.59

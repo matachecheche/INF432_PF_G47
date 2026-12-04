@@ -1,0 +1,15 @@
+tabla_origen,clave_negocio,regla,descripcion,valor_crudo
+plan_metas,NORTH EAST|JUL-2024,M01,Territorio no mapeable,NORTH EAST|JUL-2024
+plan_metas,USA|AGO-2024,M01,Territorio no mapeable,USA|AGO-2024
+plan_metas,|SEP-2024,M01,Territorio no mapeable,|SEP-2024
+plan_metas,CANADA|2024-13,M02,Mes no interpretable,CANADA|2024-13
+plan_metas,FRANCE|OCT-2024,M03,Meta o presupuesto invalido,FRANCE|OCT-2024
+plan_metas,GERMANY|NOV-2024,M03,Meta o presupuesto invalido,GERMANY|NOV-2024
+plan_metas,NORTHWEST|SEP-2024,M04,Clave duplicada,NORTHWEST|SEP-2024
+plan_metas,NORTHWEST|ABR-2025,M04,Clave duplicada,NORTHWEST|ABR-2025
+plan_metas,CENTRAL|09-2024,M04,Clave duplicada,CENTRAL|09-2024
+plan_metas,SOUTHWEST|FEB-2025,M04,Clave duplicada,SOUTHWEST|FEB-2025
+plan_metas,SOUTHEAST|ABR-2025,M04,Clave duplicada,SOUTHEAST|ABR-2025
+plan_metas,FRANCE|ENE-2025,M04,Clave duplicada,FRANCE|ENE-2025
+plan_metas,GERMANY|2024-12,M04,Clave duplicada,GERMANY|2024-12
+plan_metas,AUSTRALIA|2024-11,M04,Clave duplicada,AUSTRALIA|2024-11

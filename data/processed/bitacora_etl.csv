@@ -1,0 +1,21 @@
+paso_id,carga_id,paso,capa,objeto,mensaje,filas,fecha
+1,1,1,BRONCE,usp_cargar_bronce,"BULK INSERT de 20 archivos TSV a Bronce (NVARCHAR, sin transformar)",216167,2026-12-04 15:41:17
+2,1,2,PLATA,usp_cargar_plata,Tipado + 33 reglas de calidad; 14 filas rechazadas a Control.rechazo_plata,216153,2026-12-04 15:41:17
+3,1,3,ORO,usp_cargar_dimensiones,"13 dimensiones: SCD2 en dim_producto, SCD1 en el resto, miembro -1 en todas",23444,2026-12-04 15:41:17
+4,1,4,ORO,usp_cargar_hechos,9 tablas de hechos; conciliacion de importes contra Plata,181781,2026-12-04 15:41:17
+5,1,5,CONTROL,cifras_control,59 cifras de control registradas; diferencia de importes = 0,59,2026-12-04 15:41:17
+6,2,1,BRONCE,usp_cargar_bronce,"BULK INSERT de 20 archivos TSV a Bronce (NVARCHAR, sin transformar)",216167,2026-12-04 15:41:19
+7,2,2,PLATA,usp_cargar_plata,Tipado + 33 reglas de calidad; 14 filas rechazadas a Control.rechazo_plata,216153,2026-12-04 15:41:19
+8,2,3,ORO,usp_cargar_dimensiones,"13 dimensiones: SCD2 en dim_producto, SCD1 en el resto, miembro -1 en todas",23444,2026-12-04 15:41:19
+9,2,4,ORO,usp_cargar_hechos,9 tablas de hechos; conciliacion de importes contra Plata,181781,2026-12-04 15:41:19
+10,2,5,CONTROL,cifras_control,59 cifras de control registradas; diferencia de importes = 0,59,2026-12-04 15:41:19
+11,3,1,BRONCE,usp_cargar_bronce,"BULK INSERT de 20 archivos TSV a Bronce (NVARCHAR, sin transformar)",216167,2026-12-04 15:53:18
+12,3,2,PLATA,usp_cargar_plata,Tipado + 33 reglas de calidad; 14 filas rechazadas a Control.rechazo_plata,216153,2026-12-04 15:53:18
+13,3,3,ORO,usp_cargar_dimensiones,"13 dimensiones: SCD2 en dim_producto, SCD1 en el resto, miembro -1 en todas",23444,2026-12-04 15:53:18
+14,3,4,ORO,usp_cargar_hechos,9 tablas de hechos; conciliacion de importes contra Plata,181781,2026-12-04 15:53:18
+15,3,5,CONTROL,cifras_control,59 cifras de control registradas; diferencia de importes = 0,59,2026-12-04 15:53:18
+16,4,1,BRONCE,usp_cargar_bronce,"BULK INSERT de 20 archivos TSV a Bronce (NVARCHAR, sin transformar)",216167,2026-12-04 15:53:20
+17,4,2,PLATA,usp_cargar_plata,Tipado + 33 reglas de calidad; 14 filas rechazadas a Control.rechazo_plata,216153,2026-12-04 15:53:20
+18,4,3,ORO,usp_cargar_dimensiones,"13 dimensiones: SCD2 en dim_producto, SCD1 en el resto, miembro -1 en todas",23444,2026-12-04 15:53:20
+19,4,4,ORO,usp_cargar_hechos,9 tablas de hechos; conciliacion de importes contra Plata,181781,2026-12-04 15:53:20
+20,4,5,CONTROL,cifras_control,59 cifras de control registradas; diferencia de importes = 0,59,2026-12-04 15:53:20
