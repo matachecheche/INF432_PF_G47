@@ -1,0 +1,36 @@
+{
+  "semilla": 47,
+  "periodo": "2024-06 a 2025-05",
+  "territorios": 10,
+  "regla_meta": "meta = 1,05 x venta neta del mismo mes del anio anterior, redondeada a miles de USD",
+  "regla_presupuesto": "presupuesto marketing = 1,5 % de la meta, redondeado a centenas",
+  "zonas": {
+    "4": "Zona A - Nucleo",
+    "6": "Zona A - Nucleo",
+    "1": "Zona A - Nucleo",
+    "9": "Zona B - Crecimiento",
+    "3": "Zona B - Crecimiento",
+    "5": "Zona B - Crecimiento",
+    "10": "Zona B - Crecimiento",
+    "7": "Zona B - Crecimiento",
+    "2": "Zona B - Crecimiento",
+    "8": "Zona C - Emergente"
+  },
+  "filas_validas_unicas": 120,
+  "duplicados_exactos": 5,
+  "revisiones": 3,
+  "invalidas": 6,
+  "filas_totales": 134,
+  "venta_real_anual_por_territorio": {
+    "4": 24184609.6,
+    "6": 16355770.45,
+    "1": 16084942.55,
+    "9": 10655335.96,
+    "3": 7909009.01,
+    "5": 7879655.07,
+    "10": 7670721.04,
+    "7": 7251555.65,
+    "2": 6939374.48,
+    "8": 4915407.6
+  }
+}

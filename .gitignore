@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Entorno y credenciales (nunca subir cadenas de conexión con clave)
+.env
+.env.*
+*.credentials
+secrets.*
+conexion_local.json
+
+# Réplica local: se regenera con tools/replica_local.py
+tools/local/*.sqlite
+tools/local/*.sqlite-journal
+tools/local/*.db
+
+# Salidas intermedias de ejecución
+work/
+logs/
+*.log
+*.tmp
+~$*
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Power BI: el archivo de trabajo local y su caché
+*.pbit
+*.pbix.tmp
+*.pbix.bak
+# El .pbix definitivo SÍ se sube cuando se construya en Power BI Desktop:
+# !powerbi/INF432_PF_G47_Informes.pbix
+
+# LibreOffice / Office temporales
+.~lock.*
+*.~lock*
