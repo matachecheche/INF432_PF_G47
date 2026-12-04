@@ -1,0 +1,84 @@
+grupo,verificacion,esperado,obtenido,estado
+BRONCE,filas aw_SalesOrderHeader,31465,31465,OK
+BRONCE,filas aw_SalesOrderDetail,121317,121317,OK
+BRONCE,filas aw_Customer,19820,19820,OK
+BRONCE,filas aw_SalesTerritory,10,10,OK
+BRONCE,filas aw_SalesPerson,17,17,OK
+BRONCE,filas aw_SalesPersonQuotaHistory,163,163,OK
+BRONCE,filas aw_SpecialOffer,16,16,OK
+BRONCE,filas aw_SalesReason,10,10,OK
+BRONCE,filas aw_SalesOrderHeaderSalesReason,27647,27647,OK
+BRONCE,filas aw_Currency,105,105,OK
+BRONCE,filas aw_CurrencyRate,13532,13532,OK
+BRONCE,filas aw_Product,504,504,OK
+BRONCE,filas aw_ProductSubcategory,37,37,OK
+BRONCE,filas aw_ProductCategory,4,4,OK
+BRONCE,filas aw_ProductInventory,1069,1069,OK
+BRONCE,filas aw_Location,14,14,OK
+BRONCE,filas aw_ShipMethod,5,5,OK
+BRONCE,filas aw_CountryRegion,238,238,OK
+BRONCE,filas plan_metas,134,134,OK
+BRONCE,filas feriados_us,60,60,OK
+PLATA,filas country_region,238,238,OK
+PLATA,filas sales_territory,10,10,OK
+PLATA,filas customer,19820,19820,OK
+PLATA,filas product_category,4,4,OK
+PLATA,filas product_subcategory,37,37,OK
+PLATA,filas product,504,504,OK
+PLATA,filas currency,105,105,OK
+PLATA,filas currency_rate,13532,13532,OK
+PLATA,filas ship_method,5,5,OK
+PLATA,filas special_offer,16,16,OK
+PLATA,filas sales_person,17,17,OK
+PLATA,filas sales_person_quota,163,163,OK
+PLATA,filas sales_reason,10,10,OK
+PLATA,filas location,14,14,OK
+PLATA,filas sales_order_header,31465,31465,OK
+PLATA,filas sales_order_detail,121317,121317,OK
+PLATA,filas order_reason,27647,27647,OK
+PLATA,filas product_inventory,1069,1069,OK
+PLATA,filas plan_metas,120,120,OK
+PLATA,filas feriado,60,60,OK
+ORO,filas dim_fecha,2923,2923,OK
+ORO,filas dim_producto,505,505,OK
+ORO,filas dim_territorio,11,11,OK
+ORO,filas dim_cliente,19821,19821,OK
+ORO,filas dim_canal,3,3,OK
+ORO,filas dim_estado_pedido,7,7,OK
+ORO,filas dim_vendedor,18,18,OK
+ORO,filas dim_oferta,17,17,OK
+ORO,filas dim_envio,6,6,OK
+ORO,filas dim_ubicacion,15,15,OK
+ORO,filas dim_moneda,106,106,OK
+ORO,filas dim_motivo,11,11,OK
+ORO,filas dim_corrida_modelo,7,7,OK
+ORO,filas fact_venta_detalle,121317,121317,OK
+ORO,filas fact_venta_pedido,31465,31465,OK
+ORO,filas fact_motivo_pedido,27647,27647,OK
+ORO,filas fact_meta_ventas,120,120,OK
+ORO,filas fact_cuota_vendedor,163,163,OK
+ORO,filas fact_inventario_snapshot,1069,1069,OK
+ORO,filas fact_pronostico,366,366,OK
+ORO,filas fact_segmento_producto,207,207,OK
+ORO,filas fact_score_cliente,5909,5909,OK
+IMPORTES,LineTotal en Bronce,109846381.4143,109846381.4143,OK
+IMPORTES,line_total en Plata,109846381.4143,109846381.4143,OK
+IMPORTES,venta_neta en Oro,109846381.4143,109846381.4143,OK
+IMPORTES,margen_bruto en Oro,9371903.6408,9371903.6408,OK
+IMPORTES,total_due en Plata,123216786.1159,123216786.1159,OK
+IMPORTES,sub_total en Oro,109846381.4039,109846381.4039,OK
+SERIE,semanas de la serie,155,155,OK
+SERIE,venta total de la serie,28973755.64,28973755.6379,OK
+SERIE,primera semana,2022-06-06,2022-06-06,OK
+SERIE,ultima semana,2025-05-19,2025-05-19,OK
+CLIENTES,clientes con etiqueta,5909,5909,OK
+CLIENTES,recompradores (90 dias),1232,1232,OK
+PRODUCTOS,productos con metricas,207,207,OK
+METAS,filas de metas,120,120,OK
+METAS,suma de metas,35750000.0,35750000.0,OK
+CALIDAD,rechazos totales de Plata,14,14,OK
+MINERIA,corridas registradas (incluye miembro -1),7,7,OK
+MINERIA,filas de pronostico,366,366,OK
+MINERIA,productos segmentados,207,207,OK
+MINERIA,clientes con score,5909,5909,OK
+MINERIA,modelos de pronostico comparados,4,4,OK
