@@ -1,0 +1,31 @@
+{
+  "codigo_corrida": "PROPHET_v1_G47",
+  "corrida_key": 1,
+  "configuracion": {
+    "modo": "multiplicative",
+    "cps": 0.5,
+    "fourier": 5
+  },
+  "semanas_train": 143,
+  "semanas_test": 12,
+  "metricas_test": {
+    "rmse": 41176.735995094205,
+    "mae": 33745.431243798455,
+    "mape_pct": 8.20576919599052,
+    "smape_pct": 8.207865619036307,
+    "sesgo": -9920.470462055993
+  },
+  "cv": {
+    "cortes": 5,
+    "mape_pct": 17.67469753849923,
+    "rmse": 47177.08695640266
+  },
+  "horizonte": {
+    "semanas": 8,
+    "desde": "2025-05-26",
+    "hasta": "2025-07-14",
+    "total_usd": 3846106.6351644155,
+    "lo95_usd": 3477571.1982478257,
+    "hi95_usd": 4236082.314739702
+  }
+}

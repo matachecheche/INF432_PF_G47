@@ -1,0 +1,98 @@
+[
+  {
+    "modo": "additive",
+    "changepoint_prior_scale": 0.05,
+    "fourier": 5,
+    "cortes": 5,
+    "cv_rmse": 82917.42990997678,
+    "cv_mape_pct": 29.22558902542961
+  },
+  {
+    "modo": "additive",
+    "changepoint_prior_scale": 0.05,
+    "fourier": 10,
+    "cortes": 5,
+    "cv_rmse": 83703.20007461547,
+    "cv_mape_pct": 30.990779626688177
+  },
+  {
+    "modo": "additive",
+    "changepoint_prior_scale": 0.1,
+    "fourier": 5,
+    "cortes": 5,
+    "cv_rmse": 72391.34449610981,
+    "cv_mape_pct": 26.03168323251313
+  },
+  {
+    "modo": "additive",
+    "changepoint_prior_scale": 0.1,
+    "fourier": 10,
+    "cortes": 5,
+    "cv_rmse": 73303.37476155147,
+    "cv_mape_pct": 26.680918992570714
+  },
+  {
+    "modo": "additive",
+    "changepoint_prior_scale": 0.5,
+    "fourier": 5,
+    "cortes": 5,
+    "cv_rmse": 52376.075613358385,
+    "cv_mape_pct": 19.234118218459052
+  },
+  {
+    "modo": "additive",
+    "changepoint_prior_scale": 0.5,
+    "fourier": 10,
+    "cortes": 5,
+    "cv_rmse": 54855.16700054217,
+    "cv_mape_pct": 21.045738200715522
+  },
+  {
+    "modo": "multiplicative",
+    "changepoint_prior_scale": 0.05,
+    "fourier": 5,
+    "cortes": 5,
+    "cv_rmse": 81582.47702655847,
+    "cv_mape_pct": 27.626507986614058
+  },
+  {
+    "modo": "multiplicative",
+    "changepoint_prior_scale": 0.05,
+    "fourier": 10,
+    "cortes": 5,
+    "cv_rmse": 80953.7424753348,
+    "cv_mape_pct": 28.44466926997495
+  },
+  {
+    "modo": "multiplicative",
+    "changepoint_prior_scale": 0.1,
+    "fourier": 5,
+    "cortes": 5,
+    "cv_rmse": 69597.27722726577,
+    "cv_mape_pct": 24.76308829884639
+  },
+  {
+    "modo": "multiplicative",
+    "changepoint_prior_scale": 0.1,
+    "fourier": 10,
+    "cortes": 5,
+    "cv_rmse": 71221.44413823244,
+    "cv_mape_pct": 25.795750579641574
+  },
+  {
+    "modo": "multiplicative",
+    "changepoint_prior_scale": 0.5,
+    "fourier": 5,
+    "cortes": 5,
+    "cv_rmse": 47177.08695640266,
+    "cv_mape_pct": 17.67469753849923
+  },
+  {
+    "modo": "multiplicative",
+    "changepoint_prior_scale": 0.5,
+    "fourier": 10,
+    "cortes": 5,
+    "cv_rmse": 50782.520224194704,
+    "cv_mape_pct": 19.01184170904098
+  }
+]

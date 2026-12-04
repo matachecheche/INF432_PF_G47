@@ -1,0 +1,104 @@
+{
+  "modelos": [
+    {
+      "modelo": "Prophet",
+      "rmse": 41176.735995094205,
+      "mae": 33745.431243798455,
+      "mape_pct": 8.20576919599052,
+      "smape_pct": 8.207865619036307,
+      "sesgo": -9920.470462055993
+    },
+    {
+      "modelo": "Referencia: media móvil 4 semanas",
+      "rmse": 48749.63914443301,
+      "mae": 40153.638541666674,
+      "mape_pct": 9.367735025072037,
+      "smape_pct": 9.855374609231372,
+      "sesgo": -26537.712708333333
+    },
+    {
+      "modelo": "ARIMA(2, 1, 0)x(1, 1, 0)52",
+      "rmse": 78962.35508112218,
+      "mae": 70214.80032397495,
+      "mape_pct": 16.208223442785787,
+      "smape_pct": 17.651106599894216,
+      "sesgo": -60091.5689520285
+    },
+    {
+      "modelo": "Referencia: estacional (snaive 52)",
+      "rmse": 296888.211206609,
+      "mae": 292485.78744999995,
+      "mape_pct": 69.57381923663742,
+      "smape_pct": 107.08919793222758,
+      "sesgo": -292485.78744999995
+    }
+  ],
+  "elegido": "Prophet",
+  "mejora_vs_practica_actual_pp": 1.1619658290815167,
+  "horizonte": [
+    {
+      "modelo": "PROPHET",
+      "semanas": 8,
+      "total_usd": 3846106.64,
+      "piso_usd": 3477571.2,
+      "techo_usd": 4236082.31
+    },
+    {
+      "modelo": "REFERENCIA",
+      "semanas": 8,
+      "total_usd": 3645722.98,
+      "piso_usd": NaN,
+      "techo_usd": NaN
+    },
+    {
+      "modelo": "ARIMA",
+      "semanas": 8,
+      "total_usd": 3153568.65,
+      "piso_usd": 1583865.11,
+      "techo_usd": 4723272.2
+    },
+    {
+      "modelo": "REFERENCIA_ESTACIONAL",
+      "semanas": 8,
+      "total_usd": 1019547.66,
+      "piso_usd": NaN,
+      "techo_usd": NaN
+    }
+  ],
+  "arima": {
+    "order": [
+      2,
+      1,
+      0
+    ],
+    "seasonal": [
+      1,
+      1,
+      0
+    ],
+    "m": 52,
+    "aic": 859.7804785771182,
+    "ljung_box": [
+      {
+        "index": 5,
+        "lb_stat": 7.476083802976735,
+        "lb_pvalue": 0.023800661573423677
+      },
+      {
+        "index": 10,
+        "lb_stat": 11.534074775616553,
+        "lb_pvalue": 0.11696011649927579
+      },
+      {
+        "index": 20,
+        "lb_stat": 23.072544147347003,
+        "lb_pvalue": 0.1469038474861477
+      },
+      {
+        "index": 52,
+        "lb_stat": 75.39882389205366,
+        "lb_pvalue": 0.009066359841296223
+      }
+    ]
+  }
+}
