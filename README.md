@@ -54,6 +54,10 @@ La fuente 2 trae **14 defectos reales** (3 territorios inexistentes, 1 mes fuera
 negativas o no numéricas, 8 duplicados territorio-mes). Se rechazan y se registran en
 `Control.rechazo_plata`: no se descarta nada en silencio.
 
+> **Si es la primera vez que abres el proyecto, empieza por
+> `docs/MANUAL_PASO_A_PASO.pdf`**: explica qué instalar, dónde hacer clic en Power BI,
+> qué comando escribir, cómo comprobar que todo funciona y qué archivos entregar.
+
 ## 4. Cómo reconstruir todo
 
 ### 4.1 Con SQL Server (camino de la entrega)
@@ -157,6 +161,7 @@ INF432_PF_G47/
 │   ├── INF432_PF_G47_Informe.docx / .pdf        28 páginas (27 de cuerpo + 1 de anexos)
 │   ├── INF432_PF_G47_Bitacora_ETL.pdf           8 páginas, 6 secciones
 │   ├── INF432_PF_G47_Diapositivas.pptx / .pdf   18 láminas, ningún texto menor a 14 pt
+│   ├── MANUAL_PASO_A_PASO.pdf   guía completa: instalar, cargar, Power BI clic por clic, entregar
 │   ├── DEFENSA.md               guion de 20 min + 10 min de preguntas
 │   ├── CHECKLIST_RUBRICA.md     autoevaluación criterio por criterio
 │   └── figuras/                 arquitectura, modelo estrella, flujo ETL, mapa de decisiones
@@ -177,6 +182,7 @@ INF432_PF_G47/
 | `08_informe.py` | El informe técnico completo (python-docx) |
 | `09_bitacora.py` | La bitácora ETL (reportlab), leída de las tablas de Control |
 | `10_diapositivas.py` | Las 18 láminas (python-pptx) con notas del orador |
+| `11_manual.py` | El manual paso a paso en PDF (instalación, carga, Power BI, entrega y defensa) |
 | `replica_local.py` | Espejo pandas/SQLite de los 4 procedimientos + Control + dos cargas |
 
 ## 7. Notas de honestidad técnica

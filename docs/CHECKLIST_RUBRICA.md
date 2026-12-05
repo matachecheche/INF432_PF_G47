@@ -89,5 +89,7 @@ en los nueve criterios.
 - [ ] Confirmar que `.gitignore` excluye `tools/local/*.sqlite` y que no hay credenciales en el repo.
 - [ ] `git tag -a entrega-final -m "Entrega final INF432 G47"` y `git push origin entrega-final`
       **antes de la fecha límite**.
+- [ ] Seguir `docs/MANUAL_PASO_A_PASO.pdf` de la Parte 1 a la 9 (instalación, carga, minería,
+      pruebas, Power BI, GitHub y checklist final).
 - [ ] Ensayar la defensa completa con cronómetro (20 min) y repartir las preguntas del banco.
 - [ ] Tener SQL Server cargado y SSMS abierto en `ejecutar_todo.sql` para la ejecución en vivo.
