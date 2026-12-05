@@ -664,6 +664,16 @@ for b in pasos([
      "en <b>Resultados</b>."),
 ]):
     A(b)
+for b in box("Lo que sale en Resultados son datos, no comandos",
+             "Las filas de cifras y de rechazos que veas en <b>Resultados</b> son el "
+             "<i>resultado</i> de la carga: se leen, no se ejecutan. <b>No las pegues en "
+             "PowerShell.</b> Si lo haces, PowerShell creerá que son programas y responderá "
+             "«no se reconoce como nombre de un cmdlet» o «Falta un argumento en la lista de "
+             "parámetros». No rompe nada ni toca la base de datos: son solo avisos. En "
+             "PowerShell se escribe <b>únicamente</b> lo que este manual marca como comando. "
+             "Si quieres guardar una tabla, haz clic derecho sobre ella en SSMS → "
+             "<b>Copiar con encabezados</b> y pégala en Excel o en el Bloc de notas.", "tip"):
+    A(b)
 for b in box("Si cambiaste el proyecto de carpeta",
              "Regenera el archivo con "
              "<font face='Mono'>python tools/12_generar_sql_unico.py --raiz \"D:\\otra\\INF432_PF_G47\"</font>. "
@@ -1763,7 +1773,14 @@ for b in tb(["Código", "Mensaje o síntoma", "Causa y arreglo"],
               "si ya los agregaste: git rm --cached ruta/del/archivo y vuelve a commit."],
              ["E-16", "El informe sale con 31 páginas en Word",
               "Word pagina distinto. Reduce el ancho de las figuras de 13,2 a 12,5 cm en "
-              "tools/08_informe.py y regenera, o quita un salto de página."]],
+              "tools/08_informe.py y regenera, o quita un salto de página."],
+             ["E-17", "PowerShell: «no se reconoce como nombre de un cmdlet» o «Falta un argumento "
+              "en la lista de parámetros» justo después de cargar",
+              "Pegaste en la consola las filas de resultados de SSMS (por ejemplo "
+              "plan_metas · M01 · 3 · Territorio no mapeable…). Son datos, no comandos. "
+              "No se ejecutó nada ni se dañó la base: ignora el aviso y sigue con el comando "
+              "del paso siguiente. Para copiar una tabla usa clic derecho → Copiar con "
+              "encabezados y pégala en Excel."]],
             [1.3, 6.0, 9.9]):
     A(b)
 for b in box("Si nada de esto lo arregla",
