@@ -653,11 +653,13 @@ p("Úsalo si prefieres hacerlo todo dentro de SSMS, o si el docente te pide ejec
 for b in pasos([
     ("Abrir el archivo", "En SSMS: menú <b>Archivo → Abrir → Archivo…</b> "
      "(Ctrl+O). Navega a <font face='Mono'>C:\\INF432_PF_G47\\sql\\ejecutar_todo.sql</font> y ábrelo."),
-    ("Activar el Modo SQLCMD", "Menú <b>Consulta → Modo SQLCMD</b>. "
-     "Debe quedar con una marca de verificación al lado. <b>Si no lo activas, el script falla</b> "
-     "porque usa directivas <font face='Mono'>:r</font>."),
-    ("Editar la única línea que se toca", "Busca la línea 57 (Ctrl+F y busca "
-     "<font face='Mono'>usp_set_parametro</font>). Debe apuntar a tu carpeta "
+    ("Activar el Modo SQLCMD (NO te saltes este paso)", "Menú <b>Consulta → Modo SQLCMD</b>. "
+     "Debe quedar con una marca de verificación al lado. <b>Si no lo activas verás cinco veces "
+     "«Sintaxis incorrecta cerca de ':'»</b>: son las directivas <font face='Mono'>:r</font>, "
+     "que SSMS intenta leer como T-SQL. El script lleva una guardia que lo detecta, avisa "
+     "«MODO SQLCMD APAGADO» y no ejecuta nada."),
+    ("Editar la única línea que se toca", "Pulsa Ctrl+F y busca "
+     "<font face='Mono'>usp_set_parametro</font> (una sola aparición). Debe apuntar a tu carpeta "
      "<font face='Mono'>data\\raw</font>. <b>Si instalaste el proyecto en "
      "C:\\INF432_PF_G47, la línea ya viene correcta y no tienes que cambiar nada</b>:"),
 ]):
@@ -674,8 +676,11 @@ for b in box("Aquí la barra final SÍ se puede poner",
     A(b)
 for b in pasos([
     ("Ejecutar", "Pulsa <b>F5</b> (o el botón <b>Ejecutar</b> de la barra)."),
-    ("Mirar la pestaña Mensajes", "Abajo debe aparecer «CIFRAS DE CONTROL DE LA CARGA» y una tabla "
-     "con las filas leídas, rechazadas y cargadas por capa."),
+    ("Mirar los dos paneles de abajo", "En la pestaña <b>Mensajes</b> salen los textos "
+     "«01/02 OK: Bronce cargada», «CIFRAS DE CONTROL DE LA CARGA» y «DW reconstruido». "
+     "La <b>tabla</b> con las filas leídas, rechazadas y cargadas por capa está en la pestaña "
+     "<b>Resultados</b>, no en Mensajes: son dos <font face='Mono'>SELECT</font> y SSMS "
+     "los muestra en la cuadrícula. Si solo miras Mensajes parecerá que no salió nada."),
 ]):
     A(b)
 for b in box("Si SSMS dice «no se encuentra el archivo sql/00_…»",
@@ -1677,8 +1682,12 @@ for b in tb(["Código", "Mensaje o síntoma", "Causa y arreglo"],
               "Un alias de columna no puede llevar prefijo de tabla: p.categoria = CASE ... "
               "debe ser categoria = CASE ... Ya está corregido; compruébalo con "
               "python tools/04b_validar_semantica.py (comprobación D)."],
-             ["E-05", "SSMS: «Sintaxis incorrecta cerca de ':'»",
-              "No activaste el Modo SQLCMD. Menú Consulta → Modo SQLCMD, y vuelve a F5."],
+             ["E-05", "SSMS: «Sintaxis incorrecta cerca de ':'» (102) al ejecutar ejecutar_todo.sql",
+              "No activaste el Modo SQLCMD: las cinco directivas :r (líneas de :on error exit y "
+              "los cuatro bloques de archivos) se leyeron como T-SQL. Menú Consulta → Modo "
+              "SQLCMD y vuelve a F5. Si además viste «Bronce cargada / Plata cargada», es que "
+              "los procedimientos ya existían de una carga anterior con el script de Python: "
+              "solo corrieron los EXEC, no se recreó ninguna estructura."],
              ["E-06", "Notebook: «no such function: STDEV» o error de conexión",
               "Las variables de entorno no están puestas en esa ventana de PowerShell. "
               "Repite el punto 3.1 en la misma ventana donde ejecutas."],

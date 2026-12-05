@@ -34,6 +34,20 @@
    completo: SQL -> Python -> Power BI.
    ============================================================================ */
 :on error exit
+/* ---------------------------------------------------------------------------
+   ANTES DE PULSAR F5:  menu Consulta > Modo SQLCMD  (debe quedar con un check).
+   Sin ese modo las directivas :r no se procesan: SSMS las toma por T-SQL y
+   responde «Sintaxis incorrecta cerca de ':'» (102), y el script NO incluye los
+   archivos del repositorio. La guardia de abajo lo detecta y no ejecuta nada.
+   --------------------------------------------------------------------------- */
+:setvar ModoSQLCMD 1
+GO
+IF N'$(ModoSQLCMD)' <> N'1'
+BEGIN
+    RAISERROR(N'MODO SQLCMD APAGADO. Activa Consulta > Modo SQLCMD y vuelve a ejecutar (F5). Sin ese modo las directivas :r no incluyen los archivos y no se reconstruye nada.', 16, 1);
+    SET NOEXEC ON;
+END
+GO
 SET NOCOUNT ON;
 GO
 PRINT '====================================================================';
@@ -102,4 +116,8 @@ PRINT ' DW reconstruido. Siguiente paso: ejecutar los notebooks de mineria/';
 PRINT ' y despues refrescar el informe de Power BI.';
 PRINT ' Fin: ' + CONVERT(VARCHAR(30), SYSDATETIME(), 120);
 PRINT '====================================================================';
+GO
+
+/* Reactiva la ejecucion por si la guardia de arriba la apago. */
+SET NOEXEC OFF;
 GO
