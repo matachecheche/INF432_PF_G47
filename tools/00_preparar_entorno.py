@@ -260,10 +260,10 @@ def main() -> int:
         print("  3) A partir de ahí, TODOS los comandos del manual se escriben igual")
         print("     (python tools\\..., jupyter nbconvert ...).")
         print("\n  Sin activar el entorno también funciona, escribiendo la ruta completa:")
-        print("         .venv\\Scripts\\python.exe tools\\03_verificar_sqlserver.py --sqlserver")
+        print("         .venv\\Scripts\\python.exe tools\\03_verificar_sqlserver.py --servidor localhost")
     else:
         print("      source .venv/bin/activate")
-        print("      python tools/03_verificar_sqlserver.py --sqlserver")
+        print("      python tools/03_verificar_sqlserver.py --servidor localhost")
     return 0 if ok else 3
 
 
