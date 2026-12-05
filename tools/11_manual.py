@@ -657,11 +657,20 @@ for b in pasos([
      "Debe quedar con una marca de verificación al lado. <b>Si no lo activas, el script falla</b> "
      "porque usa directivas <font face='Mono'>:r</font>."),
     ("Editar la única línea que se toca", "Busca la línea 57 (Ctrl+F y busca "
-     "<font face='Mono'>usp_set_parametro</font>). Cambia la ruta por la tuya, "
-     "<b>con la barra final</b>:"),
+     "<font face='Mono'>usp_set_parametro</font>). Debe apuntar a tu carpeta "
+     "<font face='Mono'>data\\raw</font>. <b>Si instalaste el proyecto en "
+     "C:\\INF432_PF_G47, la línea ya viene correcta y no tienes que cambiar nada</b>:"),
 ]):
     A(b)
 for b in code("""EXEC Control.usp_set_parametro @clave = 'ruta_datos', @valor = N'C:\\INF432_PF_G47\\data\\raw\\';"""):
+    A(b)
+for b in box("Aquí la barra final SÍ se puede poner",
+             "En T-SQL la barra invertida no es un carácter de escape, así que "
+             "<font face='Mono'>N'C:\\INF432_PF_G47\\data\\raw\\'</font> es correcto. "
+             "Es distinto de PowerShell, donde la barra final dentro de comillas rompía el "
+             "comando (punto 2.2). De todos modos es opcional: el procedimiento la agrega "
+             "si falta. Lo que sí importa es que la ruta exista y que el servicio de SQL "
+             "Server tenga permiso de lectura sobre ella.", "tip"):
     A(b)
 for b in pasos([
     ("Ejecutar", "Pulsa <b>F5</b> (o el botón <b>Ejecutar</b> de la barra)."),
