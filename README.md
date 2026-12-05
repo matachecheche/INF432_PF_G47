@@ -183,6 +183,7 @@ INF432_PF_G47/
 | `09_bitacora.py` | La bitácora ETL (reportlab), leída de las tablas de Control |
 | `10_diapositivas.py` | Las 18 láminas (python-pptx) con notas del orador |
 | `11_manual.py` | El manual paso a paso en PDF (instalación, carga, Power BI, entrega y defensa) |
+| `00_crear_historial_git.sh` | Recrea los 17 commits y la etiqueta si descargaste el proyecto como ZIP |
 | `replica_local.py` | Espejo pandas/SQLite de los 4 procedimientos + Control + dos cargas |
 
 ## 7. Notas de honestidad técnica

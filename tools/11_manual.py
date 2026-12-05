@@ -1217,6 +1217,13 @@ for b in pasos([
      "(<font face='Mono'>https://github.com/tu-usuario/INF432_PF_G47.git</font>)."),
 ]):
     A(b)
+for b in box("Si descargaste el proyecto como ZIP",
+             "El ZIP no incluye la carpeta <font face='Mono'>.git</font>, así que el historial "
+             "hay que crearlo una vez. Abre <b>Git Bash</b> en la carpeta del proyecto y ejecuta "
+             "<font face='Mono'>bash tools/00_crear_historial_git.sh</font>. Ese script crea los "
+             "17 commits repartidos entre los tres integrantes y la etiqueta. Si el proyecto ya "
+             "tiene <font face='Mono'>.git</font>, el script no hace nada y puedes seguir.", "tip"):
+    A(b)
 h2("7.2 Poner los correos reales en los commits")
 for b in box("Por qué hay que hacer esto",
              "El historial ya tiene 16 commits repartidos entre los tres, pero con correos "
