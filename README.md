@@ -81,6 +81,7 @@ pip install -r mineria/requirements.txt
 #    b) consola, desde la raíz del repo:
 sqlcmd -S localhost -E -i sql/ejecutar_todo.sql
 #    c) asistente de Python (equivalente, y acepta credenciales):
+python tools/02_cargar_dw.py --diagnostico   # prueba qué nombre de instancia conecta
 python tools/02_cargar_dw.py --servidor localhost --ruta-datos "/ruta/al/repo/data/raw" --con-consultas --con-pruebas
 
 # 2) Minería: los 4 notebooks, en orden, leyendo SOLO vistas de Oro
@@ -179,6 +180,7 @@ INF432_PF_G47/
 
 | Script | Qué hace |
 |---|---|
+| `conexion_odbc.py` | Preferencia de controlador ODBC (18 → 17 → … → legacy), cadena de conexión y diagnóstico; lo usan 02, 03 y `mineria/00_comun.py` |
 | `00_preparar_entorno.py` | Detecta un Python 3.11–3.13, crea `.venv` e instala los requisitos; `--solo-carga` deja listo solo lo necesario para cargar el DW |
 | `01_preparar_fuentes.py` | Construye la fuente 2 (plan comercial, semilla 47) y la 3 (feriados), calcula el SHA-256 |
 | `02_cargar_dw.py` | Ejecuta los 14 DDL/SP en orden contra SQL Server, expandiendo `:r` y `$(var)` |

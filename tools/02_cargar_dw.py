@@ -85,18 +85,18 @@ def lotes(texto: str, variables: dict[str, str]):
 
 def conectar(args):
     import pyodbc
-    drivers = [d for d in pyodbc.drivers() if "SQL Server" in d]
-    if not drivers:
-        raise SystemExit("No hay ODBC Driver for SQL Server. Instale el Driver 17 u 18.")
-    driver = sorted(drivers)[-1]
+    from conexion_odbc import cadena_conexion, consejo_fallo, es_legacy
     base = "master" if args.base_maestra else args.base
-    if args.usuario:
-        cs = (f"DRIVER={{{driver}}};SERVER={args.servidor};DATABASE={base};"
-              f"UID={args.usuario};PWD={args.clave};TrustServerCertificate=yes;Encrypt=no")
-    else:
-        cs = (f"DRIVER={{{driver}}};SERVER={args.servidor};DATABASE={base};"
-              "Trusted_Connection=yes;TrustServerCertificate=yes;Encrypt=no")
-    con = pyodbc.connect(cs, autocommit=True)
+    cs, driver = cadena_conexion(args.servidor, base, args.usuario, args.clave,
+                                 getattr(args, "driver", None))
+    if es_legacy(driver):
+        print("[aviso] Solo está el controlador antiguo «SQL Server» (DBNETLIB). "
+              "Instala ODBC Driver 18 for SQL Server (punto 1.5 del manual).")
+    try:
+        con = pyodbc.connect(cs, autocommit=True, timeout=15)
+    except Exception as e:                                       # noqa: BLE001
+        print(consejo_fallo(args.servidor, driver, e))
+        raise SystemExit(2) from None
     print(f"[conexion] {args.servidor} · driver {driver} · base inicial {base}")
     return con
 
@@ -135,7 +135,17 @@ def main() -> int:
     ap.add_argument("--con-consultas", action="store_true", help="Ejecutar también C1..C7")
     ap.add_argument("--con-pruebas", action="store_true", help="Ejecutar también P1..P4")
     ap.add_argument("--solo-mineria", action="store_true", help="Solo volver a cargar capas (sin recrear DDL)")
+    ap.add_argument("--driver", default=None,
+                    help="Forzar un controlador ODBC concreto. Por defecto se prefiere "
+                         "ODBC Driver 18, luego 17, y nunca el legacy «SQL Server» si hay otro.")
+    ap.add_argument("--diagnostico", action="store_true",
+                    help="No carga nada: prueba varias grafías de servidor y dice cuál conecta")
     args = ap.parse_args()
+
+    if args.diagnostico:
+        from conexion_odbc import probar
+        probar(args.servidor, "master", args.usuario, args.clave, args.driver)
+        return 0
 
     # Normalización de la ruta. En PowerShell una barra final dentro de comillas
     # ("C:\...\raw\") se pega a la comilla y parte el argumento; por eso aquí se

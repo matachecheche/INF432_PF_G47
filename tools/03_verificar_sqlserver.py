@@ -57,17 +57,15 @@ def conectar_local():
 
 def conectar_sql(args):
     import pyodbc
-    drivers = [d for d in pyodbc.drivers() if "SQL Server" in d]
-    if not drivers:
-        raise SystemExit("No hay ODBC Driver for SQL Server instalado.")
-    driver = sorted(drivers)[-1]
-    if args.usuario:
-        cs = (f"DRIVER={{{driver}}};SERVER={args.servidor};DATABASE={args.base};"
-              f"UID={args.usuario};PWD={args.clave};TrustServerCertificate=yes;Encrypt=no")
-    else:
-        cs = (f"DRIVER={{{driver}}};SERVER={args.servidor};DATABASE={args.base};"
-              "Trusted_Connection=yes;TrustServerCertificate=yes;Encrypt=no")
-    return pyodbc.connect(cs, autocommit=True), "Oro.", "Control."
+    from conexion_odbc import cadena_conexion, consejo_fallo
+    cs, driver = cadena_conexion(args.servidor, args.base, args.usuario, args.clave,
+                                 getattr(args, "driver", None))
+    try:
+        con = pyodbc.connect(cs, autocommit=True, timeout=15)
+    except Exception as e:                                       # noqa: BLE001
+        print(consejo_fallo(args.servidor, driver, e))
+        raise SystemExit(2) from None
+    return con, "Oro.", "Control."
 
 
 def main() -> int:

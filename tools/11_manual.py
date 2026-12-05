@@ -548,6 +548,30 @@ for b in pasos([
      "(mira la Parte 11, error E-01)."),
 ]):
     A(b)
+h3("Averiguar el nombre exacto de tu instancia (PowerShell)")
+p("Si SSMS no conecta, o no sabes si tu instancia se llama SQLEXPRESS, estos dos comandos te lo "
+  "dicen sin abrir nada:")
+for b in code("""Get-Service | Where-Object {$_.Name -like "MSSQL*"} | Format-Table Name,Status
+Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Microsoft SQL Server\\Instance Names\\SQL'"""):
+    A(b)
+for b in tb(["Lo que ves", "Qué escribir en --servidor"],
+            [["MSSQL$SQLEXPRESS · Running", "localhost\\SQLEXPRESS  (o .\\SQLEXPRESS)"],
+             ["MSSQLSERVER · Running", "localhost  (instancia predeterminada, sin barra)"],
+             ["MSSQL$OTRONOMBRE · Running", "localhost\\OTRONOMBRE"],
+             ["Status = Stopped", "Start-Service MSSQL$SQLEXPRESS  (PowerShell como administrador)"]],
+            [8.4, 8.8], mono_cols=(0, 1)):
+    A(b)
+p("Y para probar todas las grafías de una vez, sin cargar nada:")
+for b in code("""python tools/02_cargar_dw.py --diagnostico"""):
+    A(b)
+for b in box("Qué hace --diagnostico",
+             "Elige el mejor controlador ODBC instalado, prueba "
+             "<font face='Mono'>localhost\\SQLEXPRESS</font>, "
+             "<font face='Mono'>.\\SQLEXPRESS</font>, <font face='Mono'>localhost</font>, "
+             "<font face='Mono'>127.0.0.1</font> y <font face='Mono'>127.0.0.1,1433</font>, "
+             "y te dice cuál conecta y qué <font face='Mono'>--servidor</font> usar. "
+             "No crea ni modifica nada.", "tip"):
+    A(b)
 
 h2("2.2 Cargar todo con un solo comando (camino recomendado)")
 p("Este camino es el que menos errores da, porque el script de Python resuelve él mismo las rutas "
@@ -1566,6 +1590,18 @@ for b in tb(["Código", "Mensaje o síntoma", "Causa y arreglo"],
              ["E-01c", "«No module named prophet / pmdarima / sklearn» al ejecutar un notebook",
               "La ventana de PowerShell no tiene el entorno activado. Escribe "
               ".venv\\Scripts\\Activate.ps1 y comprueba que el prompt empiece por (.venv)."],
+             ["E-01d", "pyodbc: «[ODBC SQL Server Driver][DBNETLIB]...» y «Atributo de cadena de conexión no válido»",
+              "Se usó el controlador antiguo «SQL Server» que trae Windows, no el ODBC Driver 18. "
+              "Ese driver no entiende Encrypt ni TrustServerCertificate. Las versiones nuevas de "
+              "tools/conexion_odbc.py ya prefieren el 18; si tu copia es vieja, fuerza el driver: "
+              "--driver \"ODBC Driver 18 for SQL Server\". Comprueba con "
+              "python tools/02_cargar_dw.py --diagnostico cuál se está eligiendo."],
+             ["E-01e", "pyodbc: «No existe el servidor SQL Server o se ha denegado el acceso (17) / ConnectionOpen (Connect()) (67)»",
+              "El nombre de instancia no responde. Ejecuta "
+              "python tools/02_cargar_dw.py --diagnostico para probar todas las grafías. Si "
+              "ninguna conecta: arranca el servicio (Start-Service MSSQL$SQLEXPRESS), habilita "
+              "TCP/IP en SQL Server Configuration Manager y pon «SQL Server Browser» en "
+              "Automático (punto 2.1)."],
              ["E-02", "«No hay ODBC Driver for SQL Server» / pyodbc.drivers() sale []",
               "La librería pyodbc está, pero falta el controlador del sistema. Instala el "
               "ODBC Driver 18 (punto 1.5), cierra PowerShell y vuelve a abrirlo."],

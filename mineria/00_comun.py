@@ -98,17 +98,13 @@ class DW:
     @staticmethod
     def _conectar_sqlserver(servidor, base, usuario, clave):
         import pyodbc
-        drivers = [d for d in pyodbc.drivers() if "SQL Server" in d]
-        if not drivers:
-            raise RuntimeError("No hay driver ODBC de SQL Server instalado (ODBC Driver 17/18 for SQL Server).")
-        driver = sorted(drivers)[-1]
-        if usuario:
-            cs = (f"DRIVER={{{driver}}};SERVER={servidor};DATABASE={base};UID={usuario};PWD={clave};"
-                  "TrustServerCertificate=yes;Encrypt=no")
-        else:
-            cs = (f"DRIVER={{{driver}}};SERVER={servidor};DATABASE={base};Trusted_Connection=yes;"
-                  "TrustServerCertificate=yes;Encrypt=no")
-        return pyodbc.connect(cs, autocommit=True)
+        # La preferencia de controlador vive en tools/conexion_odbc.py: el legacy
+        # «SQL Server» de Windows (DBNETLIB) debe ser el último recurso, nunca el primero.
+        if str(RAIZ / "tools") not in sys.path:
+            sys.path.insert(0, str(RAIZ / "tools"))
+        from conexion_odbc import cadena_conexion
+        cs, _ = cadena_conexion(servidor, base, usuario, clave)
+        return pyodbc.connect(cs, autocommit=True, timeout=15)
 
     # ---------------- lectura ----------------
     def leer(self, sql: str) -> pd.DataFrame:
