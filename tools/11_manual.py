@@ -659,12 +659,18 @@ for b in pasos([
      "que SSMS intenta leer como T-SQL. El script lleva una guardia que lo detecta, avisa "
      "«MODO SQLCMD APAGADO» y no ejecuta nada."),
     ("Editar la única línea que se toca", "Pulsa Ctrl+F y busca "
-     "<font face='Mono'>usp_set_parametro</font> (una sola aparición). Debe apuntar a tu carpeta "
-     "<font face='Mono'>data\\raw</font>. <b>Si instalaste el proyecto en "
-     "C:\\INF432_PF_G47, la línea ya viene correcta y no tienes que cambiar nada</b>:"),
+     "<font face='Mono'>:setvar RutaRepo</font> (una sola aparición). Es la carpeta raíz del "
+     "repositorio en tu máquina; de ella se derivan las 14 rutas de archivos y la carpeta de "
+     "datos. <b>Si instalaste el proyecto en C:\\INF432_PF_G47, ya viene correcta y no tienes "
+     "que cambiar nada</b>:"),
 ]):
     A(b)
-for b in code("""EXEC Control.usp_set_parametro @clave = 'ruta_datos', @valor = N'C:\\INF432_PF_G47\\data\\raw\\';"""):
+for b in code(""":setvar RutaRepo "C:\\INF432_PF_G47"
+"""):
+    A(b)
+p("La línea de la ruta de datos se arma sola con esa variable, así que ya no hay una segunda "
+  "línea que editar:")
+for b in code("""EXEC Control.usp_set_parametro @clave = 'ruta_datos', @valor = N'$(RutaRepo)\\data\\raw\\';"""):
     A(b)
 for b in box("Aquí la barra final SÍ se puede poner",
              "En T-SQL la barra invertida no es un carácter de escape, así que "
@@ -683,12 +689,16 @@ for b in pasos([
      "los muestra en la cuadrícula. Si solo miras Mensajes parecerá que no salió nada."),
 ]):
     A(b)
-for b in box("Si SSMS dice «no se encuentra el archivo sql/00_…»",
-             "Las rutas <font face='Mono'>:r</font> son relativas a la carpeta de trabajo de SSMS. "
-             "La solución más segura es usar el comando de Python del punto 2.2, o abrir SSMS "
-             "<b>desde</b> la carpeta del proyecto: en PowerShell escribe "
-             "<font face='Mono'>cd C:\\INF432_PF_G47</font> y luego "
-             "<font face='Mono'>ssms sql\\ejecutar_todo.sql</font>.", "warn"):
+for b in box("Por qué las rutas son absolutas",
+             "SSMS resuelve las rutas relativas de <font face='Mono'>:r</font> desde <b>su propio "
+             "directorio de trabajo</b>, no desde la carpeta del script. Con rutas relativas "
+             "responde «Error irrecuperable de scripting. No se encuentra el directorio en la ruta "
+             "especificada para el comando ':r'». Por eso el archivo usa "
+             "<font face='Mono'>:r \"$(RutaRepo)\\sql\\...\"</font>: una sola variable "
+             "arregla las 14 rutas. Si tu copia es antigua y tiene "
+             "<font face='Mono'>:r sql/...</font>, pulsa <b>Ctrl+H</b> y reemplaza "
+             "<font face='Mono'>:r sql/</font> por "
+             "<font face='Mono'>:r C:\\INF432_PF_G47\\sql\\</font> en todo el archivo.", "warn"):
     A(b)
 
 h2("2.4 Comprobar en SSMS que las tres capas existen")
@@ -1688,6 +1698,11 @@ for b in tb(["Código", "Mensaje o síntoma", "Causa y arreglo"],
               "SQLCMD y vuelve a F5. Si además viste «Bronce cargada / Plata cargada», es que "
               "los procedimientos ya existían de una carga anterior con el script de Python: "
               "solo corrieron los EXEC, no se recreó ninguna estructura."],
+             ["E-05b", "SSMS: «Error irrecuperable de scripting. No se encuentra el directorio en la ruta especificada para el comando ':r'»",
+              "El Modo SQLCMD ya está activo, pero las rutas :r son relativas y SSMS las busca "
+              "desde su propio directorio de trabajo. Usa la versión actual de ejecutar_todo.sql, "
+              "que declara :setvar RutaRepo y arma las rutas absolutas. En una copia antigua: "
+              "Ctrl+H y reemplaza :r sql/ por :r C:\\INF432_PF_G47\\sql\\ (punto 2.3)."],
              ["E-06", "Notebook: «no such function: STDEV» o error de conexión",
               "Las variables de entorno no están puestas en esa ventana de PowerShell. "
               "Repite el punto 3.1 en la misma ventana donde ejecutas."],

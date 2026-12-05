@@ -7,7 +7,8 @@
    COMO EJECUTARLO (dos formas equivalentes)
    ---------------------------------------------------------------------------
    A) SSMS:  Menu Consulta > Modo SQLCMD (obligatorio, los :r lo necesitan).
-      Abrir este archivo, editar la linea de @ruta de abajo, y ejecutar (F5).
+      Abrir este archivo, editar UNICA linea --:setvar RutaRepo "C:\..."-- con la
+      carpeta del repositorio en esta maquina, y ejecutar (F5).
       IMPORTANTE: abrir el archivo desde la raiz del repositorio o ejecutar
       primero  :setvar ...  no es necesario; los :r usan rutas relativas al
       directorio de trabajo de SSMS, que es la carpeta del script.
@@ -41,6 +42,15 @@
    archivos del repositorio. La guardia de abajo lo detecta y no ejecuta nada.
    --------------------------------------------------------------------------- */
 :setvar ModoSQLCMD 1
+
+/* ---------------------------------------------------------------------------
+   UNICA LINEA QUE HAY QUE EDITAR: carpeta raiz del repositorio en ESTA maquina.
+   De ella se derivan las 14 rutas :r de abajo y la ruta de los archivos de datos.
+   Las rutas :r relativas NO sirven: SSMS las resuelve desde su propio directorio
+   de trabajo, no desde la carpeta del script, y responde «No se encuentra el
+   directorio en la ruta especificada para el comando ':r'».
+   --------------------------------------------------------------------------- */
+:setvar RutaRepo "C:\INF432_PF_G47"
 GO
 IF N'$(ModoSQLCMD)' <> N'1'
 BEGIN
@@ -56,40 +66,40 @@ PRINT ' Inicio: ' + CONVERT(VARCHAR(30), SYSDATETIME(), 120);
 PRINT '====================================================================';
 GO
 
-:r sql/00_base_y_esquemas/01_crear_base_y_esquemas.sql
-:r sql/00_base_y_esquemas/02_tablas_control.sql
-:r sql/00_base_y_esquemas/03_parametros_y_utilidades.sql
+:r "$(RutaRepo)\sql\00_base_y_esquemas\01_crear_base_y_esquemas.sql"
+:r "$(RutaRepo)\sql\00_base_y_esquemas\02_tablas_control.sql"
+:r "$(RutaRepo)\sql\00_base_y_esquemas\03_parametros_y_utilidades.sql"
 GO
 
 /* >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-   UNICA LINEA A EDITAR: carpeta data/raw del repositorio, vista desde el
-   SERVIDOR de SQL Server, con barra final. Ejemplo:
-   N'C:\Users\usuario\Documents\INF432_PF_G47\data\raw\'
+   La ruta de los datos se deriva de $(RutaRepo), declarada arriba. No hay que
+   tocar esta linea: queda N'<RutaRepo>\data\raw\'. La barra final es opcional,
+   el procedimiento la agrega si falta.
    >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
 USE INF432_PF_G47;
 GO
-EXEC Control.usp_set_parametro @clave = 'ruta_datos', @valor = N'C:\INF432_PF_G47\data\raw\';
+EXEC Control.usp_set_parametro @clave = 'ruta_datos', @valor = N'$(RutaRepo)\data\raw\';
 GO
 
-:r sql/01_bronze/01_tablas_bronce.sql
-:r sql/01_bronze/02_sp_cargar_bronce.sql
+:r "$(RutaRepo)\sql\01_bronze\01_tablas_bronce.sql"
+:r "$(RutaRepo)\sql\01_bronze\02_sp_cargar_bronce.sql"
 GO
 EXEC Bronce.usp_cargar_bronce;
 GO
 
-:r sql/02_silver/01_tablas_plata.sql
-:r sql/02_silver/02_sp_cargar_plata.sql
+:r "$(RutaRepo)\sql\02_silver\01_tablas_plata.sql"
+:r "$(RutaRepo)\sql\02_silver\02_sp_cargar_plata.sql"
 GO
 EXEC Plata.usp_cargar_plata;
 GO
 
-:r sql/03_gold/01_dimensiones.sql
-:r sql/03_gold/02_hechos.sql
-:r sql/03_gold/03_sp_cargar_dimensiones.sql
-:r sql/03_gold/04_sp_cargar_hechos.sql
-:r sql/03_gold/05_vistas_mineria.sql
-:r sql/03_gold/06_indices_y_diccionario.sql
-:r sql/03_gold/07_sp_resultados_mineria.sql
+:r "$(RutaRepo)\sql\03_gold\01_dimensiones.sql"
+:r "$(RutaRepo)\sql\03_gold\02_hechos.sql"
+:r "$(RutaRepo)\sql\03_gold\03_sp_cargar_dimensiones.sql"
+:r "$(RutaRepo)\sql\03_gold\04_sp_cargar_hechos.sql"
+:r "$(RutaRepo)\sql\03_gold\05_vistas_mineria.sql"
+:r "$(RutaRepo)\sql\03_gold\06_indices_y_diccionario.sql"
+:r "$(RutaRepo)\sql\03_gold\07_sp_resultados_mineria.sql"
 GO
 EXEC Oro.usp_cargar_dimensiones;
 EXEC Oro.usp_cargar_hechos;
