@@ -16,6 +16,9 @@ tres de esos casos sin necesitar servidor:
      DDL del repositorio crea: erratas que serían el error 208 al ejecutar.
   C) SELECT * INTO #t FROM (derivada): todas las columnas de la derivada necesitan
      nombre; si una expresión no lleva alias, SQL Server rechaza el SELECT INTO.
+  D) Alias con prefijo de tabla: `p.categoria = CASE ...` es «Sintaxis incorrecta
+     cerca de '='» (102). El alias va sin prefijo: `categoria = CASE ...`.
+  E) COUNT(DISTINCT x) OVER (...): T-SQL no lo admite (10759).
 
 Uso:  python tools/04b_validar_semantica.py
 Sale con código 0 si todo pasa, 1 si hay hallazgos.
@@ -182,20 +185,111 @@ def check_select_into(ruta: Path, texto: str) -> list[str]:
     return malos
 
 
+def lotes_go(texto: str):
+    limpio = "\n".join(l for l in texto.splitlines()
+                       if not re.match(r"^\s*:(r|on|setvar|!!)", l, re.I))
+    return [b.strip() for b in re.split(r"^\s*GO\s*(?:\d+)?\s*$", limpio, flags=re.I | re.M)
+            if b and b.strip() and not b.strip().isdigit()]
+
+
+def regiones_proyeccion(limpio: str):
+    """Trozos de lista de SELECT (hasta el FROM de nivel 0), sin cadenas ni comentarios."""
+    for m in re.finditer(r"\bSELECT\b", limpio, re.I):
+        i, n, prof = m.end(), len(limpio), 0
+        while i < n:
+            c = limpio[i]
+            if c == "(":
+                prof += 1
+            elif c == ")":
+                prof -= 1
+                if prof < 0:
+                    break
+            elif prof == 0:
+                if limpio[i] == ";":
+                    break
+                if re.match(r"FROM\b", limpio[i:], re.I) and (i == 0 or not limpio[i - 1].isalnum()):
+                    break
+            i += 1
+        yield m.end(), limpio[m.end():i]
+
+
+def items_proyeccion(region: str):
+    """Divide la lista por comas de nivel 0 (los paréntesis no cuentan)."""
+    prof, prev, i, n = 0, 0, 0, len(region)
+    while i < n:
+        c = region[i]
+        if c == "(":
+            prof += 1
+        elif c == ")":
+            prof -= 1
+        elif c == "," and prof == 0:
+            yield region[prev:i]
+            prev = i + 1
+        i += 1
+    yield region[prev:]
+
+
+def check_alias_calificado(ruta: Path, texto: str) -> list[str]:
+    """D) `alias = expresión` no admite prefijo de tabla: `p.categoria = CASE ...`.
+
+    SQL Server responde «Sintaxis incorrecta cerca de '='» (102). Hace falta mirarlo
+    en el texto: sqlglot lo normaliza a `categoria` y borra el prefijo, así que del
+    AST no se puede recuperar el error.
+    """
+    limpio = sin_cadenas_ni_comentarios(texto)
+    malos, vistos = [], set()
+    for pos, region in regiones_proyeccion(limpio):
+        for item in items_proyeccion(region):
+            item = re.sub(r"^\s*(DISTINCT|ALL)\b", "", item, flags=re.I)
+            item = re.sub(r"^\s*TOP\s*\(\s*\d+\s*\)\s*(PERCENT\s*)?", "", item, flags=re.I)
+            m = re.match(r"\s*(\w+)\.(\w+)\s*=(?!=)", item)
+            if m:
+                clave = (m.group(1), m.group(2))
+                if clave in vistos:
+                    continue
+                vistos.add(clave)
+                linea = texto[:pos].count("\n") + 1
+                malos.append(f"{ruta.relative_to(RAIZ)}:{linea} · "
+                             f"«{m.group(1)}.{m.group(2)} = ...» usa un alias con prefijo de "
+                             f"tabla. Escribe solo «{m.group(2)} = ...» (error 102).")
+    return malos
+
+
+def check_distinct_over(ruta: Path, texto: str) -> list[str]:
+    """E) T-SQL no admite COUNT(DISTINCT x) OVER (...): error 10759."""
+    malos = []
+    for lote in lotes_go(texto):
+        try:
+            sentencias = sqlglot.parse(lote, read="tsql")
+        except Exception:                                        # noqa: BLE001
+            continue
+        for st in sentencias:
+            if st is None:
+                continue
+            for w in st.find_all(exp.Window):
+                f = w.this
+                if isinstance(f, exp.AggFunc) and isinstance(f.this, exp.Distinct):
+                    malos.append(f"{ruta.relative_to(RAIZ)} · {w.sql(dialect='tsql')[:70]} : "
+                                 f"T-SQL no permite DISTINCT dentro de una ventana (10759).")
+    return malos
+
+
 def main() -> int:
     from consola import utf8
     utf8()
     archivos = sorted(SQL.rglob("*.sql"))
     creados = objetos_creados(archivos)
-    a = b = c = 0
+    a = b = c = d = e = 0
     detalles: list[str] = []
     for ruta in archivos:
         texto = ruta.read_text(encoding="utf-8-sig")
         h1 = check_ctes(ruta, texto)
         h2 = check_objetos(ruta, texto, creados)
         h3 = check_select_into(ruta, texto)
-        a += len(h1); b += len(h2); c += len(h3)
-        detalles += h1 + h2 + h3
+        h4 = check_alias_calificado(ruta, texto)
+        h5 = check_distinct_over(ruta, texto)
+        a += len(h1); b += len(h2); c += len(h3); d += len(h4); e += len(h5)
+        detalles += h1 + h2 + h3 + h4 + h5
     print("=" * 78)
     print(" VALIDACIÓN SEMÁNTICA T-SQL (sin servidor)")
     print("=" * 78)
@@ -204,9 +298,11 @@ def main() -> int:
     print(f"A) CTE con varios consumidores: {a}")
     print(f"B) Objetos inexistentes       : {b}")
     print(f"C) SELECT INTO sin alias      : {c}")
-    for d in detalles:
-        print(f"\n  [HALLAZGO] {d}")
-    total = a + b + c
+    print(f"D) Alias con prefijo de tabla : {d}")
+    print(f"E) DISTINCT dentro de ventana : {e}")
+    for h in detalles:
+        print(f"\n  [HALLAZGO] {h}")
+    total = a + b + c + d + e
     print("\nRESULTADO:", "PASS · sin hallazgos" if total == 0 else f"REVISAR · {total} hallazgos")
     return 0 if total == 0 else 1
 

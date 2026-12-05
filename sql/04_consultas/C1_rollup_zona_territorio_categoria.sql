@@ -12,7 +12,7 @@ GO
 SELECT
     zona_comercial   = CASE WHEN GROUPING(t.zona_comercial)  = 1 THEN N'>> TOTAL GENERAL' ELSE t.zona_comercial END,
     territory_name   = CASE WHEN GROUPING(t.territory_name)  = 1 THEN N'>> Subtotal zona'  ELSE t.territory_name END,
-    p.categoria      = CASE WHEN GROUPING(p.categoria)       = 1 THEN N'>> Subtotal territorio' ELSE p.categoria END,
+    categoria        = CASE WHEN GROUPING(p.categoria)       = 1 THEN N'>> Subtotal territorio' ELSE p.categoria END,
     nivel            = GROUPING(t.zona_comercial) * 4 + GROUPING(t.territory_name) * 2 + GROUPING(p.categoria),
     venta_neta       = SUM(v.venta_neta),
     margen_bruto     = SUM(v.margen_bruto),

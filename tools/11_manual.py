@@ -844,7 +844,7 @@ for b in tb(["#", "Qué ejecutas", "Resultado esperado"],
              ["4", "P4_integridad_y_requisitos.sql", "19 requisitos cumplidos"],
              ["5", "tools/03_verificar_sqlserver.py", "83 verificaciones · 83 OK · PASS"],
              ["6", "tools/04_validar_sql.py", "26 archivos · 497 sentencias · 0 errores"],
-             ["6b", "tools/04b_validar_semantica.py", "26 archivos · 88 objetos · 0 hallazgos"],
+             ["6b", "tools/04b_validar_semantica.py", "5 comprobaciones (A-E) · 0 hallazgos"],
              ["7", "Consulta de conteo del punto 3.3", "366 / 207 / 5909 / 7"]],
             [0.9, 8.3, 8.0]):
     A(b)
@@ -1663,6 +1663,11 @@ for b in tb(["Código", "Mensaje o síntoma", "Causa y arreglo"],
               "los 20 bloques se materializan en tablas temporales. Sustituye el archivo por el "
               "de la versión actual (o vuelve a extraer el ZIP) y repite la carga; "
               "python tools/04b_validar_semantica.py debe decir 0 hallazgos."],
+             ["E-04e", "Al ejecutar C1: «Sintaxis incorrecta cerca de '='» (102)",
+              "Copia antigua de sql/04_consultas/C1_rollup_zona_territorio_categoria.sql. "
+              "Un alias de columna no puede llevar prefijo de tabla: p.categoria = CASE ... "
+              "debe ser categoria = CASE ... Ya está corregido; compruébalo con "
+              "python tools/04b_validar_semantica.py (comprobación D)."],
              ["E-05", "SSMS: «Sintaxis incorrecta cerca de ':'»",
               "No activaste el Modo SQLCMD. Menú Consulta → Modo SQLCMD, y vuelve a F5."],
              ["E-06", "Notebook: «no such function: STDEV» o error de conexión",

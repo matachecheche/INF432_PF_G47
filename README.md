@@ -186,7 +186,7 @@ INF432_PF_G47/
 | `02_cargar_dw.py` | Ejecuta los 14 DDL/SP en orden contra SQL Server, expandiendo `:r` y `$(var)` |
 | `03_verificar_sqlserver.py` | 83 verificaciones del DW contra `cifras_control_esperadas.json` (`--local` para la réplica) |
 | `04_validar_sql.py` | Valida los 26 archivos T-SQL con `sqlglot` (26 archivos · 497 sentencias · 0 errores) |
-| `04b_validar_semantica.py` | Comprueba lo que la sintaxis no ve: CTE con varios consumidores, objetos inexistentes y `SELECT INTO` sin alias (26 archivos · 88 objetos · 0 hallazgos) |
+| `04b_validar_semantica.py` | Comprueba lo que la sintaxis no ve: A) CTE con varios consumidores, B) objetos inexistentes, C) `SELECT INTO` sin alias, D) alias con prefijo de tabla, E) `DISTINCT` dentro de ventana (26 archivos · 0 hallazgos) |
 | `consola.py` | Pone la consola de Windows en UTF-8 para que no salgan `Â·` ni `conexiÃ³n` |
 | `05_generar_powerbi.py` | Genera los CSV de las páginas, las 6 maquetas PNG y el PDF de informes |
 | `06_consultas_local.py` | Ejecuta C1…C7 sobre la réplica y guarda los 9 CSV de resultado |
