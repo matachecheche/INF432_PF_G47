@@ -444,10 +444,34 @@ for b in pasos([
 h2("1.8 Instalar las librerías de Python")
 p("Abre PowerShell y escribe estos dos comandos, uno por uno, pulsando Enter después de cada uno.")
 for b in code("""cd C:\\INF432_PF_G47
-pip install -r mineria\\requirements.txt"""):
+python -m pip install --upgrade pip
+python -m pip install -r mineria\\requirements.txt"""):
     A(b)
 p("Tarda entre 3 y 10 minutos. Verás muchas líneas de descarga. Al final debe volver el símbolo "
   "del sistema sin ningún mensaje rojo que diga «ERROR». Las líneas amarillas de aviso son normales.")
+for b in box("Usa siempre python -m pip, no pip a secas",
+             "Si tienes más de un Python instalado (el de python.org, el de la Microsoft Store, "
+             "Anaconda…), <font face='Mono'>pip</font> puede instalar en uno distinto del que "
+             "ejecuta <font face='Mono'>python</font>. Entonces luego aparece "
+             "<font face='Mono'>ModuleNotFoundError: No module named 'pyodbc'</font> aunque "
+             "«ya lo instalaste». Con <font face='Mono'>python -m pip</font> se instala "
+             "exactamente en el intérprete que vas a usar. Compruébalo con "
+             "<font face='Mono'>python -c \"import sys; print(sys.executable)\"</font>.", "warn"):
+    A(b)
+h3("Comprobar que las librerías quedaron instaladas")
+for b in code("""python -c "import pyodbc; print('pyodbc OK', pyodbc.drivers())"
+python -c "import pandas, sklearn, prophet, pmdarima; print('mineria OK')"
+"""):
+    A(b)
+for b in box("Qué deberías ver",
+             "<font face='Mono'>pyodbc OK ['ODBC Driver 18 for SQL Server']</font> y "
+             "<font face='Mono'>mineria OK</font>.<br/>"
+             "Si <font face='Mono'>pyodbc OK []</font> sale con la lista vacía, la librería está "
+             "pero falta el <b>controlador ODBC</b> del sistema: instálalo (punto 1.5).<br/>"
+             "Si dice <font face='Mono'>No module named 'pyodbc'</font>, instálalo directo: "
+             "<font face='Mono'>python -m pip install pyodbc pandas</font>. Con eso ya puedes "
+             "cargar el DW; Prophet y pmdarima solo hacen falta en la Parte 3.", "ok"):
+    A(b)
 for b in box("Si pip falla con Prophet",
              "Prophet necesita compilar. Si ves un error de «Microsoft Visual C++ 14.0 or greater is "
              "required», instala «Build Tools for Visual Studio» con la carga de trabajo "
@@ -459,7 +483,7 @@ h2("1.9 Comprobación de las instalaciones")
 p("Escribe estos comandos en PowerShell. Si los seis responden, la Parte 1 está completa.")
 for b in tb(["Comando", "Debe responder"],
             [["python --version", "Python 3.11 / 3.12 / 3.13"],
-             ["pip --version", "pip 24.x desde …"],
+             ["python -m pip --version", "pip 24.x desde … (la ruta debe coincidir con la de python)"],
              ["git --version", "git version 2.4x"],
              ["python -c \"import pandas, sklearn, prophet, pmdarima; print('OK')\"", "OK"],
              ["python -c \"import pyodbc; print(pyodbc.drivers())\"",
@@ -1375,7 +1399,7 @@ h2("Instalación y carga")
 for b in checks([
     "SQL Server instalado y el servicio arrancado (SSMS conecta).",
     "SSMS, Python, Git, ODBC 18 y Power BI Desktop instalados.",
-    "pip install -r mineria/requirements.txt terminó sin errores rojos.",
+    "python -m pip install -r mineria\\requirements.txt terminó sin errores rojos.",
     "El proyecto está en C:\\INF432_PF_G47.",
     "La carga completa terminó sin [ERROR].",
     "Bronce tiene 20 tablas, Plata 20, Oro 22, Control 5.",
@@ -1489,8 +1513,16 @@ for b in tb(["Código", "Mensaje o síntoma", "Causa y arreglo"],
               "El servicio está detenido. Menú Inicio → «Sql Server Configuration Manager» → "
               "SQL Server Services → clic derecho en SQL Server (SQLEXPRESS) → Start. "
               "Verifica también que el nombre sea localhost\\SQLEXPRESS y no localhost."],
-             ["E-02", "«No hay ODBC Driver for SQL Server»",
-              "Falta el controlador. Instálalo (punto 1.5) y vuelve a abrir PowerShell."],
+             ["E-02", "«No hay ODBC Driver for SQL Server» / pyodbc.drivers() sale []",
+              "La librería pyodbc está, pero falta el controlador del sistema. Instala el "
+              "ODBC Driver 18 (punto 1.5), cierra PowerShell y vuelve a abrirlo."],
+             ["E-02b", "ModuleNotFoundError: No module named 'pyodbc' (o pandas, o prophet)",
+              "Las librerías no están en el Python que estás usando. Casi siempre es porque se "
+              "instaló con pip a secas y hay varios Python. Arréglalo con: "
+              "python -m pip install pyodbc pandas  ·  y para todo el proyecto: "
+              "python -m pip install -r mineria\\requirements.txt. "
+              "Verifica con python -c \"import sys; print(sys.executable)\" que ese es el "
+              "intérprete que quieres usar."],
              ["E-03", "BULK INSERT: «No se puede abrir el archivo» / «Operating system error 3»",
               "La ruta está mal. Debe ser la carpeta data/raw <b>vista por el servidor</b> y "
               "apuntar a la carpeta data/raw. Revisa que exista "
@@ -1560,7 +1592,8 @@ for b in code("""python --version
 git --version
 python -c "import pyodbc; print(pyodbc.drivers())"
 cd C:\\INF432_PF_G47
-pip install -r mineria\\requirements.txt"""):
+python -m pip install --upgrade pip
+python -m pip install -r mineria\\requirements.txt"""):
     A(b)
 h2("B · Cargar el DW (primera vez)")
 for b in code("""cd C:\\INF432_PF_G47
