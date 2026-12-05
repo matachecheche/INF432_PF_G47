@@ -87,12 +87,21 @@ BEGIN
             EXEC sp_executesql @sql;
 
             /* ROWTERMINATOR 0x0a: los archivos del repo usan LF.
-               CODEPAGE 65001 = UTF-8. KEEPNULLS: el vacio queda vacio, no NULL. */
+               CODEPAGE 65001 = UTF-8.
+
+               FORMAT='CSV' + FIELDQUOTE en los archivos separados por coma:
+               plan_comercial_metas.csv trae los importes entrecomillados con coma
+               decimal ("USD 671.000,00"). Sin FORMAT='CSV' el BULK INSERT parte
+               tambien dentro de las comillas, descoloca las columnas desde la 3a y
+               todas las metas se rechazan (M03). Requiere SQL Server 2017+.
+               Los 18 archivos de AdventureWorks van con tabulador y no llevan
+               comillas, asi que a esos no se les aplica. */
             SET @sql = N'BULK INSERT Bronce.' + QUOTENAME(@tabla) + N' FROM ''' + @ruta + @sub + N'\' + @archivo + N'''
                         WITH (FIRSTROW = ' + CAST(@first AS NVARCHAR(10)) + N',
                               FIELDTERMINATOR = ''' + @sep + N''',
                               ROWTERMINATOR = ''0x0a'',
                               CODEPAGE = ''65001'',
+                              ' + CASE WHEN @sep = N',' THEN N'FORMAT = ''CSV'', FIELDQUOTE = ''"'', ' ELSE N'' END + N'
                               TABLOCK, MAXERRORS = 0);';
             EXEC sp_executesql @sql;
 

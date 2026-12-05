@@ -795,8 +795,8 @@ BEGIN
         SELECT * INTO #c180 FROM (
             SELECT terr_txt = UPPER(REPLACE(REPLACE(REPLACE(LTRIM(RTRIM(REPLACE(Territorio, CHAR(13), N''))), N'  ', N' '), N'  ', N' '), N'  ', N' ')),
                    mes_txt  = UPPER(REPLACE(REPLACE(LTRIM(RTRIM(REPLACE(Mes, CHAR(13), N''))), N'/', N'-'), N' ', N'-')),
-                   meta_txt = REPLACE(REPLACE(REPLACE(UPPER(LTRIM(RTRIM(REPLACE(Meta_Ingresos_USD, CHAR(13), N'')))), N'USD', N''), N'.', N''), N',', N'.'),
-                   ppto_txt = REPLACE(REPLACE(REPLACE(UPPER(LTRIM(RTRIM(REPLACE(Presupuesto_Marketing_USD, CHAR(13), N'')))), N'USD', N''), N'.', N''), N',', N'.'),
+                   meta_txt = LTRIM(RTRIM(REPLACE(REPLACE(REPLACE(UPPER(LTRIM(RTRIM(REPLACE(Meta_Ingresos_USD, CHAR(13), N'')))), N'USD', N''), N'.', N''), N',', N'.'))),
+                   ppto_txt = LTRIM(RTRIM(REPLACE(REPLACE(REPLACE(UPPER(LTRIM(RTRIM(REPLACE(Presupuesto_Marketing_USD, CHAR(13), N'')))), N'USD', N''), N'.', N''), N',', N'.'))),
                    zona = LTRIM(RTRIM(REPLACE(Zona_Comercial, CHAR(13), N''))),
                    gerencia = LTRIM(RTRIM(REPLACE(Gerencia_Zona, CHAR(13), N''))),
                    canal = LTRIM(RTRIM(REPLACE(Canal_Prioritario, CHAR(13), N''))),

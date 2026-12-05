@@ -19,6 +19,8 @@ tres de esos casos sin necesitar servidor:
   D) Alias con prefijo de tabla: `p.categoria = CASE ...` es «Sintaxis incorrecta
      cerca de '='» (102). El alias va sin prefijo: `categoria = CASE ...`.
   E) COUNT(DISTINCT x) OVER (...): T-SQL no lo admite (10759).
+  F) BULK INSERT de archivos con coma sin FORMAT='CSV': los campos entrecomillados
+     con comas internas se parten y las columnas se descolocan.
 
 Uso:  python tools/04b_validar_semantica.py
 Sale con código 0 si todo pasa, 1 si hay hallazgos.
@@ -274,12 +276,34 @@ def check_distinct_over(ruta: Path, texto: str) -> list[str]:
     return malos
 
 
+def check_bulk_csv(ruta: Path, texto: str) -> list[str]:
+    """F) BULK INSERT de archivos separados por coma sin FORMAT='CSV'.
+
+    Sin FORMAT='CSV' + FIELDQUOTE, BULK INSERT parte también dentro de los campos
+    entrecomillados. En plan_comercial_metas.csv los importes son "USD 671.000,00":
+    se descolocan las columnas y todas las metas acaban rechazadas.
+    """
+    # Se quitan SOLO los comentarios (no las cadenas): el SQL dinámico vive dentro
+    # de un literal, y un comentario que mencione FORMAT='CSV' daría falso negativo.
+    cuerpo = re.sub(r"/\*.*?\*/", " ", texto, flags=re.S)
+    cuerpo = re.sub(r"--[^\n]*", " ", cuerpo)
+    if "BULK INSERT" not in cuerpo.upper():
+        return []
+    usa_coma = re.search(r"N','", cuerpo) is not None
+    tiene_csv = re.search(r"FORMAT\s*=\s*'{1,2}CSV'{1,2}", cuerpo, re.I) is not None
+    if usa_coma and not tiene_csv:
+        return [f"{ruta.relative_to(RAIZ)} · carga archivos separados por coma pero el "
+                f"BULK INSERT no lleva FORMAT='CSV' + FIELDQUOTE: los campos entrecomillados "
+                f"con comas internas se parten y las columnas se descolocan."]
+    return []
+
+
 def main() -> int:
     from consola import utf8
     utf8()
     archivos = sorted(SQL.rglob("*.sql"))
     creados = objetos_creados(archivos)
-    a = b = c = d = e = 0
+    a = b = c = d = e = f = 0
     detalles: list[str] = []
     for ruta in archivos:
         texto = ruta.read_text(encoding="utf-8-sig")
@@ -288,8 +312,9 @@ def main() -> int:
         h3 = check_select_into(ruta, texto)
         h4 = check_alias_calificado(ruta, texto)
         h5 = check_distinct_over(ruta, texto)
-        a += len(h1); b += len(h2); c += len(h3); d += len(h4); e += len(h5)
-        detalles += h1 + h2 + h3 + h4 + h5
+        h6 = check_bulk_csv(ruta, texto)
+        a += len(h1); b += len(h2); c += len(h3); d += len(h4); e += len(h5); f += len(h6)
+        detalles += h1 + h2 + h3 + h4 + h5 + h6
     print("=" * 78)
     print(" VALIDACIÓN SEMÁNTICA T-SQL (sin servidor)")
     print("=" * 78)
@@ -300,9 +325,10 @@ def main() -> int:
     print(f"C) SELECT INTO sin alias      : {c}")
     print(f"D) Alias con prefijo de tabla : {d}")
     print(f"E) DISTINCT dentro de ventana : {e}")
+    print(f"F) BULK INSERT coma sin CSV   : {f}")
     for h in detalles:
         print(f"\n  [HALLAZGO] {h}")
-    total = a + b + c + d + e
+    total = a + b + c + d + e + f
     print("\nRESULTADO:", "PASS · sin hallazgos" if total == 0 else f"REVISAR · {total} hallazgos")
     return 0 if total == 0 else 1
 
