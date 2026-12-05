@@ -391,7 +391,9 @@ for b in pasos([
 h2("1.4 Instalar Python")
 for b in pasos([
     ("Descargar", "Entra a <font face='Mono'>python.org/downloads</font> y descarga "
-     "<b>Python 3.12</b> para Windows (64-bit). Sirve 3.11, 3.12 o 3.13."),
+     "<b>Python 3.13</b> para Windows (64-bit). Sirve 3.11, 3.12 o 3.13. "
+     "<b>No uses 3.14 ni más nuevo</b>: las librerías del proyecto no tienen binario para 3.14 "
+     "y pip intentaría compilarlas (punto 1.8)."),
     ("MUY IMPORTANTE: marcar la casilla", "En la primera pantalla del instalador, abajo, marca "
      "<b>«Add python.exe to PATH»</b>. Si no la marcas, ningún comando de este manual funcionará."),
     ("Instalar", "Pulsa <b>Install Now</b> y espera."),
@@ -402,9 +404,15 @@ for b in pasos([
     A(b)
 for b in code("python --version"):
     A(b)
-for b in box("Qué deberías ver", "Algo como <font face='Mono'>Python 3.12.7</font>. Si dice "
+for b in box("Qué deberías ver", "Algo como <font face='Mono'>Python 3.13.7</font>. Si dice "
              "«no se reconoce como nombre de un cmdlet», no marcaste la casilla del PATH: vuelve a "
              "ejecutar el instalador, elige <b>Modify</b> y márcala.", "ok"):
+    A(b)
+for b in box("Si ya tienes Python 3.14, NO lo desinstales",
+             "Se puede tener 3.13 al lado. Con el gestor de Python que trae Windows hoy basta "
+             "<font face='Mono'>py install 3.13</font> y luego <font face='Mono'>py list</font> "
+             "para verlo. El punto 1.8 crea la carpeta <font face='Mono'>.venv</font> con 3.13 "
+             "solo para este proyecto: tu 3.14 queda intacto.", "tip"):
     A(b)
 
 h2("1.5 Instalar el controlador ODBC (para que Python hable con SQL Server)")
@@ -442,13 +450,48 @@ for b in pasos([
     A(b)
 
 h2("1.8 Instalar las librerías de Python")
-p("Abre PowerShell y escribe estos dos comandos, uno por uno, pulsando Enter después de cada uno.")
+p("El proyecto fija las versiones exactas con las que salieron las cifras del informe. Esas "
+  "versiones tienen binario para Windows hasta <b>Python 3.13</b>. El script de abajo busca un "
+  "Python 3.11-3.13 en tu máquina, crea con él la carpeta <font face='Mono'>.venv</font> (un "
+  "Python aislado solo para este proyecto) e instala todo ahí. Funciona aunque tu Python "
+  "principal sea 3.14.")
 for b in code("""cd C:\\INF432_PF_G47
-python -m pip install --upgrade pip
+python tools/00_preparar_entorno.py"""):
+    A(b)
+p("Tarda entre 3 y 10 minutos. Al final imprime una lista <font face='Mono'>OK</font> con las "
+  "versiones y los controladores ODBC. Después <b>activa</b> el entorno:")
+for b in code(""".venv\\Scripts\\Activate.ps1"""):
+    A(b)
+for b in box("Si PowerShell no deja ejecutar el script de activación",
+             "Escribe <font face='Mono'>Set-ExecutionPolicy -Scope Process -ExecutionPolicy "
+             "Bypass</font>, responde <b>S</b> y repite la activación. Ese permiso dura solo "
+             "mientras la ventana esté abierta; no cambia la configuración de Windows.", "warn"):
+    A(b)
+p("El prompt debe empezar ahora por <font face='Mono'>(.venv)</font>. <b>Activa el entorno cada "
+  "vez que abras PowerShell</b>, antes de cualquier comando de las Partes 2 a 7. Si no ves "
+  "<font face='Mono'>(.venv)</font>, los comandos usarán el Python equivocado.")
+for b in box("Si dice «No hay ningún Python 3.11-3.13 instalado»",
+             "Instala 3.13 sin quitar el que tienes: <font face='Mono'>py install 3.13</font> "
+             "(o <font face='Mono'>winget install -e --id Python.Python.3.13</font>, o el "
+             "instalador de python.org). Cierra PowerShell, ábrelo de nuevo y repite el comando. "
+             "Mientras tanto puedes seguir con la Parte 2: "
+             "<font face='Mono'>python tools/00_preparar_entorno.py --solo-carga</font> instala "
+             "solo <font face='Mono'>pyodbc</font> y <font face='Mono'>pandas</font>, que es lo "
+             "único que necesita la carga del DW.", "warn"):
+    A(b)
+h3("Alternativa: instalar a mano (solo si tu Python ya es 3.11-3.13)")
+for b in code("""python -m pip install --upgrade pip
 python -m pip install -r mineria\\requirements.txt"""):
     A(b)
-p("Tarda entre 3 y 10 minutos. Verás muchas líneas de descarga. Al final debe volver el símbolo "
-  "del sistema sin ningún mensaje rojo que diga «ERROR». Las líneas amarillas de aviso son normales.")
+for b in box("Por qué falla en Python 3.14",
+             "Verás <font face='Mono'>Downloading scikit_learn-1.6.1.tar.gz</font>, cientos de "
+             "líneas de compilación con <font face='Mono'>cl</font> y <font face='Mono'>ninja</font>, "
+             "y al final <font face='Mono'>error: metadata-generation-failed</font>. No es un "
+             "problema de tu Visual Studio: <b>scikit-learn 1.6.1 y pandas 2.2.3 no publican "
+             "binario para 3.14</b>, así que pip intenta compilarlos. La solución no es instalar "
+             "otro compilador ni quitar los números de versión: es usar Python 3.13 en "
+             "<font face='Mono'>.venv</font> con el script de arriba.", "warn"):
+    A(b)
 for b in box("Usa siempre python -m pip, no pip a secas",
              "Si tienes más de un Python instalado (el de python.org, el de la Microsoft Store, "
              "Anaconda…), <font face='Mono'>pip</font> puede instalar en uno distinto del que "
@@ -472,17 +515,12 @@ for b in box("Qué deberías ver",
              "<font face='Mono'>python -m pip install pyodbc pandas</font>. Con eso ya puedes "
              "cargar el DW; Prophet y pmdarima solo hacen falta en la Parte 3.", "ok"):
     A(b)
-for b in box("Si pip falla con Prophet",
-             "Prophet necesita compilar. Si ves un error de «Microsoft Visual C++ 14.0 or greater is "
-             "required», instala «Build Tools for Visual Studio» con la carga de trabajo "
-             "<b>Desarrollo para el escritorio con C++</b> y repite el comando. En Python 3.11/3.12 "
-             "de 64 bits normalmente no hace falta.", "warn"):
-    A(b)
 
 h2("1.9 Comprobación de las instalaciones")
-p("Escribe estos comandos en PowerShell. Si los seis responden, la Parte 1 está completa.")
+p("Con el entorno activado (el prompt empieza por <font face='Mono'>(.venv)</font>) escribe "
+  "estos comandos. Si los seis responden, la Parte 1 está completa.")
 for b in tb(["Comando", "Debe responder"],
-            [["python --version", "Python 3.11 / 3.12 / 3.13"],
+            [["python --version", "Python 3.11 / 3.12 / 3.13 (nunca 3.14)"],
              ["python -m pip --version", "pip 24.x desde … (la ruta debe coincidir con la de python)"],
              ["git --version", "git version 2.4x"],
              ["python -c \"import pandas, sklearn, prophet, pmdarima; print('OK')\"", "OK"],
@@ -630,6 +668,13 @@ p("Los notebooks leen <b>solo vistas de la capa Oro</b>, entrenan los modelos y 
   "resultados de vuelta en Oro. Hay que ejecutarlos <b>en este orden</b>: el 2 compara con lo que "
   "produjo el 1.")
 h2("3.1 Decirle a Python dónde está el servidor")
+for b in box("Antes de empezar: activa el entorno",
+             "Si abriste PowerShell de nuevo, escribe "
+             "<font face='Mono'>cd C:\\INF432_PF_G47</font> y "
+             "<font face='Mono'>.venv\\Scripts\\Activate.ps1</font>. El prompt debe empezar "
+             "por <font face='Mono'>(.venv)</font>; si no, Prophet y pmdarima no se encontrarán.",
+             "tip"):
+    A(b)
 p("En la misma ventana de PowerShell, escribe estas líneas. Si tu servidor no es "
   "<font face='Mono'>localhost\\SQLEXPRESS</font>, cámbialo en la primera.")
 for b in code("""cd C:\\INF432_PF_G47
@@ -1513,6 +1558,14 @@ for b in tb(["Código", "Mensaje o síntoma", "Causa y arreglo"],
               "El servicio está detenido. Menú Inicio → «Sql Server Configuration Manager» → "
               "SQL Server Services → clic derecho en SQL Server (SQLEXPRESS) → Start. "
               "Verifica también que el nombre sea localhost\\SQLEXPRESS y no localhost."],
+             ["E-01b", "pip: «error: metadata-generation-failed» compilando scikit-learn (o pandas)",
+              "Tu Python es 3.14 o más nuevo y esas versiones no tienen binario para él. No "
+              "instales otro compilador ni quites los números de versión: ejecuta "
+              "python tools/00_preparar_entorno.py, que crea .venv con Python 3.13, y activa "
+              ".venv\\Scripts\\Activate.ps1 (punto 1.8)."],
+             ["E-01c", "«No module named prophet / pmdarima / sklearn» al ejecutar un notebook",
+              "La ventana de PowerShell no tiene el entorno activado. Escribe "
+              ".venv\\Scripts\\Activate.ps1 y comprueba que el prompt empiece por (.venv)."],
              ["E-02", "«No hay ODBC Driver for SQL Server» / pyodbc.drivers() sale []",
               "La librería pyodbc está, pero falta el controlador del sistema. Instala el "
               "ODBC Driver 18 (punto 1.5), cierra PowerShell y vuelve a abrirlo."],

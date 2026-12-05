@@ -62,7 +62,14 @@ negativas o no numéricas, 8 duplicados territorio-mes). Se rechazan y se regist
 
 ### 4.1 Con SQL Server (camino de la entrega)
 
-Requisitos: SQL Server 2019+ y SSMS (o `sqlcmd`), Python 3.11+, ODBC Driver 17/18 for SQL Server.
+Requisitos: SQL Server 2019+ y SSMS (o `sqlcmd`), **Python 3.11–3.13** (no 3.14: las versiones fijadas de pandas/scikit-learn no tienen wheel para 3.14), ODBC Driver 17/18 for SQL Server.
+
+Entorno de Python, en un comando (sirve aunque tu Python sea 3.14: busca un 3.11–3.13 y crea `.venv`):
+
+```powershell
+python tools/00_preparar_entorno.py
+.venv\Scripts\Activate.ps1
+```
 
 ```bash
 git clone <repo> INF432_PF_G47 && cd INF432_PF_G47
@@ -172,6 +179,7 @@ INF432_PF_G47/
 
 | Script | Qué hace |
 |---|---|
+| `00_preparar_entorno.py` | Detecta un Python 3.11–3.13, crea `.venv` e instala los requisitos; `--solo-carga` deja listo solo lo necesario para cargar el DW |
 | `01_preparar_fuentes.py` | Construye la fuente 2 (plan comercial, semilla 47) y la 3 (feriados), calcula el SHA-256 |
 | `02_cargar_dw.py` | Ejecuta los 14 DDL/SP en orden contra SQL Server, expandiendo `:r` y `$(var)` |
 | `03_verificar_sqlserver.py` | 83 verificaciones del DW contra `cifras_control_esperadas.json` (`--local` para la réplica) |

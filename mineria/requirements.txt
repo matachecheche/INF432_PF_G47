@@ -1,7 +1,17 @@
 # INF432 · Proyecto final · Grupo 47
 # Versiones exactas con las que se ejecutaron los 4 notebooks y los 10 scripts de tools/.
-# Instalar:  pip install -r mineria/requirements.txt
-# Python 3.11+ (probado en 3.13). Prophet necesita compilador C++ (cmdstanpy lo trae en wheel).
+#
+# IMPORTANTE · versión de Python: 3.11, 3.12 o 3.13 (verificado en 3.13).
+#   pandas 2.2.3 y scikit-learn 1.6.1 publican wheels de Windows hasta cp313. En Python
+#   3.14+ pip no encuentra wheel e intenta COMPILAR scikit-learn, que termina en
+#   "error: metadata-generation-failed". No cambies los pins: son los que producen
+#   exactamente las cifras del informe.
+#
+# Instalar (recomendado, crea .venv con el intérprete correcto automáticamente):
+#   python tools/00_preparar_entorno.py
+#   .venv\Scripts\Activate.ps1            # Windows
+# Instalar a mano, si tu Python ya es 3.11-3.13:
+#   python -m pip install -r mineria/requirements.txt
 
 # --- Núcleo de datos ---
 pandas==2.2.3
