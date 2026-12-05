@@ -29,6 +29,8 @@ def lotes(texto: str):
 
 
 def main() -> int:
+    from consola import utf8
+    utf8()
     archivos = sorted(SQL.rglob("*.sql"))
     total = errores = 0
     detalles = []

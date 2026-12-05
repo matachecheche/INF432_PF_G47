@@ -64,6 +64,8 @@ def conectar_sql(args):
 
 
 def main() -> int:
+    from consola import utf8
+    utf8()
     ap = argparse.ArgumentParser()
     ap.add_argument("--servidor", default="localhost")
     ap.add_argument("--base", default="INF432_PF_G47")

@@ -69,24 +69,27 @@ BEGIN
            1. Person.CountryRegion  (catalogo)
            ===================================================================== */
         SET @paso = 1;
-        ;WITH b AS (
+        IF OBJECT_ID('tempdb..#c000') IS NOT NULL DROP TABLE #c000;
+        SELECT * INTO #c000 FROM (
             SELECT codigo = UPPER(LTRIM(RTRIM(REPLACE(CountryRegionCode, CHAR(13), N'')))),
                    nombre = LTRIM(RTRIM(REPLACE(Name, CHAR(13), N''))),
                    rn = ROW_NUMBER() OVER (PARTITION BY UPPER(LTRIM(RTRIM(REPLACE(CountryRegionCode, CHAR(13), N''))))
                                            ORDER BY ModifiedDate DESC, Name ASC)
             FROM Bronce.aw_CountryRegion
-        )
+        
+        ) AS sb;
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'country_region', codigo,
                CASE WHEN codigo IS NULL OR LEN(codigo) <> 2 OR nombre IS NULL OR nombre = N'' THEN 'G01' ELSE 'G02' END,
                CASE WHEN codigo IS NULL OR LEN(codigo) <> 2 OR nombre IS NULL OR nombre = N''
                     THEN N'Clave de pais invalida o nombre vacio' ELSE N'Clave de pais duplicada' END,
                CONCAT(N'codigo=', codigo, N'; nombre=', nombre)
-        FROM b WHERE codigo IS NULL OR LEN(codigo) <> 2 OR nombre IS NULL OR nombre = N'' OR rn > 1;
+        FROM #c000 b WHERE codigo IS NULL OR LEN(codigo) <> 2 OR nombre IS NULL OR nombre = N'' OR rn > 1;
 
         INSERT INTO Plata.country_region (country_region_code, country_name)
-        SELECT codigo, nombre FROM b
+        SELECT codigo, nombre FROM #c000 b
         WHERE codigo IS NOT NULL AND LEN(codigo) = 2 AND nombre IS NOT NULL AND nombre <> N'' AND rn = 1;
+        DROP TABLE #c000;
 
         SELECT @leidas = COUNT_BIG(*) FROM Bronce.aw_CountryRegion;
         SELECT @carg = COUNT_BIG(*) FROM Plata.country_region;
@@ -98,7 +101,8 @@ BEGIN
            2. Sales.SalesTerritory
            ===================================================================== */
         SET @paso = 2;
-        ;WITH b AS (
+        IF OBJECT_ID('tempdb..#c010') IS NOT NULL DROP TABLE #c010;
+        SELECT * INTO #c010 FROM (
             SELECT tid = TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(TerritoryID, CHAR(13), N'')))),
                    nombre = LTRIM(RTRIM(REPLACE(Name, CHAR(13), N''))),
                    pais = UPPER(LTRIM(RTRIM(REPLACE(CountryRegionCode, CHAR(13), N'')))),
@@ -108,7 +112,8 @@ BEGIN
                    rn = ROW_NUMBER() OVER (PARTITION BY TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(TerritoryID, CHAR(13), N''))))
                                            ORDER BY ModifiedDate DESC, Name ASC)
             FROM Bronce.aw_SalesTerritory
-        )
+        
+        ) AS sb;
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'sales_territory', CONVERT(NVARCHAR(20), tid),
                CASE WHEN tid IS NULL OR nombre IS NULL OR ytd IS NULL OR ly IS NULL THEN 'G01'
@@ -118,13 +123,14 @@ BEGIN
                     WHEN NOT EXISTS (SELECT 1 FROM Plata.country_region c WHERE c.country_region_code = b.pais) THEN N'Pais inexistente'
                     ELSE N'Territorio duplicado' END,
                CONCAT(N'tid=', tid, N'; pais=', pais)
-        FROM b WHERE tid IS NULL OR nombre IS NULL OR ytd IS NULL OR ly IS NULL
+        FROM #c010 b WHERE tid IS NULL OR nombre IS NULL OR ytd IS NULL OR ly IS NULL
                   OR NOT EXISTS (SELECT 1 FROM Plata.country_region c WHERE c.country_region_code = b.pais) OR rn > 1;
 
         INSERT INTO Plata.sales_territory (territory_id, territory_name, country_region_code, territory_group, sales_ytd, sales_last_year)
-        SELECT tid, nombre, pais, grupo, ytd, ly FROM b
+        SELECT tid, nombre, pais, grupo, ytd, ly FROM #c010 b
         WHERE tid IS NOT NULL AND nombre IS NOT NULL AND ytd IS NOT NULL AND ly IS NOT NULL AND rn = 1
           AND EXISTS (SELECT 1 FROM Plata.country_region c WHERE c.country_region_code = b.pais);
+        DROP TABLE #c010;
 
         SELECT @leidas = COUNT_BIG(*) FROM Bronce.aw_SalesTerritory;
         SELECT @carg = COUNT_BIG(*) FROM Plata.sales_territory;
@@ -136,7 +142,8 @@ BEGIN
            3. Sales.Customer  (sin datos personales: solo claves y tipo)
            ===================================================================== */
         SET @paso = 3;
-        ;WITH b AS (
+        IF OBJECT_ID('tempdb..#c020') IS NOT NULL DROP TABLE #c020;
+        SELECT * INTO #c020 FROM (
             SELECT cid = TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(CustomerID, CHAR(13), N'')))),
                    pid = TRY_CONVERT(INT, NULLIF(LTRIM(RTRIM(REPLACE(PersonID, CHAR(13), N''))), N'')),
                    sid = TRY_CONVERT(INT, NULLIF(LTRIM(RTRIM(REPLACE(StoreID, CHAR(13), N''))), N'')),
@@ -146,7 +153,8 @@ BEGIN
                    rn = ROW_NUMBER() OVER (PARTITION BY TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(CustomerID, CHAR(13), N''))))
                                            ORDER BY ModifiedDate DESC, AccountNumber ASC)
             FROM Bronce.aw_Customer
-        )
+        
+        ) AS sb;
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'customer', CONVERT(NVARCHAR(20), cid),
                CASE WHEN cid IS NULL THEN 'C01'
@@ -156,15 +164,16 @@ BEGIN
                     WHEN NOT EXISTS (SELECT 1 FROM Plata.sales_territory t WHERE t.territory_id = b.tid) THEN N'TerritoryID inexistente'
                     ELSE N'CustomerID duplicado' END,
                CONCAT(N'cid=', cid, N'; tid=', tid)
-        FROM b WHERE cid IS NULL
+        FROM #c020 b WHERE cid IS NULL
                   OR NOT EXISTS (SELECT 1 FROM Plata.sales_territory t WHERE t.territory_id = b.tid) OR rn > 1;
 
         INSERT INTO Plata.customer (customer_id, person_id, store_id, territory_id, account_number, tipo_cliente, modified_date)
         SELECT cid, pid, sid, tid, cta,
                CASE WHEN pid IS NOT NULL AND sid IS NOT NULL THEN 'Persona de tienda'
                     WHEN sid IS NOT NULL THEN 'Tienda' ELSE 'Persona' END, md
-        FROM b WHERE cid IS NOT NULL AND rn = 1
+        FROM #c020 b WHERE cid IS NOT NULL AND rn = 1
           AND EXISTS (SELECT 1 FROM Plata.sales_territory t WHERE t.territory_id = b.tid);
+        DROP TABLE #c020;
 
         SELECT @leidas = COUNT_BIG(*) FROM Bronce.aw_Customer;
         SELECT @carg = COUNT_BIG(*) FROM Plata.customer;
@@ -177,21 +186,24 @@ BEGIN
            4-5. Jerarquia de producto (categoria -> subcategoria)
            ===================================================================== */
         SET @paso = 4;
-        ;WITH b AS (
+        IF OBJECT_ID('tempdb..#c030') IS NOT NULL DROP TABLE #c030;
+        SELECT * INTO #c030 FROM (
             SELECT id = TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(ProductCategoryID, CHAR(13), N'')))),
                    nombre = LTRIM(RTRIM(REPLACE(Name, CHAR(13), N''))),
                    rn = ROW_NUMBER() OVER (PARTITION BY TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(ProductCategoryID, CHAR(13), N''))))
                                            ORDER BY ModifiedDate DESC, Name ASC)
             FROM Bronce.aw_ProductCategory
-        )
+        
+        ) AS sb;
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'product_category', CONVERT(NVARCHAR(20), id),
                CASE WHEN id IS NULL OR nombre IS NULL OR nombre = N'' THEN 'G01' ELSE 'G02' END,
                CASE WHEN id IS NULL OR nombre IS NULL OR nombre = N'' THEN N'Clave o nombre invalido' ELSE N'Categoria duplicada' END,
                CONCAT(N'id=', id, N'; nombre=', nombre)
-        FROM b WHERE id IS NULL OR nombre IS NULL OR nombre = N'' OR rn > 1;
+        FROM #c030 b WHERE id IS NULL OR nombre IS NULL OR nombre = N'' OR rn > 1;
         INSERT INTO Plata.product_category (product_category_id, category_name)
-        SELECT id, nombre FROM b WHERE id IS NOT NULL AND nombre IS NOT NULL AND nombre <> N'' AND rn = 1;
+        SELECT id, nombre FROM #c030 b WHERE id IS NOT NULL AND nombre IS NOT NULL AND nombre <> N'' AND rn = 1;
+        DROP TABLE #c030;
 
         SELECT @leidas = COUNT_BIG(*) FROM Bronce.aw_ProductCategory;
         SELECT @carg = COUNT_BIG(*) FROM Plata.product_category;
@@ -199,14 +211,16 @@ BEGIN
         EXEC Control.usp_cifra @carga_id, 'PLATA', 'Bronce->Plata', 'product_category', @leidas, @rech, @carg, NULL, NULL;
 
         SET @paso = 5;
-        ;WITH b AS (
+        IF OBJECT_ID('tempdb..#c040') IS NOT NULL DROP TABLE #c040;
+        SELECT * INTO #c040 FROM (
             SELECT id = TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(ProductSubcategoryID, CHAR(13), N'')))),
                    cat = TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(ProductCategoryID, CHAR(13), N'')))),
                    nombre = LTRIM(RTRIM(REPLACE(Name, CHAR(13), N''))),
                    rn = ROW_NUMBER() OVER (PARTITION BY TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(ProductSubcategoryID, CHAR(13), N''))))
                                            ORDER BY ModifiedDate DESC, Name ASC)
             FROM Bronce.aw_ProductSubcategory
-        )
+        
+        ) AS sb;
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'product_subcategory', CONVERT(NVARCHAR(20), id),
                CASE WHEN id IS NULL OR nombre IS NULL OR nombre = N'' THEN 'G01'
@@ -216,11 +230,12 @@ BEGIN
                     WHEN NOT EXISTS (SELECT 1 FROM Plata.product_category c WHERE c.product_category_id = b.cat) THEN N'Categoria inexistente'
                     ELSE N'Subcategoria duplicada' END,
                CONCAT(N'id=', id, N'; cat=', cat)
-        FROM b WHERE id IS NULL OR nombre IS NULL OR nombre = N''
+        FROM #c040 b WHERE id IS NULL OR nombre IS NULL OR nombre = N''
                   OR NOT EXISTS (SELECT 1 FROM Plata.product_category c WHERE c.product_category_id = b.cat) OR rn > 1;
         INSERT INTO Plata.product_subcategory (product_subcategory_id, product_category_id, subcategory_name)
-        SELECT id, cat, nombre FROM b WHERE id IS NOT NULL AND nombre IS NOT NULL AND nombre <> N'' AND rn = 1
+        SELECT id, cat, nombre FROM #c040 b WHERE id IS NOT NULL AND nombre IS NOT NULL AND nombre <> N'' AND rn = 1
           AND EXISTS (SELECT 1 FROM Plata.product_category c WHERE c.product_category_id = b.cat);
+        DROP TABLE #c040;
 
         SELECT @leidas = COUNT_BIG(*) FROM Bronce.aw_ProductSubcategory;
         SELECT @carg = COUNT_BIG(*) FROM Plata.product_subcategory;
@@ -231,7 +246,8 @@ BEGIN
            6. Production.Product  (limpieza real: NCHAR con espacios, codigos)
            ===================================================================== */
         SET @paso = 6;
-        ;WITH b AS (
+        IF OBJECT_ID('tempdb..#c050') IS NOT NULL DROP TABLE #c050;
+        SELECT * INTO #c050 FROM (
             SELECT pid = TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(ProductID, CHAR(13), N'')))),
                    nombre = LTRIM(RTRIM(REPLACE(Name, CHAR(13), N''))),
                    numero = UPPER(LTRIM(RTRIM(REPLACE(ProductNumber, CHAR(13), N'')))),
@@ -257,7 +273,8 @@ BEGIN
                    rn = ROW_NUMBER() OVER (PARTITION BY TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(ProductID, CHAR(13), N''))))
                                            ORDER BY ModifiedDate DESC, ProductNumber ASC)
             FROM Bronce.aw_Product
-        )
+        
+        ) AS sb;
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'product', CONVERT(NVARCHAR(20), pid),
                CASE WHEN pid IS NULL OR price IS NULL OR cost IS NULL OR ssd IS NULL THEN 'P01'
@@ -267,7 +284,7 @@ BEGIN
                     WHEN sed IS NOT NULL AND sed < ssd THEN N'SellEndDate anterior a SellStartDate'
                     WHEN price < 0 OR cost < 0 THEN N'Precio o costo negativo' ELSE N'ProductID duplicado' END,
                CONCAT(N'pid=', pid, N'; price=', price, N'; cost=', cost)
-        FROM b WHERE pid IS NULL OR price IS NULL OR cost IS NULL OR ssd IS NULL
+        FROM #c050 b WHERE pid IS NULL OR price IS NULL OR cost IS NULL OR ssd IS NULL
                   OR (sed IS NOT NULL AND sed < ssd) OR price < 0 OR cost < 0 OR rn > 1;
 
         INSERT INTO Plata.product (product_id, product_name, product_number, make_flag, finished_goods_flag, color,
@@ -288,8 +305,9 @@ BEGIN
                     WHEN sed IS NOT NULL AND sed < @fecha_ref THEN 'Fin de venta'
                     WHEN ssd > @fecha_ref THEN 'Programado' ELSE 'Activo' END,
                md
-        FROM b WHERE pid IS NOT NULL AND price IS NOT NULL AND cost IS NOT NULL AND ssd IS NOT NULL
+        FROM #c050 b WHERE pid IS NOT NULL AND price IS NOT NULL AND cost IS NOT NULL AND ssd IS NOT NULL
                   AND NOT (sed IS NOT NULL AND sed < ssd) AND price >= 0 AND cost >= 0 AND rn = 1;
+        DROP TABLE #c050;
 
         SELECT @leidas = COUNT_BIG(*) FROM Bronce.aw_Product;
         SELECT @carg = COUNT_BIG(*) FROM Plata.product;
@@ -302,27 +320,31 @@ BEGIN
            7-8. Moneda y tipo de cambio
            ===================================================================== */
         SET @paso = 7;
-        ;WITH b AS (
+        IF OBJECT_ID('tempdb..#c060') IS NOT NULL DROP TABLE #c060;
+        SELECT * INTO #c060 FROM (
             SELECT cod = UPPER(LTRIM(RTRIM(REPLACE(CurrencyCode, CHAR(13), N'')))),
                    nombre = LTRIM(RTRIM(REPLACE(Name, CHAR(13), N''))),
                    rn = ROW_NUMBER() OVER (PARTITION BY UPPER(LTRIM(RTRIM(REPLACE(CurrencyCode, CHAR(13), N''))))
                                            ORDER BY ModifiedDate DESC, Name ASC)
             FROM Bronce.aw_Currency
-        )
+        
+        ) AS sb;
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'currency', cod, CASE WHEN cod IS NULL OR LEN(cod) <> 3 OR nombre IS NULL OR nombre = N'' THEN 'G01' ELSE 'G02' END,
                CASE WHEN cod IS NULL OR LEN(cod) <> 3 OR nombre IS NULL OR nombre = N'' THEN N'Codigo o nombre invalido' ELSE N'Moneda duplicada' END,
                CONCAT(N'cod=', cod)
-        FROM b WHERE cod IS NULL OR LEN(cod) <> 3 OR nombre IS NULL OR nombre = N'' OR rn > 1;
+        FROM #c060 b WHERE cod IS NULL OR LEN(cod) <> 3 OR nombre IS NULL OR nombre = N'' OR rn > 1;
         INSERT INTO Plata.currency (currency_code, currency_name)
-        SELECT cod, nombre FROM b WHERE cod IS NOT NULL AND LEN(cod) = 3 AND nombre IS NOT NULL AND nombre <> N'' AND rn = 1;
+        SELECT cod, nombre FROM #c060 b WHERE cod IS NOT NULL AND LEN(cod) = 3 AND nombre IS NOT NULL AND nombre <> N'' AND rn = 1;
+        DROP TABLE #c060;
         SELECT @leidas = COUNT_BIG(*) FROM Bronce.aw_Currency;
         SELECT @carg = COUNT_BIG(*) FROM Plata.currency;
         SELECT @rech = COUNT_BIG(*) FROM Control.rechazo_plata WHERE carga_id = @carga_id AND tabla_origen = 'currency';
         EXEC Control.usp_cifra @carga_id, 'PLATA', 'Bronce->Plata', 'currency', @leidas, @rech, @carg, NULL, NULL;
 
         SET @paso = 8;
-        ;WITH b AS (
+        IF OBJECT_ID('tempdb..#c070') IS NOT NULL DROP TABLE #c070;
+        SELECT * INTO #c070 FROM (
             SELECT id = TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(CurrencyRateID, CHAR(13), N'')))),
                    f = TRY_CONVERT(DATE, LTRIM(RTRIM(REPLACE(CurrencyRateDate, CHAR(13), N'')))),
                    fr = UPPER(LTRIM(RTRIM(REPLACE(FromCurrencyCode, CHAR(13), N'')))),
@@ -332,7 +354,8 @@ BEGIN
                    rn = ROW_NUMBER() OVER (PARTITION BY TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(CurrencyRateID, CHAR(13), N''))))
                                            ORDER BY ModifiedDate DESC, CurrencyRateDate DESC)
             FROM Bronce.aw_CurrencyRate
-        )
+        
+        ) AS sb;
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'currency_rate', CONVERT(NVARCHAR(20), id),
                CASE WHEN id IS NULL OR f IS NULL OR av IS NULL OR eo IS NULL THEN 'G01'
@@ -341,12 +364,13 @@ BEGIN
                     WHEN NOT EXISTS (SELECT 1 FROM Plata.currency c WHERE c.currency_code = b.tc) THEN N'Moneda destino inexistente'
                     ELSE N'Tipo de cambio duplicado' END,
                CONCAT(N'id=', id, N'; to=', tc)
-        FROM b WHERE id IS NULL OR f IS NULL OR av IS NULL OR eo IS NULL
+        FROM #c070 b WHERE id IS NULL OR f IS NULL OR av IS NULL OR eo IS NULL
                   OR NOT EXISTS (SELECT 1 FROM Plata.currency c WHERE c.currency_code = b.tc) OR rn > 1;
         INSERT INTO Plata.currency_rate (currency_rate_id, rate_date, from_currency_code, to_currency_code, average_rate, end_of_day_rate)
-        SELECT id, f, fr, tc, av, eo FROM b
+        SELECT id, f, fr, tc, av, eo FROM #c070 b
         WHERE id IS NOT NULL AND f IS NOT NULL AND av IS NOT NULL AND eo IS NOT NULL AND rn = 1
           AND EXISTS (SELECT 1 FROM Plata.currency c WHERE c.currency_code = b.tc);
+        DROP TABLE #c070;
         SELECT @leidas = COUNT_BIG(*) FROM Bronce.aw_CurrencyRate;
         SELECT @carg = COUNT_BIG(*) FROM Plata.currency_rate;
         SELECT @rech = COUNT_BIG(*) FROM Control.rechazo_plata WHERE carga_id = @carga_id AND tabla_origen = 'currency_rate';
@@ -356,7 +380,8 @@ BEGIN
            9-11. Envio, ofertas y vendedores
            ===================================================================== */
         SET @paso = 9;
-        ;WITH b AS (
+        IF OBJECT_ID('tempdb..#c080') IS NOT NULL DROP TABLE #c080;
+        SELECT * INTO #c080 FROM (
             SELECT id = TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(ShipMethodID, CHAR(13), N'')))),
                    nombre = LTRIM(RTRIM(REPLACE(Name, CHAR(13), N''))),
                    base = TRY_CONVERT(DECIMAL(19,4), LTRIM(RTRIM(REPLACE(ShipBase, CHAR(13), N'')))),
@@ -364,22 +389,25 @@ BEGIN
                    rn = ROW_NUMBER() OVER (PARTITION BY TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(ShipMethodID, CHAR(13), N''))))
                                            ORDER BY ModifiedDate DESC, Name ASC)
             FROM Bronce.aw_ShipMethod
-        )
+        
+        ) AS sb;
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'ship_method', CONVERT(NVARCHAR(20), id),
                CASE WHEN id IS NULL OR nombre IS NULL OR base IS NULL OR rate IS NULL THEN 'G01' ELSE 'G02' END,
                CASE WHEN id IS NULL OR nombre IS NULL OR base IS NULL OR rate IS NULL THEN N'Clave, nombre o tarifa invalida' ELSE N'Metodo de envio duplicado' END,
                CONCAT(N'id=', id)
-        FROM b WHERE id IS NULL OR nombre IS NULL OR base IS NULL OR rate IS NULL OR rn > 1;
+        FROM #c080 b WHERE id IS NULL OR nombre IS NULL OR base IS NULL OR rate IS NULL OR rn > 1;
         INSERT INTO Plata.ship_method (ship_method_id, ship_name, ship_base, ship_rate)
-        SELECT id, nombre, base, rate FROM b WHERE id IS NOT NULL AND nombre IS NOT NULL AND base IS NOT NULL AND rate IS NOT NULL AND rn = 1;
+        SELECT id, nombre, base, rate FROM #c080 b WHERE id IS NOT NULL AND nombre IS NOT NULL AND base IS NOT NULL AND rate IS NOT NULL AND rn = 1;
+        DROP TABLE #c080;
         SELECT @leidas = COUNT_BIG(*) FROM Bronce.aw_ShipMethod;
         SELECT @carg = COUNT_BIG(*) FROM Plata.ship_method;
         SELECT @rech = COUNT_BIG(*) FROM Control.rechazo_plata WHERE carga_id = @carga_id AND tabla_origen = 'ship_method';
         EXEC Control.usp_cifra @carga_id, 'PLATA', 'Bronce->Plata', 'ship_method', @leidas, @rech, @carg, NULL, NULL;
 
         SET @paso = 10;
-        ;WITH b AS (
+        IF OBJECT_ID('tempdb..#c090') IS NOT NULL DROP TABLE #c090;
+        SELECT * INTO #c090 FROM (
             SELECT id = TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(SpecialOfferID, CHAR(13), N'')))),
                    descr = LTRIM(RTRIM(REPLACE(Description, CHAR(13), N''))),
                    dp = TRY_CONVERT(DECIMAL(9,4), LTRIM(RTRIM(REPLACE(DiscountPct, CHAR(13), N'')))),
@@ -392,7 +420,8 @@ BEGIN
                    rn = ROW_NUMBER() OVER (PARTITION BY TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(SpecialOfferID, CHAR(13), N''))))
                                            ORDER BY ModifiedDate DESC, Description ASC)
             FROM Bronce.aw_SpecialOffer
-        )
+        
+        ) AS sb;
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'special_offer', CONVERT(NVARCHAR(20), id),
                CASE WHEN id IS NULL OR descr IS NULL OR dp IS NULL OR f1 IS NULL OR f2 IS NULL OR mn IS NULL THEN 'G01'
@@ -400,17 +429,19 @@ BEGIN
                CASE WHEN id IS NULL OR descr IS NULL OR dp IS NULL OR f1 IS NULL OR f2 IS NULL OR mn IS NULL THEN N'Clave, descuento o fechas invalidas'
                     WHEN f2 < f1 THEN N'EndDate anterior a StartDate' ELSE N'Oferta duplicada' END,
                CONCAT(N'id=', id)
-        FROM b WHERE id IS NULL OR descr IS NULL OR dp IS NULL OR f1 IS NULL OR f2 IS NULL OR mn IS NULL OR f2 < f1 OR rn > 1;
+        FROM #c090 b WHERE id IS NULL OR descr IS NULL OR dp IS NULL OR f1 IS NULL OR f2 IS NULL OR mn IS NULL OR f2 < f1 OR rn > 1;
         INSERT INTO Plata.special_offer (special_offer_id, offer_description, discount_pct, offer_type, offer_category, start_date, end_date, min_qty, max_qty)
-        SELECT id, descr, dp, tipo, cat, f1, f2, mn, mx FROM b
+        SELECT id, descr, dp, tipo, cat, f1, f2, mn, mx FROM #c090 b
         WHERE id IS NOT NULL AND descr IS NOT NULL AND dp IS NOT NULL AND f1 IS NOT NULL AND f2 IS NOT NULL AND mn IS NOT NULL AND f2 >= f1 AND rn = 1;
+        DROP TABLE #c090;
         SELECT @leidas = COUNT_BIG(*) FROM Bronce.aw_SpecialOffer;
         SELECT @carg = COUNT_BIG(*) FROM Plata.special_offer;
         SELECT @rech = COUNT_BIG(*) FROM Control.rechazo_plata WHERE carga_id = @carga_id AND tabla_origen = 'special_offer';
         EXEC Control.usp_cifra @carga_id, 'PLATA', 'Bronce->Plata', 'special_offer', @leidas, @rech, @carg, NULL, NULL;
 
         SET @paso = 11;
-        ;WITH b AS (
+        IF OBJECT_ID('tempdb..#c100') IS NOT NULL DROP TABLE #c100;
+        SELECT * INTO #c100 FROM (
             SELECT id = TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(BusinessEntityID, CHAR(13), N'')))),
                    tid = TRY_CONVERT(INT, NULLIF(LTRIM(RTRIM(REPLACE(TerritoryID, CHAR(13), N''))), N'')),
                    quota = TRY_CONVERT(DECIMAL(19,4), NULLIF(LTRIM(RTRIM(REPLACE(SalesQuota, CHAR(13), N''))), N'')),
@@ -419,17 +450,19 @@ BEGIN
                    rn = ROW_NUMBER() OVER (PARTITION BY TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(BusinessEntityID, CHAR(13), N''))))
                                            ORDER BY ModifiedDate DESC, BusinessEntityID ASC)
             FROM Bronce.aw_SalesPerson
-        )
+        
+        ) AS sb;
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'sales_person', CONVERT(NVARCHAR(20), id),
                CASE WHEN id IS NULL OR bonus IS NULL OR com IS NULL THEN 'G01' ELSE 'G02' END,
                CASE WHEN id IS NULL OR bonus IS NULL OR com IS NULL THEN N'Clave, bono o comision invalida' ELSE N'Vendedor duplicado' END,
                CONCAT(N'id=', id, N'; tid=', tid)
-        FROM b WHERE id IS NULL OR bonus IS NULL OR com IS NULL OR rn > 1;
+        FROM #c100 b WHERE id IS NULL OR bonus IS NULL OR com IS NULL OR rn > 1;
         INSERT INTO Plata.sales_person (business_entity_id, territory_id, sales_quota, bonus, commission_pct)
         SELECT id, CASE WHEN EXISTS (SELECT 1 FROM Plata.sales_territory t WHERE t.territory_id = b.tid) THEN tid ELSE NULL END,
                quota, bonus, com
-        FROM b WHERE id IS NOT NULL AND bonus IS NOT NULL AND com IS NOT NULL AND rn = 1;
+        FROM #c100 b WHERE id IS NOT NULL AND bonus IS NOT NULL AND com IS NOT NULL AND rn = 1;
+        DROP TABLE #c100;
         SELECT @leidas = COUNT_BIG(*) FROM Bronce.aw_SalesPerson;
         SELECT @carg = COUNT_BIG(*) FROM Plata.sales_person;
         SELECT @rech = COUNT_BIG(*) FROM Control.rechazo_plata WHERE carga_id = @carga_id AND tabla_origen = 'sales_person';
@@ -438,7 +471,8 @@ BEGIN
              N'Vendedores identificados solo por clave interna: sin nombre ni documento (etica).', @carg;
 
         SET @paso = 12;
-        ;WITH b AS (
+        IF OBJECT_ID('tempdb..#c110') IS NOT NULL DROP TABLE #c110;
+        SELECT * INTO #c110 FROM (
             SELECT id = TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(BusinessEntityID, CHAR(13), N'')))),
                    f = TRY_CONVERT(DATE, LTRIM(RTRIM(REPLACE(QuotaDate, CHAR(13), N'')))),
                    q = TRY_CONVERT(DECIMAL(19,4), LTRIM(RTRIM(REPLACE(SalesQuota, CHAR(13), N'')))),
@@ -446,7 +480,8 @@ BEGIN
                                                         TRY_CONVERT(DATE, LTRIM(RTRIM(REPLACE(QuotaDate, CHAR(13), N''))))
                                            ORDER BY ModifiedDate DESC, SalesQuota DESC)
             FROM Bronce.aw_SalesPersonQuotaHistory
-        )
+        
+        ) AS sb;
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'sales_person_quota', CONCAT(id, N'|', CONVERT(NVARCHAR(10), f, 23)),
                CASE WHEN id IS NULL OR f IS NULL OR q IS NULL THEN 'G01'
@@ -455,11 +490,12 @@ BEGIN
                     WHEN NOT EXISTS (SELECT 1 FROM Plata.sales_person s WHERE s.business_entity_id = b.id) THEN N'Vendedor inexistente'
                     ELSE N'Cuota duplicada' END,
                CONCAT(N'id=', id, N'; f=', f)
-        FROM b WHERE id IS NULL OR f IS NULL OR q IS NULL
+        FROM #c110 b WHERE id IS NULL OR f IS NULL OR q IS NULL
                   OR NOT EXISTS (SELECT 1 FROM Plata.sales_person s WHERE s.business_entity_id = b.id) OR rn > 1;
         INSERT INTO Plata.sales_person_quota (business_entity_id, quota_date, sales_quota)
-        SELECT id, f, q FROM b WHERE id IS NOT NULL AND f IS NOT NULL AND q IS NOT NULL AND rn = 1
+        SELECT id, f, q FROM #c110 b WHERE id IS NOT NULL AND f IS NOT NULL AND q IS NOT NULL AND rn = 1
           AND EXISTS (SELECT 1 FROM Plata.sales_person s WHERE s.business_entity_id = b.id);
+        DROP TABLE #c110;
         SELECT @leidas = COUNT_BIG(*) FROM Bronce.aw_SalesPersonQuotaHistory;
         SELECT @carg = COUNT_BIG(*) FROM Plata.sales_person_quota;
         SELECT @rech = COUNT_BIG(*) FROM Control.rechazo_plata WHERE carga_id = @carga_id AND tabla_origen = 'sales_person_quota';
@@ -469,29 +505,33 @@ BEGIN
            13-14. Motivos de venta y ubicaciones de inventario
            ===================================================================== */
         SET @paso = 13;
-        ;WITH b AS (
+        IF OBJECT_ID('tempdb..#c120') IS NOT NULL DROP TABLE #c120;
+        SELECT * INTO #c120 FROM (
             SELECT id = TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(SalesReasonID, CHAR(13), N'')))),
                    nombre = LTRIM(RTRIM(REPLACE(Name, CHAR(13), N''))),
                    tipo = LTRIM(RTRIM(REPLACE(ReasonType, CHAR(13), N''))),
                    rn = ROW_NUMBER() OVER (PARTITION BY TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(SalesReasonID, CHAR(13), N''))))
                                            ORDER BY ModifiedDate DESC, Name ASC)
             FROM Bronce.aw_SalesReason
-        )
+        
+        ) AS sb;
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'sales_reason', CONVERT(NVARCHAR(20), id),
                CASE WHEN id IS NULL OR nombre IS NULL OR nombre = N'' THEN 'G01' ELSE 'G02' END,
                CASE WHEN id IS NULL OR nombre IS NULL OR nombre = N'' THEN N'Clave o nombre invalido' ELSE N'Motivo duplicado' END,
                CONCAT(N'id=', id)
-        FROM b WHERE id IS NULL OR nombre IS NULL OR nombre = N'' OR rn > 1;
+        FROM #c120 b WHERE id IS NULL OR nombre IS NULL OR nombre = N'' OR rn > 1;
         INSERT INTO Plata.sales_reason (sales_reason_id, reason_name, reason_type)
-        SELECT id, nombre, tipo FROM b WHERE id IS NOT NULL AND nombre IS NOT NULL AND nombre <> N'' AND rn = 1;
+        SELECT id, nombre, tipo FROM #c120 b WHERE id IS NOT NULL AND nombre IS NOT NULL AND nombre <> N'' AND rn = 1;
+        DROP TABLE #c120;
         SELECT @leidas = COUNT_BIG(*) FROM Bronce.aw_SalesReason;
         SELECT @carg = COUNT_BIG(*) FROM Plata.sales_reason;
         SELECT @rech = COUNT_BIG(*) FROM Control.rechazo_plata WHERE carga_id = @carga_id AND tabla_origen = 'sales_reason';
         EXEC Control.usp_cifra @carga_id, 'PLATA', 'Bronce->Plata', 'sales_reason', @leidas, @rech, @carg, NULL, NULL;
 
         SET @paso = 14;
-        ;WITH b AS (
+        IF OBJECT_ID('tempdb..#c130') IS NOT NULL DROP TABLE #c130;
+        SELECT * INTO #c130 FROM (
             SELECT id = TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(LocationID, CHAR(13), N'')))),
                    nombre = LTRIM(RTRIM(REPLACE(Name, CHAR(13), N''))),
                    cr = TRY_CONVERT(DECIMAL(19,4), LTRIM(RTRIM(REPLACE(CostRate, CHAR(13), N'')))),
@@ -499,15 +539,17 @@ BEGIN
                    rn = ROW_NUMBER() OVER (PARTITION BY TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(LocationID, CHAR(13), N''))))
                                            ORDER BY ModifiedDate DESC, Name ASC)
             FROM Bronce.aw_Location
-        )
+        
+        ) AS sb;
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'location', CONVERT(NVARCHAR(20), id),
                CASE WHEN id IS NULL OR nombre IS NULL OR cr IS NULL OR av IS NULL THEN 'G01' ELSE 'G02' END,
                CASE WHEN id IS NULL OR nombre IS NULL OR cr IS NULL OR av IS NULL THEN N'Clave, nombre o capacidad invalida' ELSE N'Ubicacion duplicada' END,
                CONCAT(N'id=', id)
-        FROM b WHERE id IS NULL OR nombre IS NULL OR cr IS NULL OR av IS NULL OR rn > 1;
+        FROM #c130 b WHERE id IS NULL OR nombre IS NULL OR cr IS NULL OR av IS NULL OR rn > 1;
         INSERT INTO Plata.location (location_id, location_name, cost_rate, availability)
-        SELECT id, nombre, cr, av FROM b WHERE id IS NOT NULL AND nombre IS NOT NULL AND cr IS NOT NULL AND av IS NOT NULL AND rn = 1;
+        SELECT id, nombre, cr, av FROM #c130 b WHERE id IS NOT NULL AND nombre IS NOT NULL AND cr IS NOT NULL AND av IS NOT NULL AND rn = 1;
+        DROP TABLE #c130;
         SELECT @leidas = COUNT_BIG(*) FROM Bronce.aw_Location;
         SELECT @carg = COUNT_BIG(*) FROM Plata.location;
         SELECT @rech = COUNT_BIG(*) FROM Control.rechazo_plata WHERE carga_id = @carga_id AND tabla_origen = 'location';
@@ -517,7 +559,8 @@ BEGIN
            15. Sales.SalesOrderHeader  (7 reglas de rechazo + deduplicacion)
            ===================================================================== */
         SET @paso = 15;
-        ;WITH b AS (
+        IF OBJECT_ID('tempdb..#c140') IS NOT NULL DROP TABLE #c140;
+        SELECT * INTO #c140 FROM (
             SELECT oid = TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(SalesOrderID, CHAR(13), N'')))),
                    rev = TRY_CONVERT(TINYINT, LTRIM(RTRIM(REPLACE(RevisionNumber, CHAR(13), N'')))),
                    od = TRY_CONVERT(DATETIME2(0), LTRIM(RTRIM(REPLACE(OrderDate, CHAR(13), N'')))),
@@ -541,7 +584,10 @@ BEGIN
                    rn = ROW_NUMBER() OVER (PARTITION BY TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(SalesOrderID, CHAR(13), N''))))
                                            ORDER BY ModifiedDate DESC, TotalDue DESC)
             FROM Bronce.aw_SalesOrderHeader
-        ), m AS (
+        
+        ) AS sb;
+        IF OBJECT_ID('tempdb..#c141') IS NOT NULL DROP TABLE #c141;
+        SELECT * INTO #c141 FROM (
             SELECT b.*,
                    regla = CASE
                      WHEN oid IS NULL OR od IS NULL OR md IS NULL OR onl IS NULL OR st IS NULL THEN 'H01'
@@ -554,8 +600,9 @@ BEGIN
                      WHEN ABS(tot - (sub + tax + frt)) > 0.01 THEN 'H07'
                      WHEN rn > 1 THEN 'H08'
                      ELSE NULL END
-            FROM b
-        )
+            FROM #c140 b
+        
+        ) AS sm;
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'sales_order_header', CONVERT(NVARCHAR(20), oid), regla,
                CASE regla
@@ -568,7 +615,7 @@ BEGIN
                  WHEN 'H07' THEN N'TotalDue no cuadra con SubTotal+TaxAmt+Freight'
                  ELSE N'Pedido duplicado: se conserva la version de ModifiedDate mas reciente' END,
                CONCAT(N'oid=', oid, N'; od=', CONVERT(NVARCHAR(30), od, 120), N'; tot=', tot)
-        FROM m WHERE regla IS NOT NULL;
+        FROM #c141 m WHERE regla IS NOT NULL;
 
         INSERT INTO Plata.sales_order_header (sales_order_id, revision_number, order_date, due_date, ship_date, status,
                 online_order_flag, sales_order_number, purchase_order_number, account_number, customer_id, sales_person_id,
@@ -578,7 +625,9 @@ BEGIN
                tid, ship,
                CASE WHEN EXISTS (SELECT 1 FROM Plata.currency_rate r WHERE r.currency_rate_id = m.crid) THEN crid ELSE NULL END,
                sub, tax, frt, tot, md
-        FROM m WHERE regla IS NULL;
+        FROM #c141 m WHERE regla IS NULL;
+        DROP TABLE #c141;
+        DROP TABLE #c140;
 
         SELECT @leidas = COUNT_BIG(*) FROM Bronce.aw_SalesOrderHeader;
         SELECT @carg = COUNT_BIG(*) FROM Plata.sales_order_header;
@@ -595,7 +644,8 @@ BEGIN
            16. Sales.SalesOrderDetail  (6 reglas + deduplicacion)
            ===================================================================== */
         SET @paso = 16;
-        ;WITH b AS (
+        IF OBJECT_ID('tempdb..#c150') IS NOT NULL DROP TABLE #c150;
+        SELECT * INTO #c150 FROM (
             SELECT oid = TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(SalesOrderID, CHAR(13), N'')))),
                    did = TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(SalesOrderDetailID, CHAR(13), N'')))),
                    trk = NULLIF(UPPER(LTRIM(RTRIM(REPLACE(CarrierTrackingNumber, CHAR(13), N'')))), N''),
@@ -610,7 +660,10 @@ BEGIN
                                                         TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(SalesOrderDetailID, CHAR(13), N''))))
                                            ORDER BY ModifiedDate DESC, LineTotal DESC)
             FROM Bronce.aw_SalesOrderDetail
-        ), m AS (
+        
+        ) AS sb;
+        IF OBJECT_ID('tempdb..#c151') IS NOT NULL DROP TABLE #c151;
+        SELECT * INTO #c151 FROM (
             SELECT b.*,
                    regla = CASE
                      WHEN oid IS NULL OR did IS NULL OR md IS NULL THEN 'D01'
@@ -622,8 +675,9 @@ BEGIN
                        OR NOT EXISTS (SELECT 1 FROM Plata.special_offer o WHERE o.special_offer_id = b.sof) THEN 'D06'
                      WHEN rn > 1 THEN 'D07'
                      ELSE NULL END
-            FROM b
-        )
+            FROM #c150 b
+        
+        ) AS sm;
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'sales_order_detail', CONCAT(oid, N'|', did), regla,
                CASE regla
@@ -635,11 +689,13 @@ BEGIN
                  WHEN 'D06' THEN N'Producto u oferta inexistente'
                  ELSE N'Linea duplicada: se conserva la version mas reciente' END,
                CONCAT(N'oid=', oid, N'; did=', did, N'; qty=', qty, N'; lt=', lt)
-        FROM m WHERE regla IS NOT NULL;
+        FROM #c151 m WHERE regla IS NOT NULL;
 
         INSERT INTO Plata.sales_order_detail (sales_order_id, sales_order_detail_id, carrier_tracking_number, order_qty,
                 product_id, special_offer_id, unit_price, unit_price_discount, line_total, modified_date)
-        SELECT oid, did, trk, qty, pid, sof, up, dsc, lt, md FROM m WHERE regla IS NULL;
+        SELECT oid, did, trk, qty, pid, sof, up, dsc, lt, md FROM #c151 m WHERE regla IS NULL;
+        DROP TABLE #c151;
+        DROP TABLE #c150;
 
         SELECT @leidas = COUNT_BIG(*) FROM Bronce.aw_SalesOrderDetail;
         SELECT @carg = COUNT_BIG(*) FROM Plata.sales_order_detail;
@@ -658,14 +714,16 @@ BEGIN
            17-18. Puente pedido-motivo e inventario
            ===================================================================== */
         SET @paso = 17;
-        ;WITH b AS (
+        IF OBJECT_ID('tempdb..#c160') IS NOT NULL DROP TABLE #c160;
+        SELECT * INTO #c160 FROM (
             SELECT oid = TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(SalesOrderID, CHAR(13), N'')))),
                    rid = TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(SalesReasonID, CHAR(13), N'')))),
                    rn = ROW_NUMBER() OVER (PARTITION BY TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(SalesOrderID, CHAR(13), N'')))),
                                                         TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(SalesReasonID, CHAR(13), N''))))
                                            ORDER BY ModifiedDate DESC)
             FROM Bronce.aw_SalesOrderHeaderSalesReason
-        )
+        
+        ) AS sb;
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'order_reason', CONCAT(oid, N'|', rid),
                CASE WHEN oid IS NULL OR rid IS NULL THEN 'G01'
@@ -677,20 +735,22 @@ BEGIN
                       OR NOT EXISTS (SELECT 1 FROM Plata.sales_reason r WHERE r.sales_reason_id = b.rid) THEN N'Pedido o motivo inexistente'
                     ELSE N'Relacion pedido-motivo duplicada' END,
                CONCAT(N'oid=', oid, N'; rid=', rid)
-        FROM b WHERE oid IS NULL OR rid IS NULL
+        FROM #c160 b WHERE oid IS NULL OR rid IS NULL
                   OR NOT EXISTS (SELECT 1 FROM Plata.sales_order_header h WHERE h.sales_order_id = b.oid)
                   OR NOT EXISTS (SELECT 1 FROM Plata.sales_reason r WHERE r.sales_reason_id = b.rid) OR rn > 1;
         INSERT INTO Plata.order_reason (sales_order_id, sales_reason_id)
-        SELECT oid, rid FROM b WHERE oid IS NOT NULL AND rid IS NOT NULL AND rn = 1
+        SELECT oid, rid FROM #c160 b WHERE oid IS NOT NULL AND rid IS NOT NULL AND rn = 1
           AND EXISTS (SELECT 1 FROM Plata.sales_order_header h WHERE h.sales_order_id = b.oid)
           AND EXISTS (SELECT 1 FROM Plata.sales_reason r WHERE r.sales_reason_id = b.rid);
+        DROP TABLE #c160;
         SELECT @leidas = COUNT_BIG(*) FROM Bronce.aw_SalesOrderHeaderSalesReason;
         SELECT @carg = COUNT_BIG(*) FROM Plata.order_reason;
         SELECT @rech = COUNT_BIG(*) FROM Control.rechazo_plata WHERE carga_id = @carga_id AND tabla_origen = 'order_reason';
         EXEC Control.usp_cifra @carga_id, 'PLATA', 'Bronce->Plata', 'order_reason', @leidas, @rech, @carg, NULL, NULL;
 
         SET @paso = 18;
-        ;WITH b AS (
+        IF OBJECT_ID('tempdb..#c170') IS NOT NULL DROP TABLE #c170;
+        SELECT * INTO #c170 FROM (
             SELECT pid = TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(ProductID, CHAR(13), N'')))),
                    lid = TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(LocationID, CHAR(13), N'')))),
                    shelf = UPPER(LTRIM(RTRIM(REPLACE(Shelf, CHAR(13), N'')))),
@@ -700,7 +760,8 @@ BEGIN
                                                         TRY_CONVERT(INT, LTRIM(RTRIM(REPLACE(LocationID, CHAR(13), N''))))
                                            ORDER BY ModifiedDate DESC, Quantity DESC)
             FROM Bronce.aw_ProductInventory
-        )
+        
+        ) AS sb;
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'product_inventory', CONCAT(pid, N'|', lid),
                CASE WHEN pid IS NULL OR lid IS NULL OR bin IS NULL OR qty IS NULL THEN 'I01'
@@ -712,14 +773,15 @@ BEGIN
                       OR NOT EXISTS (SELECT 1 FROM Plata.location l WHERE l.location_id = b.lid) THEN N'Producto o ubicacion inexistente'
                     WHEN qty < 0 THEN N'Cantidad negativa' ELSE N'Inventario duplicado' END,
                CONCAT(N'pid=', pid, N'; lid=', lid, N'; qty=', qty)
-        FROM b WHERE pid IS NULL OR lid IS NULL OR bin IS NULL OR qty IS NULL OR qty < 0 OR rn > 1
+        FROM #c170 b WHERE pid IS NULL OR lid IS NULL OR bin IS NULL OR qty IS NULL OR qty < 0 OR rn > 1
                   OR NOT EXISTS (SELECT 1 FROM Plata.product p WHERE p.product_id = b.pid)
                   OR NOT EXISTS (SELECT 1 FROM Plata.location l WHERE l.location_id = b.lid);
         INSERT INTO Plata.product_inventory (product_id, location_id, shelf, bin, quantity)
-        SELECT pid, lid, shelf, bin, qty FROM b
+        SELECT pid, lid, shelf, bin, qty FROM #c170 b
         WHERE pid IS NOT NULL AND lid IS NOT NULL AND bin IS NOT NULL AND qty IS NOT NULL AND qty >= 0 AND rn = 1
           AND EXISTS (SELECT 1 FROM Plata.product p WHERE p.product_id = b.pid)
           AND EXISTS (SELECT 1 FROM Plata.location l WHERE l.location_id = b.lid);
+        DROP TABLE #c170;
         SELECT @leidas = COUNT_BIG(*) FROM Bronce.aw_ProductInventory;
         SELECT @carg = COUNT_BIG(*) FROM Plata.product_inventory;
         SELECT @rech = COUNT_BIG(*) FROM Control.rechazo_plata WHERE carga_id = @carga_id AND tabla_origen = 'product_inventory';
@@ -729,7 +791,8 @@ BEGIN
            19. Plan comercial (fuente 2, Excel): la limpieza mas exigente
            ===================================================================== */
         SET @paso = 19;
-        ;WITH n AS (
+        IF OBJECT_ID('tempdb..#c180') IS NOT NULL DROP TABLE #c180;
+        SELECT * INTO #c180 FROM (
             SELECT terr_txt = UPPER(REPLACE(REPLACE(REPLACE(LTRIM(RTRIM(REPLACE(Territorio, CHAR(13), N''))), N'  ', N' '), N'  ', N' '), N'  ', N' ')),
                    mes_txt  = UPPER(REPLACE(REPLACE(LTRIM(RTRIM(REPLACE(Mes, CHAR(13), N''))), N'/', N'-'), N' ', N'-')),
                    meta_txt = REPLACE(REPLACE(REPLACE(UPPER(LTRIM(RTRIM(REPLACE(Meta_Ingresos_USD, CHAR(13), N'')))), N'USD', N''), N'.', N''), N',', N'.'),
@@ -740,13 +803,19 @@ BEGIN
                    rev_txt = LTRIM(RTRIM(REPLACE(Fecha_Revision, CHAR(13), N''))),
                    obs = LTRIM(RTRIM(REPLACE(Observacion, CHAR(13), N'')))
             FROM Bronce.plan_metas
-        ), p AS (
+        
+        ) AS sn;
+        IF OBJECT_ID('tempdb..#c181') IS NOT NULL DROP TABLE #c181;
+        SELECT * INTO #c181 FROM (
             SELECT n.*,
                    pos = CHARINDEX(N'-', mes_txt),
                    prefijo = CASE WHEN CHARINDEX(N'-', mes_txt) > 1 THEN LEFT(mes_txt, CHARINDEX(N'-', mes_txt) - 1) END,
                    sufijo  = CASE WHEN CHARINDEX(N'-', mes_txt) > 0 THEN SUBSTRING(mes_txt, CHARINDEX(N'-', mes_txt) + 1, 10) END
-            FROM n
-        ), q AS (
+            FROM #c180 n
+        
+        ) AS sp;
+        IF OBJECT_ID('tempdb..#c182') IS NOT NULL DROP TABLE #c182;
+        SELECT * INTO #c182 FROM (
             SELECT p.*,
                    tid = (SELECT t.territory_id FROM Plata.sales_territory t
                           WHERE UPPER(REPLACE(REPLACE(REPLACE(t.territory_name, N'  ', N' '), N'  ', N' '), N'  ', N' ')) = p.terr_txt),
@@ -760,20 +829,27 @@ BEGIN
                    meta = TRY_CONVERT(DECIMAL(19,4), meta_txt),
                    ppto = TRY_CONVERT(DECIMAL(19,4), ppto_txt),
                    rev  = COALESCE(TRY_CONVERT(DATE, rev_txt, 103), TRY_CONVERT(DATE, rev_txt, 23))
-            FROM p
-        ), m AS (
+            FROM #c181 p
+        
+        ) AS sq;
+        IF OBJECT_ID('tempdb..#c183') IS NOT NULL DROP TABLE #c183;
+        SELECT * INTO #c183 FROM (
             SELECT q.*,
                    regla = CASE
                      WHEN tid IS NULL THEN 'M01'
                      WHEN anio IS NULL OR mes IS NULL OR mes NOT BETWEEN 1 AND 12 OR anio NOT BETWEEN 2000 AND 2100 THEN 'M02'
                      WHEN meta IS NULL OR meta <= 0 OR ppto IS NULL OR ppto < 0 OR rev IS NULL THEN 'M03'
                      ELSE NULL END
-            FROM q
-        ), d AS (
+            FROM #c182 q
+        
+        ) AS sm;
+        IF OBJECT_ID('tempdb..#c184') IS NOT NULL DROP TABLE #c184;
+        SELECT * INTO #c184 FROM (
             SELECT m.*, rn = ROW_NUMBER() OVER (PARTITION BY tid, anio, mes
                                                 ORDER BY rev DESC, meta DESC, ppto DESC, zona ASC, gerencia ASC)
-            FROM m WHERE regla IS NULL
-        )
+            FROM #c183 m WHERE regla IS NULL
+        
+        ) AS sd;
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'plan_metas', CONCAT(terr_txt, N'|', mes_txt), regla,
                CASE regla
@@ -781,18 +857,23 @@ BEGIN
                  WHEN 'M02' THEN N'Mes no interpretable en ninguno de los 4 formatos admitidos'
                  ELSE N'Meta o presupuesto vacio, no numerico o no positivo' END,
                CONCAT(N'terr=', terr_txt, N'; mes=', mes_txt, N'; meta=', meta_txt, N'; ppto=', ppto_txt)
-        FROM m WHERE regla IS NOT NULL;
+        FROM #c183 m WHERE regla IS NOT NULL;
 
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'plan_metas', CONCAT(terr_txt, N'|', mes_txt), 'M04',
                N'Clave (territorio, anio, mes) duplicada: se conserva la revision mas reciente',
                CONCAT(N'rev=', CONVERT(NVARCHAR(10), rev, 23), N'; meta=', meta)
-        FROM d WHERE rn > 1;
+        FROM #c184 d WHERE rn > 1;
 
         INSERT INTO Plata.plan_metas (territory_id, anio, mes, meta_ingresos, presupuesto_marketing, zona_comercial,
                                       gerencia_zona, canal_prioritario, fecha_revision, observacion)
         SELECT tid, anio, mes, meta, ppto, zona, gerencia, canal, rev, NULLIF(obs, N'')
-        FROM d WHERE rn = 1;
+        FROM #c184 d WHERE rn = 1;
+        DROP TABLE #c184;
+        DROP TABLE #c183;
+        DROP TABLE #c182;
+        DROP TABLE #c181;
+        DROP TABLE #c180;
 
         SELECT @leidas = COUNT_BIG(*) FROM Bronce.plan_metas;
         SELECT @carg = COUNT_BIG(*) FROM Plata.plan_metas;
@@ -805,23 +886,26 @@ BEGIN
            20. Feriados (fuente 3)
            ===================================================================== */
         SET @paso = 20;
-        ;WITH b AS (
+        IF OBJECT_ID('tempdb..#c190') IS NOT NULL DROP TABLE #c190;
+        SELECT * INTO #c190 FROM (
             SELECT f = TRY_CONVERT(DATE, LTRIM(RTRIM(REPLACE(fecha, CHAR(13), N'')))),
                    nombre = LTRIM(RTRIM(REPLACE(nombre_feriado, CHAR(13), N''))),
                    tipo = LTRIM(RTRIM(REPLACE(tipo, CHAR(13), N''))),
                    rn = ROW_NUMBER() OVER (PARTITION BY TRY_CONVERT(DATE, LTRIM(RTRIM(REPLACE(fecha, CHAR(13), N''))))
                                            ORDER BY nombre_feriado ASC)
             FROM Bronce.feriados_us
-        )
+        
+        ) AS sb;
         INSERT INTO Control.rechazo_plata (carga_id, tabla_origen, clave_negocio, regla, descripcion, valor_crudo)
         SELECT @carga_id, 'feriado', CONVERT(NVARCHAR(10), f, 23),
                CASE WHEN f IS NULL OR nombre IS NULL OR nombre = N'' THEN 'F01' ELSE 'F02' END,
                CASE WHEN f IS NULL OR nombre IS NULL OR nombre = N'' THEN N'Fecha o nombre invalido' ELSE N'Fecha de feriado duplicada' END,
                CONCAT(N'f=', f, N'; nombre=', nombre)
-        FROM b WHERE f IS NULL OR nombre IS NULL OR nombre = N'' OR rn > 1;
+        FROM #c190 b WHERE f IS NULL OR nombre IS NULL OR nombre = N'' OR rn > 1;
         INSERT INTO Plata.feriado (fecha, nombre_feriado, tipo)
-        SELECT f, nombre, ISNULL(NULLIF(tipo, N''), N'Federal') FROM b
+        SELECT f, nombre, ISNULL(NULLIF(tipo, N''), N'Federal') FROM #c190 b
         WHERE f IS NOT NULL AND nombre IS NOT NULL AND nombre <> N'' AND rn = 1;
+        DROP TABLE #c190;
         SELECT @leidas = COUNT_BIG(*) FROM Bronce.feriados_us;
         SELECT @carg = COUNT_BIG(*) FROM Plata.feriado;
         SELECT @rech = COUNT_BIG(*) FROM Control.rechazo_plata WHERE carga_id = @carga_id AND tabla_origen = 'feriado';

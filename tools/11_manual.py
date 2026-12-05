@@ -291,7 +291,7 @@ for b in box("Una sola regla de oro",
 h1("Parte 0 · De qué punto partes")
 h2("0.1 Lo que YA está hecho (no lo vuelvas a hacer)")
 for b in tb(["Componente", "Estado", "Dónde está"],
-            [["Código T-SQL de las 3 capas", "Listo y validado (26 archivos, 658 sentencias, 0 errores)", "sql/"],
+            [["Código T-SQL de las 3 capas", "Listo y validado (26 archivos, 497 sentencias, 0 errores)", "sql/"],
              ["Las 3 fuentes de datos", "Listas, 25 MB, con su hash SHA-256", "data/raw/"],
              ["4 notebooks de minería", "Ejecutados, con salidas guardadas", "mineria/"],
              ["Resultados y cifras de control", "Generados y verificados (83 de 83)", "data/processed/"],
@@ -833,7 +833,7 @@ h2("4.6 Validar que el T-SQL está bien escrito")
 for b in code("python tools/04_validar_sql.py"):
     A(b)
 for b in box("Qué debe decir",
-             "<font face='Mono'>Archivos revisados: 26 · Sentencias parseadas: 658 · "
+             "<font face='Mono'>Archivos revisados: 26 · Sentencias parseadas: 497 · "
              "Lotes con error: 0 · RESULTADO: PASS</font>", "ok"):
     A(b)
 h2("4.7 Resumen: qué ejecutar y qué debe salir")
@@ -843,7 +843,8 @@ for b in tb(["#", "Qué ejecutas", "Resultado esperado"],
              ["3", "P3_scd2_dimension_producto.sql", "SCD2 correcto, una versión vigente por producto"],
              ["4", "P4_integridad_y_requisitos.sql", "19 requisitos cumplidos"],
              ["5", "tools/03_verificar_sqlserver.py", "83 verificaciones · 83 OK · PASS"],
-             ["6", "tools/04_validar_sql.py", "26 archivos · 658 sentencias · 0 errores"],
+             ["6", "tools/04_validar_sql.py", "26 archivos · 497 sentencias · 0 errores"],
+             ["6b", "tools/04b_validar_semantica.py", "26 archivos · 88 objetos · 0 hallazgos"],
              ["7", "Consulta de conteo del punto 3.3", "366 / 207 / 5909 / 7"]],
             [0.9, 8.3, 8.0]):
     A(b)
@@ -1515,7 +1516,8 @@ for b in checks([
     "P3: SCD2 de producto correcto.",
     "P4: los 19 requisitos mínimos cumplidos.",
     "03_verificar_sqlserver.py: 83 de 83 OK.",
-    "04_validar_sql.py: 26 archivos, 658 sentencias, 0 errores.",
+    "04_validar_sql.py: 26 archivos, 497 sentencias, 0 errores.",
+    "04b_validar_semantica.py: 26 archivos, 88 objetos, 0 hallazgos.",
 ]):
     A(b)
 h2("Power BI")
@@ -1655,6 +1657,12 @@ for b in tb(["Código", "Mensaje o síntoma", "Causa y arreglo"],
               "ruta terminaba en barra dentro de comillas y PowerShell se comió la comilla. "
               "Solución: una sola línea y la ruta SIN barra final: "
               "--ruta-datos \"C:\\INF432_PF_G47\\data\\raw\""],
+             ["E-04d", "Al cargar Plata: «El nombre de objeto 'b' no es válido» (208)",
+              "Copia antigua de sql/02_silver/02_sp_cargar_plata.sql. Un CTE solo es visible "
+              "para la sentencia siguiente, y allí se usaba para dos INSERT. Ya está corregido: "
+              "los 20 bloques se materializan en tablas temporales. Sustituye el archivo por el "
+              "de la versión actual (o vuelve a extraer el ZIP) y repite la carga; "
+              "python tools/04b_validar_semantica.py debe decir 0 hallazgos."],
              ["E-05", "SSMS: «Sintaxis incorrecta cerca de ':'»",
               "No activaste el Modo SQLCMD. Menú Consulta → Modo SQLCMD, y vuelve a F5."],
              ["E-06", "Notebook: «no such function: STDEV» o error de conexión",

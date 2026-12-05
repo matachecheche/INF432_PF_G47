@@ -40,10 +40,8 @@ SOPORTADAS = ((3, 13), (3, 12), (3, 11))   # orden de preferencia
 MODULOS = ["pandas", "numpy", "scipy", "sklearn", "statsmodels", "pmdarima",
            "prophet", "matplotlib", "seaborn", "openpyxl", "pyodbc", "nbconvert"]
 
-try:                                       # consola de Windows en cp1252
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-except Exception:
-    pass
+from consola import utf8                   # alinea la consola de Windows con UTF-8
+utf8()
 
 
 def titulo(t: str) -> None:

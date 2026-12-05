@@ -118,6 +118,8 @@ def ejecutar_archivo(con, rel: str, variables: dict[str, str]) -> float:
 
 
 def main() -> int:
+    from consola import utf8
+    utf8()
     ap = argparse.ArgumentParser(description="Reconstruye el DW INF432_PF_G47 en SQL Server.")
     ap.add_argument("--servidor", default="localhost")
     ap.add_argument("--base", default="INF432_PF_G47")
