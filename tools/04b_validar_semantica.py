@@ -21,12 +21,14 @@ tres de esos casos sin necesitar servidor:
   E) COUNT(DISTINCT x) OVER (...): T-SQL no lo admite (10759).
   F) BULK INSERT de archivos con coma sin FORMAT='CSV': los campos entrecomillados
      con comas internas se parten y las columnas se descolocan.
+  G) SUM/AVG sobre una columna BIT: T-SQL lo rechaza; hay que usar CAST(col AS INT).
 
 Uso:  python tools/04b_validar_semantica.py
 Sale con código 0 si todo pasa, 1 si hay hallazgos.
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -298,12 +300,41 @@ def check_bulk_csv(ruta: Path, texto: str) -> list[str]:
     return []
 
 
+def columnas_bit(archivos: list[Path]) -> set[str]:
+    """Nombres de columna declarados BIT en los DDL del proyecto."""
+    bits: set[str] = set()
+    for ruta in archivos:
+        texto = ruta.read_text(encoding="utf-8-sig")
+        for m in re.finditer(r"^\s*(\w+)\s+BIT\b", texto, re.I | re.M):
+            bits.add(m.group(1).lower())
+    return bits
+
+
+def check_sum_bit(ruta: Path, texto: str, bits: set[str]) -> list[str]:
+    """G) SUM/AVG directo sobre una columna BIT.
+
+    T-SQL responde 'Operand data type bit is invalid for sum operator'. SQLite sí
+    lo permite, así que el error solo aparece al ejecutar contra SQL Server.
+    Se arregla con SUM(CAST(col AS INT)).
+    """
+    cuerpo = re.sub(r"/\*.*?\*/", " ", texto, flags=re.S)
+    cuerpo = re.sub(r"--[^\n]*", " ", cuerpo)
+    salida = []
+    for m in re.finditer(r"\b(SUM|AVG)\s*\(\s*(\w+)\s*\)", cuerpo, re.I):
+        if m.group(2).lower() in bits:
+            salida.append(
+                f"{ruta.relative_to(RAIZ)} · {m.group(0)}: '{m.group(2)}' es BIT y T-SQL no "
+                f"admite {m.group(1).upper()}(bit). Usa {m.group(1).upper()}(CAST({m.group(2)} AS INT)).")
+    return salida
+
+
 def main() -> int:
     from consola import utf8
     utf8()
     archivos = sorted(SQL.rglob("*.sql"))
     creados = objetos_creados(archivos)
-    a = b = c = d = e = f = 0
+    bits = columnas_bit(archivos)
+    a = b = c = d = e = f = g = 0
     detalles: list[str] = []
     for ruta in archivos:
         texto = ruta.read_text(encoding="utf-8-sig")
@@ -313,8 +344,16 @@ def main() -> int:
         h4 = check_alias_calificado(ruta, texto)
         h5 = check_distinct_over(ruta, texto)
         h6 = check_bulk_csv(ruta, texto)
+        h7 = check_sum_bit(ruta, texto, bits)
         a += len(h1); b += len(h2); c += len(h3); d += len(h4); e += len(h5); f += len(h6)
-        detalles += h1 + h2 + h3 + h4 + h5 + h6
+        g += len(h7)
+        detalles += h1 + h2 + h3 + h4 + h5 + h6 + h7
+    # El SQL de los notebooks tambien se ejecuta contra SQL Server: se revisa G.
+    for ruta in sorted((RAIZ / "mineria").glob("*.ipynb")):
+        nb = json.loads(ruta.read_text(encoding="utf-8"))
+        texto = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
+        h = check_sum_bit(ruta, texto, bits)
+        g += len(h); detalles += h
     print("=" * 78)
     print(" VALIDACIÓN SEMÁNTICA T-SQL (sin servidor)")
     print("=" * 78)
@@ -326,9 +365,10 @@ def main() -> int:
     print(f"D) Alias con prefijo de tabla : {d}")
     print(f"E) DISTINCT dentro de ventana : {e}")
     print(f"F) BULK INSERT coma sin CSV   : {f}")
+    print(f"G) SUM/AVG sobre BIT          : {g}")
     for h in detalles:
         print(f"\n  [HALLAZGO] {h}")
-    total = a + b + c + d + e + f
+    total = a + b + c + d + e + f + g
     print("\nRESULTADO:", "PASS · sin hallazgos" if total == 0 else f"REVISAR · {total} hallazgos")
     return 0 if total == 0 else 1
 

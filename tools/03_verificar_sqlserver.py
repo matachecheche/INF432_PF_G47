@@ -150,12 +150,19 @@ def main() -> int:
     check("SERIE", "primera semana", esp["serie_desde"][:10], "SELECT MIN(semana_inicio) FROM {O}vw_serie_semanal_online")
     check("SERIE", "ultima semana", esp["serie_hasta"][:10], "SELECT MAX(semana_inicio) FROM {O}vw_serie_semanal_online")
     check("CLIENTES", "clientes con etiqueta", esp["clientes_etiqueta"], "SELECT COUNT(*) FROM {O}vw_clientes_etiqueta")
-    check("CLIENTES", "recompradores (90 dias)", esp["clientes_recompradores"], "SELECT SUM(clase_real) FROM {O}vw_clientes_etiqueta")
+    # clase_real es BIT: T-SQL no admite SUM(bit), hay que convertir a INT.
+    check("CLIENTES", "recompradores (90 dias)", esp["clientes_recompradores"],
+          "SELECT SUM(CAST(clase_real AS INT)) FROM {O}vw_clientes_etiqueta")
     check("PRODUCTOS", "productos con metricas", esp["productos_metricas"], "SELECT COUNT(*) FROM {O}vw_productos_metricas")
     check("METAS", "filas de metas", esp["metas_filas"], "SELECT COUNT(*) FROM {O}vw_cumplimiento_meta")
     check("METAS", "suma de metas", esp["metas_suma"], "SELECT SUM(meta_ingresos) FROM {O}vw_cumplimiento_meta", tol=0.05)
+    # Control.rechazo_plata es una tabla de auditoria: conserva TODAS las cargas.
+    # Sin el filtro por la ultima carga PLATA saldria la suma del historial (p. ej.
+    # 698 tras cinco ejecuciones) en lugar de los 14 de esta carga. P2 y P4 ya
+    # filtraban igual.
     check("CALIDAD", "rechazos totales de Plata", esp["rechazos_total"],
-          "SELECT COUNT(*) FROM Control.rechazo_plata",
+          "SELECT COUNT(*) FROM Control.rechazo_plata WHERE carga_id = "
+          "(SELECT MAX(carga_id) FROM Control.carga WHERE proceso = 'PLATA')",
           sql_local=f"SELECT COUNT(*) FROM ctrl.rechazo_plata WHERE carga_id={ULT}")
 
     check("MINERIA", "corridas registradas (incluye miembro -1)", esp["oro_filas"]["dim_corrida_modelo"],

@@ -888,6 +888,18 @@ for b in box("Qué debe decir",
              "<font face='Mono'>data/processed/verificacion_sqlserver.csv</font>. "
              "Ese archivo es una prueba excelente para mostrar en la defensa.", "ok"):
     A(b)
+for b in box("Si todavía no has ejecutado los notebooks, saldrán 74 de 83",
+             "Nueve verificaciones dependen de la minería, que se carga en la <b>Parte 3</b>: "
+             "cuatro del grupo ORO (<font face='Mono'>dim_corrida_modelo</font>, "
+             "<font face='Mono'>fact_pronostico</font>, "
+             "<font face='Mono'>fact_segmento_producto</font>, "
+             "<font face='Mono'>fact_score_cliente</font>) y las cinco del grupo MINERIA. "
+             "Verás <font face='Mono'>OK: 74 · con diferencia: 9</font> y "
+             "<font face='Mono'>RESULTADO: REVISAR</font>. <b>Es lo correcto en ese punto.</b> "
+             "Todo lo demás —Bronce, Plata, Oro, importes, serie, clientes, metas y calidad— "
+             "debe salir en OK. Cuando termines la Parte 3, repite el comando: entonces sí, "
+             "83 de 83.", "tip"):
+    A(b)
 h2("4.6 Validar que el T-SQL está bien escrito")
 for b in code("python tools/04_validar_sql.py"):
     A(b)
@@ -903,7 +915,7 @@ for b in tb(["#", "Qué ejecutas", "Resultado esperado"],
              ["4", "P4_integridad_y_requisitos.sql", "19 requisitos cumplidos"],
              ["5", "tools/03_verificar_sqlserver.py", "83 verificaciones · 83 OK · PASS"],
              ["6", "tools/04_validar_sql.py", "26 archivos · 497 sentencias · 0 errores"],
-             ["6b", "tools/04b_validar_semantica.py", "6 comprobaciones (A-F) · 0 hallazgos"],
+             ["6b", "tools/04b_validar_semantica.py", "7 comprobaciones (A-G) · 0 hallazgos"],
              ["7", "Consulta de conteo del punto 3.3", "366 / 207 / 5909 / 7"]],
             [0.9, 8.3, 8.0]):
     A(b)
@@ -1774,6 +1786,17 @@ for b in tb(["Código", "Mensaje o síntoma", "Causa y arreglo"],
              ["E-16", "El informe sale con 31 páginas en Word",
               "Word pagina distinto. Reduce el ancho de las figuras de 13,2 a 12,5 cm en "
               "tools/08_informe.py y regenera, o quita un salto de página."],
+             ["E-18", "Verificación: «Execution failed on sql 'SELECT SUM(clase_real)…'» en "
+              "«recompradores (90 dias)»",
+              "Copia antigua de tools/03_verificar_sqlserver.py. clase_real es BIT y T-SQL no "
+              "admite SUM(bit): responde «Operand data type bit is invalid for sum operator». "
+              "La versión actual usa SUM(CAST(clase_real AS INT)). El mismo arreglo está en el "
+              "notebook 04. Comprueba con python tools/04b_validar_semantica.py (comprobación G)."],
+             ["E-19", "Verificación: «rechazos totales de Plata» esperado 14, obtenido 698",
+              "Control.rechazo_plata es auditoría: guarda los rechazos de TODAS las cargas, no "
+              "solo la última. Si recargaste varias veces, el historial se acumula. La versión "
+              "actual del verificador filtra por la última carga PLATA, igual que P2 y P4. "
+              "No borres la tabla: el historial es parte de la bitácora ETL."],
              ["E-17", "PowerShell: «no se reconoce como nombre de un cmdlet» o «Falta un argumento "
               "en la lista de parámetros» justo después de cargar",
               "Pegaste en la consola las filas de resultados de SSMS (por ejemplo "
