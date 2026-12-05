@@ -647,9 +647,31 @@ for b in code("""python tools/02_cargar_dw.py `
   --con-consultas `
   --con-pruebas"""):
     A(b)
-h2("2.3 Camino alternativo: SSMS en Modo SQLCMD")
-p("Úsalo si prefieres hacerlo todo dentro de SSMS, o si el docente te pide ejecutar "
-  "<font face='Mono'>ejecutar_todo.sql</font>.")
+h2("2.3 Camino alternativo: todo dentro de SSMS")
+p("Úsalo si prefieres no salir de SSMS, o si el docente te pide ejecutar el script completo.")
+h3("2.3a Lo más simple: un solo archivo, sin Modo SQLCMD")
+p("El repositorio trae <font face='Mono'>ssms/ejecutar_todo_un_archivo.sql</font>: los 14 "
+  "archivos ya concatenados en el orden correcto. No lleva ninguna directiva "
+  "<font face='Mono'>:</font>, así que <b>no necesita Modo SQLCMD</b> ni depende de cómo "
+  "SSMS resuelva las rutas.")
+for b in pasos([
+    ("Abrir", "Archivo → Abrir → Archivo… y elige "
+     "<font face='Mono'>C:\\INF432_PF_G47\\ssms\\ejecutar_todo_un_archivo.sql</font>."),
+    ("Revisar la ruta de los datos", "Ctrl+F y busca <font face='Mono'>usp_set_parametro</font> "
+     "(una sola aparición). Si tu carpeta es C:\\INF432_PF_G47, ya está bien."),
+    ("Ejecutar", "Pulsa <b>F5</b>. Tarda unos 20 segundos."),
+    ("Mirar los dos paneles", "Los textos, en <b>Mensajes</b>; las tablas de cifras, "
+     "en <b>Resultados</b>."),
+]):
+    A(b)
+for b in box("Si cambiaste el proyecto de carpeta",
+             "Regenera el archivo con "
+             "<font face='Mono'>python tools/12_generar_sql_unico.py --raiz \"D:\\otra\\INF432_PF_G47\"</font>. "
+             "No lo edites a mano: es un archivo generado.", "tip"):
+    A(b)
+h3("2.3b El script con directivas :r (necesita Modo SQLCMD)")
+p("Es <font face='Mono'>sql/ejecutar_todo.sql</font>. Hace lo mismo, pero incluye los 14 "
+  "archivos en tiempo de ejecución, así que exige el Modo SQLCMD y rutas absolutas.")
 for b in pasos([
     ("Abrir el archivo", "En SSMS: menú <b>Archivo → Abrir → Archivo…</b> "
      "(Ctrl+O). Navega a <font face='Mono'>C:\\INF432_PF_G47\\sql\\ejecutar_todo.sql</font> y ábrelo."),
@@ -658,20 +680,17 @@ for b in pasos([
      "«Sintaxis incorrecta cerca de ':'»</b>: son las directivas <font face='Mono'>:r</font>, "
      "que SSMS intenta leer como T-SQL. El script lleva una guardia que lo detecta, avisa "
      "«MODO SQLCMD APAGADO» y no ejecuta nada."),
-    ("Editar la única línea que se toca", "Pulsa Ctrl+F y busca "
-     "<font face='Mono'>:setvar RutaRepo</font> (una sola aparición). Es la carpeta raíz del "
-     "repositorio en tu máquina; de ella se derivan las 14 rutas de archivos y la carpeta de "
-     "datos. <b>Si instalaste el proyecto en C:\\INF432_PF_G47, ya viene correcta y no tienes "
-     "que cambiar nada</b>:"),
+    ("Comprobar las rutas", "Las 14 líneas <font face='Mono'>:r</font> llevan la ruta "
+     "absoluta <font face='Mono'>C:\\INF432_PF_G47\\sql\\...</font>, sin comillas y con "
+     "backslashes. <b>Si instalaste el proyecto ahí, no tienes que cambiar nada</b>. "
+     "Una línea se ve así:"),
 ]):
     A(b)
-for b in code(""":setvar RutaRepo "C:\\INF432_PF_G47"
-"""):
+for b in code(""":r C:\\INF432_PF_G47\\sql\\00_base_y_esquemas\\01_crear_base_y_esquemas.sql"""):
     A(b)
-p("La línea de la ruta de datos se arma sola con esa variable, así que ya no hay una segunda "
-  "línea que editar:")
-for b in code("""EXEC Control.usp_set_parametro @clave = 'ruta_datos', @valor = N'$(RutaRepo)\\data\\raw\\';"""):
-    A(b)
+p("Si tu carpeta es otra, pulsa <b>Ctrl+H</b> y reemplaza "
+  "<font face='Mono'>C:\\INF432_PF_G47</font> por la tuya en todo el archivo: son 15 "
+  "coincidencias (las 14 rutas y la carpeta de datos).")
 for b in box("Aquí la barra final SÍ se puede poner",
              "En T-SQL la barra invertida no es un carácter de escape, así que "
              "<font face='Mono'>N'C:\\INF432_PF_G47\\data\\raw\\'</font> es correcto. "
@@ -693,9 +712,10 @@ for b in box("Por qué las rutas son absolutas",
              "SSMS resuelve las rutas relativas de <font face='Mono'>:r</font> desde <b>su propio "
              "directorio de trabajo</b>, no desde la carpeta del script. Con rutas relativas "
              "responde «Error irrecuperable de scripting. No se encuentra el directorio en la ruta "
-             "especificada para el comando ':r'». Por eso el archivo usa "
-             "<font face='Mono'>:r \"$(RutaRepo)\\sql\\...\"</font>: una sola variable "
-             "arregla las 14 rutas. Si tu copia es antigua y tiene "
+             "especificada para el comando ':r'». Por eso el archivo usa rutas absolutas, "
+             "sin comillas y con backslashes. Lo más seguro es usar "
+             "<font face='Mono'>ssms/ejecutar_todo_un_archivo.sql</font> (punto 2.3a), que no "
+             "lleva directivas. Si tu copia es antigua y tiene "
              "<font face='Mono'>:r sql/...</font>, pulsa <b>Ctrl+H</b> y reemplaza "
              "<font face='Mono'>:r sql/</font> por "
              "<font face='Mono'>:r C:\\INF432_PF_G47\\sql\\</font> en todo el archivo.", "warn"):
@@ -1471,6 +1491,7 @@ for b in tb(["Archivo o carpeta", "Obligatorio", "Estado"],
              ["sql/03_gold/", "Sí", "Listo · 7 archivos"],
              ["sql/04_consultas/", "Sí", "Listo · C1 a C7"],
              ["sql/05_pruebas/", "Recomendado", "Listo · P1 a P4"],
+             ["ssms/ejecutar_todo_un_archivo.sql", "Sí", "Listo (un archivo, sin Modo SQLCMD)"],
              ["sql/ejecutar_todo.sql", "Sí", "Listo"],
              ["mineria/requirements.txt", "Sí", "Listo"],
              ["mineria/01_prophet.ipynb", "Sí", "Listo, ejecutado"],
