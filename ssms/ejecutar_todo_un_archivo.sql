@@ -2433,7 +2433,7 @@ CREATE TABLE Oro.fact_pronostico (
     pronostico_key BIGINT IDENTITY(1,1) NOT NULL CONSTRAINT PK_oro_fpron PRIMARY KEY,
     corrida_key    INT           NOT NULL CONSTRAINT FK_oro_fpron_corr REFERENCES Oro.dim_corrida_modelo(corrida_key),
     fecha_key      INT           NOT NULL CONSTRAINT FK_oro_fpron_fech REFERENCES Oro.dim_fecha(fecha_key),
-    modelo         NVARCHAR(20)  NOT NULL,   -- PROPHET | ARIMA | REFERENCIA
+    modelo         NVARCHAR(30)  NOT NULL,   -- PROPHET | ARIMA | REFERENCIA | REFERENCIA_ESTACIONAL
     semana_inicio  DATE          NOT NULL,
     tipo           VARCHAR(10)   NOT NULL,   -- AJUSTE | PRUEBA | FUTURO
     yhat           DECIMAL(19,4) NOT NULL,

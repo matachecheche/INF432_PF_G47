@@ -915,7 +915,7 @@ for b in tb(["#", "Qué ejecutas", "Resultado esperado"],
              ["4", "P4_integridad_y_requisitos.sql", "19 requisitos cumplidos"],
              ["5", "tools/03_verificar_sqlserver.py", "83 verificaciones · 83 OK · PASS"],
              ["6", "tools/04_validar_sql.py", "26 archivos · 497 sentencias · 0 errores"],
-             ["6b", "tools/04b_validar_semantica.py", "7 comprobaciones (A-G) · 0 hallazgos"],
+             ["6b", "tools/04b_validar_semantica.py", "8 comprobaciones (A-H) · 0 hallazgos"],
              ["7", "Consulta de conteo del punto 3.3", "366 / 207 / 5909 / 7"]],
             [0.9, 8.3, 8.0]):
     A(b)
@@ -1786,6 +1786,14 @@ for b in tb(["Código", "Mensaje o síntoma", "Causa y arreglo"],
              ["E-16", "El informe sale con 31 páginas en Word",
               "Word pagina distinto. Reduce el ancho de las figuras de 13,2 a 12,5 cm en "
               "tools/08_informe.py y regenera, o quita un salto de página."],
+             ["E-20", "Notebook 02: «String or binary data would be truncated» al escribir "
+              "fact_pronostico",
+              "Copia antigua de sql/03_gold/02_hechos.sql. El modelo de referencia estacional se "
+              "etiqueta REFERENCIA_ESTACIONAL (21 caracteres) y la columna modelo era "
+              "NVARCHAR(20). SQLite no aplica el ancho, SQL Server sí. La versión actual usa "
+              "NVARCHAR(30). Hay que volver a ejecutar ssms/ejecutar_todo_un_archivo.sql para "
+              "recrear las tablas de hechos y luego repetir el notebook 02. Comprueba con "
+              "python tools/04b_validar_semantica.py (comprobación H)."],
              ["E-18", "Verificación: «Execution failed on sql 'SELECT SUM(clase_real)…'» en "
               "«recompradores (90 dias)»",
               "Copia antigua de tools/03_verificar_sqlserver.py. clase_real es BIT y T-SQL no "

@@ -22,6 +22,7 @@ tres de esos casos sin necesitar servidor:
   F) BULK INSERT de archivos con coma sin FORMAT='CSV': los campos entrecomillados
      con comas internas se parten y las columnas se descolocan.
   G) SUM/AVG sobre una columna BIT: T-SQL lo rechaza; hay que usar CAST(col AS INT).
+  H) Valores enumerados en el comentario de una columna que exceden su ancho.
 
 Uso:  python tools/04b_validar_semantica.py
 Sale con código 0 si todo pasa, 1 si hay hallazgos.
@@ -328,13 +329,41 @@ def check_sum_bit(ruta: Path, texto: str, bits: set[str]) -> list[str]:
     return salida
 
 
+def check_valores_en_comentario(ruta: Path, texto: str) -> list[str]:
+    """H) Valores enumerados en el comentario de una columna que no caben en ella.
+
+    Varias columnas documentan sus valores admitidos en un comentario con barras:
+        modelo NVARCHAR(20) NOT NULL,  -- PROPHET | ARIMA | REFERENCIA
+    Si una etiqueta del código crece (p. ej. REFERENCIA_ESTACIONAL, 21 caracteres)
+    SQLite la acepta porque no aplica el ancho, pero SQL Server corta con
+    'String or binary data would be truncated'. Aquí se detecta antes de ejecutar.
+    """
+    salida = []
+    for m in re.finditer(
+            r"^\s*(\w+)\s+N?VARCHAR\((\d+)\)[^\n]*?--\s*([^\n]+)", texto, re.I | re.M):
+        col, ancho, comentario = m.group(1), int(m.group(2)), m.group(3)
+        if "|" not in comentario:
+            continue
+        for valor in comentario.split("|"):
+            valor = valor.strip()
+            # solo etiquetas literales: mayusculas, digitos y guion bajo
+            if not re.fullmatch(r"[A-Z0-9_]+", valor):
+                continue
+            if len(valor) > ancho:
+                salida.append(
+                    f"{ruta.relative_to(RAIZ)} · columna '{col}' es VARCHAR({ancho}) pero su "
+                    f"comentario admite '{valor}' ({len(valor)} caracteres): SQL Server cortará "
+                    f"con «String or binary data would be truncated». Ensancha la columna.")
+    return salida
+
+
 def main() -> int:
     from consola import utf8
     utf8()
     archivos = sorted(SQL.rglob("*.sql"))
     creados = objetos_creados(archivos)
     bits = columnas_bit(archivos)
-    a = b = c = d = e = f = g = 0
+    a = b = c = d = e = f = g = h = 0
     detalles: list[str] = []
     for ruta in archivos:
         texto = ruta.read_text(encoding="utf-8-sig")
@@ -345,15 +374,16 @@ def main() -> int:
         h5 = check_distinct_over(ruta, texto)
         h6 = check_bulk_csv(ruta, texto)
         h7 = check_sum_bit(ruta, texto, bits)
+        h8 = check_valores_en_comentario(ruta, texto)
         a += len(h1); b += len(h2); c += len(h3); d += len(h4); e += len(h5); f += len(h6)
-        g += len(h7)
-        detalles += h1 + h2 + h3 + h4 + h5 + h6 + h7
+        g += len(h7); h += len(h8)
+        detalles += h1 + h2 + h3 + h4 + h5 + h6 + h7 + h8
     # El SQL de los notebooks tambien se ejecuta contra SQL Server: se revisa G.
     for ruta in sorted((RAIZ / "mineria").glob("*.ipynb")):
         nb = json.loads(ruta.read_text(encoding="utf-8"))
         texto = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
-        h = check_sum_bit(ruta, texto, bits)
-        g += len(h); detalles += h
+        hn = check_sum_bit(ruta, texto, bits)
+        g += len(hn); detalles += hn
     print("=" * 78)
     print(" VALIDACIÓN SEMÁNTICA T-SQL (sin servidor)")
     print("=" * 78)
@@ -366,9 +396,10 @@ def main() -> int:
     print(f"E) DISTINCT dentro de ventana : {e}")
     print(f"F) BULK INSERT coma sin CSV   : {f}")
     print(f"G) SUM/AVG sobre BIT          : {g}")
+    print(f"H) Etiquetas que no caben     : {h}")
     for h in detalles:
         print(f"\n  [HALLAZGO] {h}")
-    total = a + b + c + d + e + f + g
+    total = a + b + c + d + e + f + g + h
     print("\nRESULTADO:", "PASS · sin hallazgos" if total == 0 else f"REVISAR · {total} hallazgos")
     return 0 if total == 0 else 1
 

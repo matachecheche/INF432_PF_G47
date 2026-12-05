@@ -67,8 +67,10 @@ class DW:
     """Puerta única a la capa Oro."""
 
     def __init__(self, modo: str | None = None, servidor: str | None = None,
-                 base: str = "INF432_PF_G47", usuario: str | None = None, clave: str | None = None):
+                 base: str | None = None, usuario: str | None = None, clave: str | None = None):
         modo = modo or os.environ.get("INF432_MODO", "auto")
+        # El manual (3.1) manda poner $env:INF432_BASE: hay que leerla de verdad.
+        base = base or os.environ.get("INF432_BASE", "INF432_PF_G47")
         self.base = base
         self.con = None
         if modo in ("auto", "sqlserver"):
