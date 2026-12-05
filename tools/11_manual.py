@@ -493,7 +493,17 @@ p("Este camino es el que menos errores da, porque el script de Python resuelve �
   "<font face='Mono'>localhost\\SQLEXPRESS</font> si tu instancia se llama distinto.")
 for b in code("""cd C:\\INF432_PF_G47
 
-python tools/02_cargar_dw.py --servidor "localhost\\SQLEXPRESS" --base-maestra --ruta-datos "C:\\INF432_PF_G47\\data\\raw\\" --con-consultas --con-pruebas"""):
+python tools/02_cargar_dw.py --servidor "localhost\\SQLEXPRESS" --base-maestra --ruta-datos "C:\\INF432_PF_G47\\data\\raw" --con-consultas --con-pruebas"""):
+    A(b)
+for b in box("Escribe el comando en UNA sola línea",
+             "Cópialo completo y pégalo de una vez. Si lo partes en dos líneas, PowerShell ejecuta "
+             "la primera sin el valor de <font face='Mono'>--ruta-datos</font> y responde "
+             "<font face='Mono'>error: argument --ruta-datos: expected one argument</font>. "
+             "Y <b>no pongas la barra final</b> dentro de las comillas: "
+             "<font face='Mono'>\"C:\\...\\raw\\\"</font> hace que PowerShell se coma la "
+             "comilla de cierre. El procedimiento agrega la barra él solo. "
+             "Si quieres partirlo en varias líneas, termina cada línea con un acento grave "
+             "<font face='Mono'>`</font> (backtick), no con un espacio.", "warn"):
     A(b)
 for b in box("¿Por qué --base-maestra?",
              "La base todavía no existe, así que el script debe conectarse primero a "
@@ -505,7 +515,7 @@ for b in code("""[conexion] localhost\\SQLEXPRESS · driver {ODBC Driver 18 for 
 === ESTRUCTURA Y PROCEDIMIENTOS ===
   OK  00_base_y_esquemas/01_crear_base_y_esquemas.sql   4 lotes  0.4s
   ...  (14 archivos, todos con OK)
-[parametro] ruta_datos = C:\\INF432_PF_G47\\data\\raw\\
+[ruta] data/raw = C:\\INF432_PF_G47\\data\\raw  (el procedimiento agrega la barra final)
 === CARGA DE LAS TRES CAPAS (primera corrida) ===
   OK  Bronce.usp_cargar_bronce      2.1s
   OK  Plata.usp_cargar_plata        3.4s
@@ -519,6 +529,16 @@ for b in box("Si aparece [ERROR]",
              "(E-03) y permisos de la carpeta (E-04).", "warn"):
     A(b)
 
+h3("Si prefieres verlo en varias líneas (PowerShell)")
+p("El acento grave <font face='Mono'>`</font> debe ser el <b>último carácter</b> de la línea, "
+  "sin ningún espacio después. Pega el bloque completo:")
+for b in code("""python tools/02_cargar_dw.py `
+  --servidor "localhost\\SQLEXPRESS" `
+  --base-maestra `
+  --ruta-datos "C:\\INF432_PF_G47\\data\\raw" `
+  --con-consultas `
+  --con-pruebas"""):
+    A(b)
 h2("2.3 Camino alternativo: SSMS en Modo SQLCMD")
 p("Úsalo si prefieres hacerlo todo dentro de SSMS, o si el docente te pide ejecutar "
   "<font face='Mono'>ejecutar_todo.sql</font>.")
@@ -1473,13 +1493,22 @@ for b in tb(["Código", "Mensaje o síntoma", "Causa y arreglo"],
               "Falta el controlador. Instálalo (punto 1.5) y vuelve a abrir PowerShell."],
              ["E-03", "BULK INSERT: «No se puede abrir el archivo» / «Operating system error 3»",
               "La ruta está mal. Debe ser la carpeta data/raw <b>vista por el servidor</b> y "
-              "terminar en barra: C:\\INF432_PF_G47\\data\\raw\\. Revisa que exista "
+              "apuntar a la carpeta data/raw. Revisa que exista "
               "data\\raw\\adventureworks_oltp\\SalesOrderDetail.csv."],
              ["E-04", "BULK INSERT: «Access is denied» / error 5",
               "El servicio de SQL Server no puede leer la carpeta. Solución rápida: mueve el "
               "proyecto a C:\\INF432_PF_G47. Solución formal: clic derecho en la carpeta → "
               "Propiedades → Seguridad → Editar → Agregar → escribe "
               "NT SERVICE\\MSSQL$SQLEXPRESS → permisos de Lectura → Aceptar."],
+             ["E-04b", "argparse: «argument --ruta-datos: expected one argument»",
+              "El comando se pegó partido en dos líneas: la primera terminó en --ruta-datos sin "
+              "valor. Vuelve a pegarlo completo en UNA línea (punto 2.2), o usa la versión con "
+              "acentos graves del final de 2.2."],
+             ["E-04c", "PowerShell: «Token 'con-consultas' inesperado» / «El operador -- solamente funciona en variables»",
+              "Dos causas: pegaste la segunda mitad del comando como si fuera otra orden, o la "
+              "ruta terminaba en barra dentro de comillas y PowerShell se comió la comilla. "
+              "Solución: una sola línea y la ruta SIN barra final: "
+              "--ruta-datos \"C:\\INF432_PF_G47\\data\\raw\""],
              ["E-05", "SSMS: «Sintaxis incorrecta cerca de ':'»",
               "No activaste el Modo SQLCMD. Menú Consulta → Modo SQLCMD, y vuelve a F5."],
              ["E-06", "Notebook: «no such function: STDEV» o error de conexión",
@@ -1535,7 +1564,7 @@ pip install -r mineria\\requirements.txt"""):
     A(b)
 h2("B · Cargar el DW (primera vez)")
 for b in code("""cd C:\\INF432_PF_G47
-python tools/02_cargar_dw.py --servidor "localhost\\SQLEXPRESS" --base-maestra --ruta-datos "C:\\INF432_PF_G47\\data\\raw\\" --con-consultas --con-pruebas"""):
+python tools/02_cargar_dw.py --servidor "localhost\\SQLEXPRESS" --base-maestra --ruta-datos "C:\\INF432_PF_G47\\data\\raw" --con-consultas --con-pruebas"""):
     A(b)
 h2("C · Minería")
 for b in code("""$env:INF432_MODO     = "sqlserver"
@@ -1569,7 +1598,7 @@ git tag -a entrega-final -m "Entrega final INF432 · Grupo 47"
 git push origin entrega-final"""):
     A(b)
 h2("G · Recargar el DW otra vez (probar idempotencia)")
-for b in code("""python tools/02_cargar_dw.py --servidor "localhost\\SQLEXPRESS" --ruta-datos "C:\\INF432_PF_G47\\data\\raw\\" --con-pruebas"""):
+for b in code("""python tools/02_cargar_dw.py --servidor "localhost\\SQLEXPRESS" --ruta-datos "C:\\INF432_PF_G47\\data\\raw" --con-pruebas"""):
     A(b)
 
 

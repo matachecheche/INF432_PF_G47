@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
+r"""
 INF432 · Proyecto final · Grupo 47
 tools/02_cargar_dw.py · reconstruye el DW completo en SQL Server desde cero.
 
@@ -12,12 +12,14 @@ Requisitos:
     ODBC Driver 17 u 18 for SQL Server instalado.
 
 Uso (desde la raíz del repo):
-    python tools/02_cargar_dw.py --servidor localhost --ruta-datos "C:/INF432_PF_G47/data/raw/"
+    python tools/02_cargar_dw.py --servidor localhost --ruta-datos "C:\INF432_PF_G47\data\raw"
     python tools/02_cargar_dw.py --servidor localhost --autenticacion windows
     python tools/02_cargar_dw.py --servidor localhost --usuario sa --clave "..." --solo-mineria
 
-La ruta de datos debe terminar en separador y apuntar a la carpeta data/raw del
-repo en la máquina donde corre SQL Server (el BULK INSERT lo lee el SERVIDOR).
+La ruta de datos apunta a la carpeta data/raw del repo en la máquina donde corre
+SQL Server (el BULK INSERT lo lee el SERVIDOR). La barra final es opcional: el
+script la normaliza y el procedimiento la agrega si falta. En PowerShell conviene
+NO poner la barra final, porque "\" dentro de comillas parte el argumento.
 """
 from __future__ import annotations
 
@@ -126,12 +128,41 @@ def main() -> int:
     ap.add_argument("--base", default="INF432_PF_G47")
     ap.add_argument("--usuario", default=None)
     ap.add_argument("--clave", default=None)
-    ap.add_argument("--ruta-datos", default=None, help="Carpeta data/raw vista por el SERVIDOR, con separador final")
+    ap.add_argument("--ruta-datos", default=None,
+                    help="Carpeta data/raw vista por el SERVIDOR. La barra final es opcional: "
+                         "se normaliza sola. Ejemplo: C:\\INF432_PF_G47\\data\\raw")
     ap.add_argument("--base-maestra", action="store_true", help="Conectar a master (el script 01 crea la base)")
     ap.add_argument("--con-consultas", action="store_true", help="Ejecutar también C1..C7")
     ap.add_argument("--con-pruebas", action="store_true", help="Ejecutar también P1..P4")
     ap.add_argument("--solo-mineria", action="store_true", help="Solo volver a cargar capas (sin recrear DDL)")
     args = ap.parse_args()
+
+    # Normalización de la ruta. En PowerShell una barra final dentro de comillas
+    # ("C:\...\raw\") se pega a la comilla y parte el argumento; por eso aquí se
+    # acepta la ruta con o sin barra final, y con / o con \.
+    if args.ruta_datos:
+        ruta = args.ruta_datos.strip().strip('"').strip("'")
+        ruta = ruta.replace("/", "\\").rstrip("\\")
+        if not ruta:
+            raise SystemExit("[error] --ruta-datos quedó vacío. Ejemplo: "
+                             '--ruta-datos "C:\\INF432_PF_G47\\data\\raw"')
+        args.ruta_datos = ruta
+        local = Path(ruta)
+        try:
+            existe = local.is_dir()
+        except OSError:
+            existe = False
+        if existe:
+            faltan = [t for t in ("adventureworks_oltp/SalesOrderDetail.csv",
+                                  "plan_comercial/plan_comercial_metas.csv",
+                                  "feriados_us/feriados_us.csv")
+                      if not (local / t).exists()]
+            if faltan:
+                print(f"[aviso] En {ruta} faltan: {', '.join(faltan)}")
+        else:
+            print(f"[aviso] {ruta} no existe en ESTA máquina. Es válido solo si SQL Server "
+                  "corre en otro equipo que sí ve esa carpeta.")
+        print(f"[ruta] data/raw = {ruta}  (el procedimiento agrega la barra final)")
 
     variables = {}
     if args.ruta_datos:
