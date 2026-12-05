@@ -213,8 +213,11 @@ INF432_PF_G47/
   las mismas cifras (83/83 verificaciones OK).
 - `Sales.Store` se excluyó de la fuente 1: su campo `Demographics` contiene XML con tabuladores que
   rompe el parseo TSV y no aporta a ninguna de las cuatro decisiones. Está documentado en la bitácora.
-- La suma de `SubTotal` de cabeceras difiere en **0,0104 USD** de la suma de las líneas. Es un redondeo
-  del sistema origen, no un error de carga; la prueba P4 usa tolerancia 0,05 USD y lo documenta.
+- La conciliación detalle-vs-cabecera no da 0: **0,0211 USD en SQL Server** y 0,0104 USD en la réplica
+  local, sobre 109,8 millones. No es un error de carga. El `LineTotal` del origen trae **6 decimales**
+  (suma exacta 109 846 381,399888) y al tipar a `DECIMAL(19,4)` SQL Server redondea half-up mientras
+  pandas redondea half-even: **378 líneas** caen justo en el empate y aportan 0,0001 cada una. El
+  `sub_total` es el pre-agregado del OLTP, no la suma recalculada. La prueba P4 usa tolerancia 0,05 USD.
 - Se usó un asistente de IA como apoyo en redacción, depuración y maquetas. La declaración completa
   está en el **Anexo B** del informe.
 

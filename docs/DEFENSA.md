@@ -215,8 +215,13 @@ cualquier consulta, cualquier notebook o regenerar los informes. ¿Preguntas?»
 11. **Deme un ejemplo de regla.** M04: duplicado territorio-mes. Se conserva la primera aparición con
     `ROW_NUMBER() OVER (PARTITION BY territorio, anio, mes ORDER BY orden_de_archivo)` y las 8 restantes
     se registran.
-12. **¿Las cifras de control cuadran entre capas?** Sí: `LineTotal` suma 109 846 381,4143 en las tres.
-    `SubTotal` de cabecera difiere 0,0104 USD por redondeo del origen; P4 usa tolerancia 0,05 y lo documenta.
+12. **¿Las cifras de control cuadran entre capas?** Sí: `LineTotal` suma 109 846 381,4 en las tres
+    capas y `total_due` 123 216 786,1159. La conciliación detalle-vs-cabecera no da 0 sino **0,0211 USD
+    en SQL Server** (0,0104 en la réplica local), y está explicado: el `LineTotal` del origen trae
+    **6 decimales** (suma exacta 109 846 381,399888); al tipar a `DECIMAL(19,4)` SQL Server redondea
+    half-up y pandas half-even, y **378 líneas** caen justo en el empate (0,0001 cada una). El
+    `sub_total` es el pre-agregado que traía el OLTP, no la suma recalculada. P4 usa tolerancia 0,05 USD.
+    Es una diferencia de 2 diezmilésimas de centavo por línea: 0,00000002 % del total.
 13. **¿Cuánto tarda la carga?** Unos 3 segundos en la réplica; en SQL Server depende del disco, pero el
     volumen es 276 mil filas en Bronce.
 

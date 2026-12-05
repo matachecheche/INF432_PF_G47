@@ -855,10 +855,15 @@ p("Abre <font face='Mono'>sql/05_pruebas/P4_integridad_y_requisitos.sql</font> y
   "mínimos: número de hechos y dimensiones, miembro desconocido, claves foráneas, índices, "
   "diccionario, serie de al menos 36 períodos, conciliación de importes, etc.")
 for b in box("Un detalle que no es un error",
-             "La suma de <font face='Mono'>SubTotal</font> de las cabeceras difiere en "
-             "<b>0,0104 USD</b> de la suma de las líneas. Es un redondeo del sistema origen. "
-             "P4 usa una tolerancia de 0,05 USD y lo deja documentado. Si el docente pregunta, "
-             "esa es la respuesta.", "tip"):
+             "En <font face='Mono'>conciliacion_detalle_vs_cabecera</font> la diferencia no es 0: "
+             "sale <b>0,0211 USD</b> en SQL Server y <b>0,0104 USD</b> en la réplica local, sobre "
+             "109,8 millones. No es un error de carga. El <font face='Mono'>LineTotal</font> del "
+             "origen viene con <b>6 decimales</b> y la suma exacta es 109 846 381,399888. Al "
+             "guardarlo en <font face='Mono'>DECIMAL(19,4)</font> SQL Server redondea cada línea "
+             "«hacia arriba en el empate» y pandas «al par»: 378 líneas caen justo en la mitad y "
+             "cada una aporta 0,0001. Además <font face='Mono'>SubTotal</font> es el total que ya "
+             "traía calculado el sistema origen, no la suma recalculada. P4 usa una tolerancia de "
+             "0,05 USD y lo deja documentado. Si el docente pregunta, esa es la respuesta.", "tip"):
     A(b)
 h2("4.5 Las 83 verificaciones automáticas")
 p("Este es el comando que compara <b>todo</b> el DW contra las cifras publicadas en el informe. "
