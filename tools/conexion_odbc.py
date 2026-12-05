@@ -107,7 +107,9 @@ def consejo_fallo(servidor: str, driver: str, error: object) -> str:
         "  2) ¿Cómo se llama REALMENTE la instancia?",
         "         Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Microsoft SQL Server\\Instance Names\\SQL'",
         "     Si el nombre es SQLEXPRESS, el servidor es .\\SQLEXPRESS",
-        "     Si el nombre es MSSQLSERVER (predeterminada), el servidor es localhost",
+        "     Si el nombre es MSSQLSERVER (instancia PREDETERMINADA), el servidor es",
+        "     localhost A SECAS: no lleva \\SQLEXPRESS. Este es el caso más común cuando",
+        "     se instaló la edición Developer o Standard en lugar de Express.",
         "  3) Prueba todas las grafías de una vez:",
         "         python tools/02_cargar_dw.py --diagnostico",
         "  4) Si ninguna conecta, abre «SQL Server Configuration Manager»:",
@@ -131,6 +133,38 @@ def consejo_fallo(servidor: str, driver: str, error: object) -> str:
     if "Atributo de cadena" in txt or "Invalid connection string attribute" in txt:
         lineas += ["  Ese atributo lo rechaza el driver legacy: instala el ODBC Driver 18.", ""]
     return "\n".join(lineas)
+
+
+def conectar(servidor: str, base: str, usuario: str | None = None, clave: str | None = None,
+             driver: str | None = None, timeout: int = 15):
+    """Conecta y, si el nombre de instancia no responde, reintenta sin el sufijo.
+
+    Caso típico: el manual dice ``localhost\\SQLEXPRESS`` pero la máquina tiene la
+    instancia PREDETERMINADA (servicio MSSQLSERVER), que se llama ``localhost``.
+    El reintento se anuncia siempre por pantalla; nunca es silencioso.
+
+    Devuelve (conexion, driver, servidor_que_funciono).
+    """
+    import pyodbc
+    cs, d = cadena_conexion(servidor, base, usuario, clave, driver)
+    try:
+        return pyodbc.connect(cs, autocommit=True, timeout=timeout), d, servidor
+    except Exception as e:                                       # noqa: BLE001
+        if "\\" not in servidor:
+            print(consejo_fallo(servidor, d, e))
+            raise SystemExit(2) from None
+        host = servidor.split("\\")[0] or "localhost"
+        print(f"[aviso] «{servidor}» no respondió. Probando «{host}» (instancia predeterminada)...")
+        cs2, d2 = cadena_conexion(host, base, usuario, clave, driver)
+        try:
+            con = pyodbc.connect(cs2, autocommit=True, timeout=timeout)
+        except Exception:                                        # noqa: BLE001
+            print(consejo_fallo(servidor, d, e))
+            raise SystemExit(2) from None
+        print(f"[aviso] Conectó «{host}». Tu SQL Server usa la instancia predeterminada "
+              f"(servicio MSSQLSERVER).")
+        print(f"        En los próximos comandos escribe:  --servidor \"{host}\"")
+        return con, d2, host
 
 
 def probar(servidor: str, base: str = "master", usuario: str | None = None,

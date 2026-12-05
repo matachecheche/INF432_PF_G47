@@ -97,14 +97,13 @@ class DW:
 
     @staticmethod
     def _conectar_sqlserver(servidor, base, usuario, clave):
-        import pyodbc
         # La preferencia de controlador vive en tools/conexion_odbc.py: el legacy
         # «SQL Server» de Windows (DBNETLIB) debe ser el último recurso, nunca el primero.
         if str(RAIZ / "tools") not in sys.path:
             sys.path.insert(0, str(RAIZ / "tools"))
-        from conexion_odbc import cadena_conexion
-        cs, _ = cadena_conexion(servidor, base, usuario, clave)
-        return pyodbc.connect(cs, autocommit=True, timeout=15)
+        from conexion_odbc import conectar as conectar_odbc
+        con, _driver, _servidor = conectar_odbc(servidor, base, usuario, clave)
+        return con
 
     # ---------------- lectura ----------------
     def leer(self, sql: str) -> pd.DataFrame:

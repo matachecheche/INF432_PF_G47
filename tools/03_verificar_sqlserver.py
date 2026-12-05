@@ -56,15 +56,10 @@ def conectar_local():
 
 
 def conectar_sql(args):
-    import pyodbc
-    from conexion_odbc import cadena_conexion, consejo_fallo
-    cs, driver = cadena_conexion(args.servidor, args.base, args.usuario, args.clave,
-                                 getattr(args, "driver", None))
-    try:
-        con = pyodbc.connect(cs, autocommit=True, timeout=15)
-    except Exception as e:                                       # noqa: BLE001
-        print(consejo_fallo(args.servidor, driver, e))
-        raise SystemExit(2) from None
+    from conexion_odbc import conectar as conectar_odbc
+    con, _driver, servidor = conectar_odbc(args.servidor, args.base, args.usuario, args.clave,
+                                           getattr(args, "driver", None))
+    args.servidor = servidor
     return con, "Oro.", "Control."
 
 

@@ -375,6 +375,14 @@ for b in box("Qué deberías ver",
              "<b>SQLEXPRESS</b> y la cadena de conexión. Si en lugar de SQLEXPRESS instalaste la "
              "edición Developer, el servidor es simplemente <font face='Mono'>localhost</font>.", "ok"):
     A(b)
+for b in box("Si YA tienes SQL Server instalado, sáltate el punto 1.2",
+             "No instales otra copia. Sirve Express, Developer o Standard, de 2019 en adelante. "
+             "Lo único que necesitas saber es <b>cómo se llama tu instancia</b>: mira el punto "
+             "2.1, que lo averigua con dos comandos. Si tu servicio se llama "
+             "<font face='Mono'>MSSQLSERVER</font>, tu servidor es "
+             "<font face='Mono'>localhost</font> y debes cambiarlo en todos los comandos de "
+             "este manual.", "warn"):
+    A(b)
 
 h2("1.3 Instalar SQL Server Management Studio (SSMS)")
 for b in pasos([
@@ -560,6 +568,20 @@ for b in tb(["Lo que ves", "Qué escribir en --servidor"],
              ["MSSQL$OTRONOMBRE · Running", "localhost\\OTRONOMBRE"],
              ["Status = Stopped", "Start-Service MSSQL$SQLEXPRESS  (PowerShell como administrador)"]],
             [8.4, 8.8], mono_cols=(0, 1)):
+    A(b)
+for b in box("REGLA: cambia el nombre del servidor en TODO el manual",
+             "Este manual está escrito para Express, o sea "
+             "<font face='Mono'>localhost\\SQLEXPRESS</font>. Si en la tabla de arriba viste "
+             "<font face='Mono'>MSSQLSERVER</font> (instancia predeterminada, típica de las "
+             "ediciones Developer y Standard), tu servidor es <b>localhost</b> a secas. "
+             "Cada vez que un comando de este manual diga "
+             "<font face='Mono'>localhost\\SQLEXPRESS</font>, escribe "
+             "<font face='Mono'>localhost</font>. Aplica a la carga (2.2), a las variables de "
+             "entorno de los notebooks (3.1), a la verificación (4.2) y al parámetro "
+             "<b>ServidorDW</b> de Power BI (5.2).<br/>"
+             "Los scripts de Python ya se autocorrigen: si escribes "
+             "<font face='Mono'>\\SQLEXPRESS</font> y no existe, prueban "
+             "<font face='Mono'>localhost</font> y te avisan de cuál funcionó.", "warn"):
     A(b)
 p("Y para probar todas las grafías de una vez, sin cargar nada:")
 for b in code("""python tools/02_cargar_dw.py --diagnostico"""):
@@ -1601,7 +1623,8 @@ for b in tb(["Código", "Mensaje o síntoma", "Causa y arreglo"],
               "python tools/02_cargar_dw.py --diagnostico para probar todas las grafías. Si "
               "ninguna conecta: arranca el servicio (Start-Service MSSQL$SQLEXPRESS), habilita "
               "TCP/IP en SQL Server Configuration Manager y pon «SQL Server Browser» en "
-              "Automático (punto 2.1)."],
+              "Automático (punto 2.1). Ojo: si tu servicio se llama MSSQLSERVER, la instancia "
+              "es la predeterminada y el nombre correcto es localhost, SIN \\SQLEXPRESS."],
              ["E-02", "«No hay ODBC Driver for SQL Server» / pyodbc.drivers() sale []",
               "La librería pyodbc está, pero falta el controlador del sistema. Instala el "
               "ODBC Driver 18 (punto 1.5), cierra PowerShell y vuelve a abrirlo."],
@@ -1620,7 +1643,9 @@ for b in tb(["Código", "Mensaje o síntoma", "Causa y arreglo"],
               "El servicio de SQL Server no puede leer la carpeta. Solución rápida: mueve el "
               "proyecto a C:\\INF432_PF_G47. Solución formal: clic derecho en la carpeta → "
               "Propiedades → Seguridad → Editar → Agregar → escribe "
-              "NT SERVICE\\MSSQL$SQLEXPRESS → permisos de Lectura → Aceptar."],
+              "la cuenta del servicio → permisos de Lectura → Aceptar. La cuenta es "
+              "NT SERVICE\\MSSQL$SQLEXPRESS en Express, o NT SERVICE\\MSSQLSERVER si tu "
+              "instancia es la predeterminada."],
              ["E-04b", "argparse: «argument --ruta-datos: expected one argument»",
               "El comando se pegó partido en dos líneas: la primera terminó en --ruta-datos sin "
               "valor. Vuelve a pegarlo completo en UNA línea (punto 2.2), o usa la versión con "

@@ -84,20 +84,15 @@ def lotes(texto: str, variables: dict[str, str]):
 
 
 def conectar(args):
-    import pyodbc
-    from conexion_odbc import cadena_conexion, consejo_fallo, es_legacy
+    from conexion_odbc import conectar as conectar_odbc, es_legacy
     base = "master" if args.base_maestra else args.base
-    cs, driver = cadena_conexion(args.servidor, base, args.usuario, args.clave,
-                                 getattr(args, "driver", None))
+    con, driver, servidor = conectar_odbc(args.servidor, base, args.usuario, args.clave,
+                                          getattr(args, "driver", None))
     if es_legacy(driver):
         print("[aviso] Solo está el controlador antiguo «SQL Server» (DBNETLIB). "
               "Instala ODBC Driver 18 for SQL Server (punto 1.5 del manual).")
-    try:
-        con = pyodbc.connect(cs, autocommit=True, timeout=15)
-    except Exception as e:                                       # noqa: BLE001
-        print(consejo_fallo(args.servidor, driver, e))
-        raise SystemExit(2) from None
-    print(f"[conexion] {args.servidor} · driver {driver} · base inicial {base}")
+    args.servidor = servidor          # por si hubo reintento sin el sufijo de instancia
+    print(f"[conexion] {servidor} · driver {driver} · base inicial {base}")
     return con
 
 
