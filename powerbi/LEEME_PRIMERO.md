@@ -29,10 +29,16 @@ coincidir con las maquetas y con `datos_paginas/*.csv`.
 ## Ruta rápida (30 minutos)
 
 1. **Abrir Power BI Desktop → Obtener datos → Base de datos SQL Server.**
-   Servidor: el de la entrega · Base de datos: `INF432_PF_G47` ·
+   Servidor: el de la entrega (p. ej. `localhost`) · Base de datos: `INF432_PF_G47` ·
    Modo de conectividad: **Importar** (recomendado) o DirectQuery.
+   **En el Navegador no marques ninguna tabla**: pulsa directamente **Transformar datos**.
+   Si cargas las tablas desde el Navegador y además pegas las consultas, el modelo queda
+   duplicado con prefijo `Oro ` (bórralas: conservar las 26 de `02_consultas_M.pq`).
 2. En el Editor avanzado, pegar las consultas de `02_consultas_M.pq`.
    **Todas apuntan al esquema `Oro`.** No se carga nada de `Bronce`, `Plata` ni archivos.
+   Cada consulta va en su propia ventana del Editor avanzado (una por tabla), con `let` al
+   inicio y nada antes; el panel de visuales en español se llama **Compilar** y los iconos
+   solo muestran su nombre como **Tooltip** al posar el ratón (ver `04_paginas.md`).
 3. Cerrar y aplicar. Crear las relaciones de `01_conexion_y_modelo.md`.
 4. Marcar `dim_fecha` como tabla de fechas (`Herramientas de tablas → Marcar como tabla de fechas`, columna `fecha`).
 5. Crear las medidas de `03_medidas_DAX.dax` (Nueva medida, pegar cada bloque).

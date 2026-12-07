@@ -932,9 +932,13 @@ for b in pasos([
 # ══════════════════════════════════════════════════════════════ PARTE 5
 h1("Parte 5 · Power BI Desktop, clic por clic")
 p("Esta es la parte más larga. Vas a construir el archivo "
-  "<font face='Mono'>INF432_PF_G47_Informes.pbix</font> con 24 tablas, 31 relaciones, 24 medidas "
+  "<font face='Mono'>INF432_PF_G47_Informes.pbix</font> con 26 tablas, 31 relaciones, 24 medidas "
   "DAX y 6 páginas. Todo el contenido ya está escrito en la carpeta "
   "<font face='Mono'>powerbi/</font>: aquí solo tienes que copiar, pegar y hacer clic.")
+p("<b>Edición revisada con nombres reales.</b> Los nombres de botones e iconos de esta parte "
+  "corresponden a <b>Power BI Desktop en español</b>. En tu versión el panel que muchas guías "
+  "llaman «Visualizaciones» se llama <b>Compilar</b>, y los iconos de visuales no llevan nombre "
+  "escrito: aparece solo si posas el ratón encima un segundo.")
 for b in box("La regla que no puedes romper (R7)",
              "Power BI se conecta <b>únicamente al esquema Oro</b>. Ni una tabla de Bronce, ni una "
              "de Plata, ni un archivo CSV o Excel. Si conectas a archivos, el criterio 6 baja a "
@@ -947,25 +951,51 @@ for b in pasos([
     ("Cerrar la ventana de bienvenida", "Si aparece la ventana con «Obtener datos» y anuncios, "
      "ciérrala con la <b>X</b>. Si pide cuenta, elige continuar sin iniciar sesión."),
     ("Reconocer la pantalla", "Arriba está la cinta de opciones con pestañas "
-     "<b>Archivo · Inicio · Insertar · Modelado · Ver · Ayuda</b>. "
-     "A la derecha, los paneles <b>Visualizaciones</b> y <b>Datos</b>. "
+     "<b>Archivo · Inicio · Insertar · Modelado · Ver · Optimizar · Ayuda</b>. "
+     "A la derecha están los paneles <b>Datos</b> y <b>Compilar</b> (los iconos de gráficos). "
      "A la izquierda, tres iconos verticales: <b>Informe</b> (gráfico de barras), "
-     "<b>Tabla</b> y <b>Modelo</b> (diagrama)."),
+     "<b>Tabla</b> y <b>Modelo</b> (diagrama de cajas y líneas). Abajo, las pestañas de páginas."),
 ]):
+    A(b)
+for b in box("La tirita de iconos del borde derecho",
+             "En el borde derecho hay iconos verticales que abren y cierran paneles: la "
+             "<b>base de datos</b> abre <b>Datos</b>, los <b>dos gráficos</b> abren <b>Compilar</b>, "
+             "la <b>brocha</b> abre <b>Formato</b>, el <b>marcador</b> <b>Marcadores</b> y el "
+             "<b>embudo</b> <b>Filtros</b>. En la pestaña <b>Ver → Mostrar paneles</b> hay también "
+             "botones <b>Datos / Compilar / Formato</b> que hacen lo mismo.", "tip"):
+    A(b)
+for b in box("El truco del ratón (Tooltip)",
+             "En el panel <b>Compilar</b> los iconos de visuales no llevan etiqueta escrita. "
+             "Si posas el puntero sobre cada icono durante un segundo, aparece un cuadrito con el "
+             "nombre exacto — por ejemplo <b>«Tarjeta»</b>, <b>«Gráfico de áreas»</b> o "
+             "<b>«Gráfico de barras agrupadas»</b>. Cuando esta guía nombra un visual, búscalo "
+             "por su tooltip.", "tip"):
+    A(b)
+for b in box("Regla antes de insertar cualquier visual",
+             "Siempre haz clic primero en un <b>espacio vacío</b> del lienzo. Si queda otro visual "
+             "seleccionado, lo que insertes se mete dentro de él y aparecen valores o campos que "
+             "no querías (pasa mucho con la columna «Dummy», que nunca se usa en un visual).",
+             "warn"):
     A(b)
 h2("5.2 Conectar a la capa Oro")
 for b in pasos([
     ("Obtener datos", "Pestaña <b>Inicio</b> → botón <b>Obtener datos</b> → <b>Más…</b>."),
     ("Elegir el origen", "En la ventana que se abre, a la izquierda elige <b>Base de datos</b>, "
      "selecciona <b>Base de datos de SQL Server</b> y pulsa <b>Conectar</b>."),
-    ("Llenar el cuadro", "· <b>Servidor</b>: <font face='Mono'>localhost\\SQLEXPRESS</font><br/>"
+    ("Llenar el cuadro", "· <b>Servidor</b>: el de la entrega, por ejemplo "
+     "<font face='Mono'>localhost</font> (o <font face='Mono'>localhost\\SQLEXPRESS</font>)<br/>"
      "· <b>Base de datos (opcional)</b>: <font face='Mono'>INF432_PF_G47</font><br/>"
      "· <b>Modo de conectividad de datos</b>: marca <b>Importar</b> (no DirectQuery)."),
     ("No escribas ninguna instrucción SQL", "Deja <b>Opciones avanzadas</b> cerrado. Pulsamos "
      "<b>Aceptar</b>."),
     ("Credenciales", "Si pide credenciales, a la izquierda elige <b>Windows</b> y pulsa "
      "<b>Conectar</b>. Si aparece un aviso de cifrado, pulsa <b>Aceptar</b>."),
-    ("Llega el Navegador", "Se abre una ventana con el árbol de tablas de la base."),
+    ("Llega el Navegador", "Se abre una ventana con el árbol del <b>Esquema Oro</b> con todas las "
+     "tablas y vistas."),
+    ("NO marques ninguna casilla", "No marques ninguna tabla de la lista. Abajo a la derecha "
+     "pulsa directamente <b>Transformar datos</b>. Las consultas del punto 5.5 leen el esquema "
+     "Oro por su cuenta; si además cargas las tablas desde el Navegador, el modelo queda con "
+     "las tablas <b>duplicadas</b> con prefijo «Oro »."),
 ]):
     A(b)
 for b in box("Por qué Importar",
@@ -981,14 +1011,25 @@ for b in pasos([
      "haz clic derecho sobre ella en el panel izquierdo → <b>Eliminar</b>."),
 ]):
     A(b)
+for b in box("Si se te duplicaron las consultas «Oro …»",
+             "Si en el Navegador marcaste tablas Y además pegaste las consultas de 5.5, te "
+             "quedarán dos copias de cada tabla («Oro dim_fecha» y «dim_fecha», etc.). "
+             "Solución: en el Editor de Power Query, panel Consultas de la izquierda, "
+             "selecciona con Ctrl <b>todas las consultas cuyo nombre empieza con «Oro »»</b> "
+             "(son 30: 7 vistas + 1 diccionario + 13 dimensiones + 9 hechos) → clic derecho → "
+             "<b>Eliminar</b>. Debes conservar únicamente: <font face='Mono'>ServidorDW</font>, "
+             "<font face='Mono'>BaseDW</font> y las 26 sin prefijo (<font face='Mono'>dim_*</font>, "
+             "<font face='Mono'>fact_*</font>, <font face='Mono'>vw_*</font>). Después "
+             "<b>Cerrar y aplicar</b>.", "warn"):
+    A(b)
 h2("5.4 Crear los dos parámetros")
 p("Así el servidor queda en un solo sitio y cambiarlo después es trivial.")
 for b in pasos([
     ("Administrar parámetros", "En el Editor de Power Query: pestaña <b>Inicio</b> → "
      "<b>Administrar parámetros</b> → <b>Nuevo</b>."),
     ("Primer parámetro", "· <b>Nombre</b>: <font face='Mono'>ServidorDW</font><br/>"
-     "· <b>Tipo</b>: Texto<br/>· <b>Valor actual</b>: <font face='Mono'>localhost\\SQLEXPRESS</font><br/>"
-     "Pulsa <b>Aceptar</b>."),
+     "· <b>Tipo</b>: Texto<br/>· <b>Valor actual</b>: <font face='Mono'>localhost</font> "
+     "(el servidor de tu entrega)<br/>Pulsa <b>Aceptar</b>."),
     ("Segundo parámetro", "Repite <b>Nuevo</b>: nombre <font face='Mono'>BaseDW</font>, tipo Texto, "
      "valor actual <font face='Mono'>INF432_PF_G47</font>. <b>Aceptar</b>."),
 ]):
@@ -997,25 +1038,35 @@ h2("5.5 Crear la primera consulta (dim_fecha)")
 for b in pasos([
     ("Abrir el archivo con el código", "Con el Bloc de notas abre "
      "<font face='Mono'>C:\\INF432_PF_G47\\powerbi\\02_consultas_M.pq</font>. "
-     "Ahí están las 24 consultas, cada una precedida por un comentario con su nombre."),
+     "Ahí están las 26 consultas, cada una precedida por un comentario con su nombre."),
     ("Crear una consulta en blanco", "En Power Query: <b>Inicio → Origen en blanco</b> "
      "(o clic derecho en el panel Consultas → Nueva consulta → En blanco)."),
     ("Abrir el Editor avanzado", "Pestaña <b>Inicio</b> → botón <b>Editor avanzado</b>."),
     ("Pegar el bloque", "Borra lo que haya y pega <b>desde</b> la línea "
      "<font face='Mono'>let</font> <b>hasta</b> la última línea antes del siguiente comentario "
-     "<font face='Mono'>// ----</font>. Para dim_fecha el bloque termina en "
-     "<font face='Mono'>SinDesconocido</font>. Pulsa <b>Listo</b>."),
+     "<font face='Mono'>// ----</font>. <b>No pegues los comentarios</b> del archivo: el Editor "
+     "avanzado no tolera texto antes de <font face='Mono'>let</font>. Para dim_fecha el bloque "
+     "termina en <font face='Mono'>SinDesconocido</font>. Pulsa <b>Listo</b>."),
     ("Renombrar la consulta", "En el panel derecho, campo <b>Nombre</b>, escribe exactamente "
      "<font face='Mono'>dim_fecha</font>. El nombre debe ser idéntico al de la tabla."),
     ("Comprobar", "Debes ver una tabla con columnas fecha_key, fecha, anio, trimestre, mes… "
      "y unas 2 922 filas."),
 ]):
     A(b)
-for b in box("Si sale «No se reconoce el nombre 'ServidorDW'»",
-             "Es que no creaste los parámetros del punto 5.4, o los escribiste con otra "
-             "mayúscula. Los nombres distinguen mayúsculas.", "warn"):
+for b in box("Error «Expression.SyntaxError: Se esperaba el token Eof»",
+             "Aparece cuando queda basura (por ejemplo <font face='Mono'>//</font>) en la barra "
+             "de fórmulas o pegaste un bloque con comentarios antes de <font face='Mono'>let</font>. "
+             "Arreglo: borra <b>toda</b> la caja del Editor avanzado y vuelve a pegar "
+             "<b>solo</b> el bloque <font face='Mono'>let…in</font>.", "warn"):
     A(b)
-h2("5.6 Repetir para las 24 consultas")
+for b in box("Error «No se reconoce el nombre 'ServidorDW'»",
+             "Es que no creaste los parámetros del punto 5.4, o existen con otro valor "
+             "(p. ej. <font face='Mono'>localhost\\SQLEXPRESS</font> y tu servidor es "
+             "<font face='Mono'>localhost</font>), o están mal escritos — distinguen mayúsculas. "
+             "Arréglalos en <b>Inicio → Administrar parámetros → Administrar parámetros</b>.",
+             "warn"):
+    A(b)
+h2("5.6 Repetir para las 26 consultas")
 p("Mismo procedimiento: <b>Origen en blanco → Editor avanzado → pegar el bloque → Listo → "
   "renombrar</b>. Hazlas en este orden para que las dimensiones existan antes que los hechos.")
 for b in tb(["Orden", "Nombre exacto de la consulta", "Tipo"],
@@ -1039,11 +1090,10 @@ for b in tb(["Orden", "Nombre exacto de la consulta", "Tipo"],
              ["26", "vw_clientes_rfm", "Vista de apoyo"]],
             [1.4, 8.0, 7.8], mono_cols=(1,)):
     A(b)
-for b in box("Son 22 tablas + 4 vistas de apoyo",
-             "El documento <font face='Mono'>01_conexion_y_modelo.md</font> habla de «24 tablas» "
-             "contando las vistas de apoyo agrupadas. En total creas <b>26 consultas</b>: "
-             "13 dimensiones + 9 hechos + 4 vistas. Las 4 vistas se dejan <b>sin relaciones</b> "
-             "a propósito, para no crear caminos ambiguos en el modelo.", "tip"):
+for b in box("Son 13 dimensiones + 9 hechos + 4 vistas",
+             "En total <b>26 consultas</b>: 13 dimensiones + 9 hechos + 4 vistas. "
+             "Las 4 vistas se dejan <b>sin relaciones</b> a propósito, para no crear caminos "
+             "ambiguos en el modelo.", "tip"):
     A(b)
 h2("5.7 Cerrar y aplicar")
 for b in pasos([
@@ -1051,8 +1101,9 @@ for b in pasos([
      "<b>Cerrar y aplicar</b> (el primero a la izquierda)."),
     ("Esperar la carga", "Aparece una ventana «Aplicando cambios de consulta» que va tabla por "
      "tabla. Tarda 1–3 minutos."),
-    ("Comprobar", "En el panel <b>Datos</b> de la derecha deben aparecer las 26 tablas. "
-     "Si alguna tiene un ícono de advertencia, ábrela en Power Query y mira el error."),
+    ("Comprobar", "En el panel <b>Datos</b> de la derecha deben aparecer las 26 tablas "
+     "(y ninguna «Oro …»). Si alguna tiene un icono de advertencia, ábrela en Power Query "
+     "y mira el error."),
 ]):
     A(b)
 h2("5.8 Marcar dim_fecha como tabla de fechas")
@@ -1074,9 +1125,9 @@ for b in pasos([
     ("Ir a la vista de modelo", "Icono <b>Modelo</b> en la barra izquierda (el tercero, "
      "parece un diagrama)."),
     ("Abrir el administrador", "Pestaña <b>Inicio</b> → <b>Administrar relaciones</b>."),
-    ("Crear una relación", "Pulsa <b>Nueva…</b>. En el desplegable de arriba elige la tabla "
+    ("Crear una relación", "Pulsa <b>Nueva relación</b>. En el desplegable de arriba elige la tabla "
      "dimensión y haz clic en su columna clave; abajo elige la tabla de hechos y su columna. "
-     "· <b>Cardinalidad</b>: Uno a varios (1:*)<br/>"
+     "· <b>Cardinalidad</b>: Uno a muchos (1:*)<br/>"
      "· <b>Dirección del filtro cruzado</b>: Única<br/>"
      "· <b>Activar esta relación</b>: marcada (salvo la excepción de abajo)<br/>Pulsa <b>Aceptar</b>."),
     ("Repetir", "Hazlo para cada fila de la tabla siguiente. Son 31."),
@@ -1124,36 +1175,59 @@ for b in box("La única relación inactiva",
              "dos columnas a la vez. Se activa puntualmente con "
              "<font face='Mono'>USERELATIONSHIP</font> si alguna medida lo necesita.", "tip"):
     A(b)
+for b in box("Verificación obligatoria",
+             "Abre <b>Administrar relaciones</b> y cuenta: deben ser <b>exactamente 31</b>, "
+             "con <b>una sola Inactiva</b> (fecha_envio_key) y las demás Activas. Si aparecen "
+             "relaciones «territory_id» (dim_cliente→dim_territorio, dim_vendedor→dim_territorio) "
+             "o cualquier relación duplicada con una tabla «Oro …», selecciónalas y pulsa "
+             "<b>Eliminar</b>. Si quedan más de 31, repite la revisión.", "warn"):
+    A(b)
 for b in box("Atajo si vas con prisa",
              "Puedes arrastrar la columna clave desde la dimensión hasta la columna del hecho "
              "directamente en el diagrama: Power BI crea la relación 1:* automáticamente. "
              "Después revisa en <b>Administrar relaciones</b> que la cardinalidad y la dirección "
-             "sean las correctas.", "tip"):
+             "sean las correctas y que la de fecha de envío quede inactiva.", "tip"):
     A(b)
 h2("5.10 Crear la tabla _Medidas")
 for b in pasos([
-    ("Crear la tabla", "Pestaña <b>Inicio</b> → <b>Especificar datos</b> (en algunas versiones "
-     "«Introducir datos»). Se abre una ventana para escribir una tabla."),
-    ("Nombrarla", "En el campo <b>Nombre</b> escribe <font face='Mono'>_Medidas</font> y pulsa "
-     "<b>Cargar</b>. Queda una tabla vacía con una columna llamada «Columna1»."),
-    ("Ocultar la columna", "En el panel Datos, clic derecho sobre «Columna1» → <b>Ocultar</b>. "
-     "La tabla queda como un contenedor limpio de medidas."),
+    ("Crear la tabla", "Pestaña <b>Inicio</b> → <b>Especificar datos</b> (icono con cuadrícula y "
+     "lápiz; en algunas versiones «Introducir datos»). Se abre una tablita vacía."),
+    ("Escribir la celda", "Escribe <b>1</b> en la primera celda (columna "
+     "<font face='Mono'>Columna1</font>)."),
+    ("Nombrarla", "Nombre de la columna → <font face='Mono'>Dummy</font>; nombre de la tabla → "
+     "<font face='Mono'>_Medidas</font> (guion bajo delante, M mayúscula). Pulsa <b>Cargar</b>."),
+    ("Ocultar la columna", "En el panel <b>Datos</b>, haz clic sobre la columna <b>Dummy</b> de "
+     "<font face='Mono'>_Medidas</font> → pestaña <b>Herramientas de columnas</b> → interruptor "
+     "<b>Está oculta</b> → <b>Sí</b>. (En otras versiones: clic derecho sobre Dummy → <b>Ocultar</b>.)"),
 ]):
     A(b)
-h2("5.11 Pegar las 24 medidas DAX")
+for b in box("Si acabaste con «_Medidas (2)» vacía",
+             "Al intentarlo varias veces, Power BI crea tablas repetidas «_Medidas (2)» … con "
+             "0 filas. En Transformar datos, borra las vacías (1 columna, 0 filas), conserva "
+             "una sola <font face='Mono'>_Medidas</font> y pulsa <b>Cerrar y aplicar</b>.", "warn"):
+    A(b)
+for b in box("La columna Dummy nunca se usa en un visual",
+             "Dummy existe solo para que la tabla _Medidas no esté vacía. Si la arrastras a un "
+             "gráfico, aparecerán filas espurias de «1/2/3…». Si te pasa, borra el visual "
+             "(Supr) y vuélvelo a crear.", "warn"):
+    A(b)
+h2("5.11 Pegar las medidas DAX")
 for b in pasos([
     ("Abrir el archivo", "Con el Bloc de notas abre "
      "<font face='Mono'>powerbi/03_medidas_DAX.dax</font>. Cada medida está numerada del 1 al 24 "
      "y trae entre paréntesis el formato que hay que darle."),
-    ("Seleccionar la tabla destino", "En el panel Datos haz clic sobre <b>_Medidas</b> "
-     "(así la medida nace ahí y no dentro de un hecho)."),
-    ("Nueva medida", "Pestaña <b>Inicio</b> → <b>Nueva medida</b>. Aparece la barra de fórmulas."),
-    ("Pegar y Enter", "Borra lo que haya, pega <b>una</b> medida completa (por ejemplo "
+    ("Seleccionar la tabla destino", "En el panel <b>Datos</b> haz clic sobre <b>_Medidas</b>. "
+     "Además, en la barra de fórmulas verás el desplegable <b>Tabla</b> (o «Tabla inicial»): "
+     "deja seleccionado <b>_Medidas</b> para que cada medida nazca ahí."),
+    ("Nueva medida", "Pestaña <b>Inicio</b> → <b>Nueva medida</b> (también <b>Modelado → Nueva "
+     "medida</b>). Aparece la barra de fórmulas con el texto <font face='Mono'>Medida =</font>."),
+    ("Pegar y Enter", "Borra todo, pega <b>una</b> medida completa (por ejemplo "
      "<font face='Mono'>Venta Neta = SUM ( fact_venta_detalle[venta_neta] )</font>) y pulsa "
-     "<b>Enter</b>. Si la fórmula es de varias líneas, pégala completa antes de Enter."),
-    ("Dar formato", "Con la medida seleccionada, en la pestaña <b>Herramientas de medidas</b> "
-     "elige <b>Formato</b>: «Número entero», «Decimal» o «Porcentaje», y los decimales que indica "
-     "el comentario. Para importes activa el separador de miles."),
+     "<b>Enter</b> o el <b>✓</b> de la izquierda. Si te equivocas, pulsa la <b>X roja</b>: "
+     "descarta sin guardar."),
+    ("Dar formato", "Con la medida seleccionada, en la pestaña <b>Herramientas de medición</b> "
+     "elige <b>Formato</b>: «Número entero», «Número decimal» o «Porcentaje», y los decimales "
+     "que indica el comentario. Para importes activa el separador de miles."),
     ("Repetir 24 veces", "Una medida por vez. No pegues todas juntas: Power BI las tomaría como "
      "una sola fórmula y daría error."),
 ]):
@@ -1177,6 +1251,10 @@ p("Además hay 4 medidas auxiliares al final del archivo "
   "(<font face='Mono'>Prob Recompra Media</font>, <font face='Mono'>Tasa Recompra Real</font>, "
   "<font face='Mono'>Lift Recompra</font>, <font face='Mono'>Cobertura Mediana Semanas</font>). "
   "Créalas igual: se usan en la página 6.")
+p("Al terminar, expande <font face='Mono'>_Medidas</font> en el panel Datos: deben verse las "
+  "medidas con su icono <b>fx</b> (24 + 4 auxiliares). Si Power BI dice «El nombre … ya se usa en "
+  "una medida de la tabla …», no crees una duplicada: reutiliza la que ya existe o bórrala con "
+  "clic derecho → <b>Eliminar</b> y vuelve a crearla.")
 h2("5.12 Las 3 columnas calculadas")
 p("Estas <b>no</b> son medidas: se crean con <b>Nueva columna</b> y viven dentro de su tabla. "
   "Están al final del archivo .dax, en la sección «COLUMNAS CALCULADAS».")
@@ -1188,99 +1266,162 @@ for b in tb(["Columna", "Se crea en la tabla", "Para qué sirve"],
     A(b)
 for b in pasos([
     ("Seleccionar la tabla", "En el panel Datos, clic sobre la tabla que indica la fila."),
-    ("Nueva columna", "Pestaña <b>Modelado</b> → <b>Nueva columna</b> (o Inicio → Nueva columna)."),
+    ("Nueva columna", "Pestaña <b>Modelado</b> → <b>Nueva columna</b> (o Inicio → Nueva columna). "
+     "<b>No uses «Nueva medida»</b>."),
     ("Pegar el bloque y Enter", "Copia la fórmula completa desde el archivo .dax."),
 ]):
     A(b)
+for b in box("Trampa frecuente: la barra «Medida =» donde debía ir «Columna =»",
+             "Si al pegar la fórmula de «Riesgo Inventario» u otra, arriba aparece "
+             "<font face='Mono'>Medida =</font> en lugar de <font face='Mono'>Columna =</font>, "
+             "pulsaste Nueva medida por error. La medida queda sin contexto de fila y muestra "
+             "error o BLANK. Pulsa la <b>X roja</b> para descartar, selecciona la tabla correcta "
+             "y repite con <b>Modelado → Nueva columna</b>.", "warn"):
+    A(b)
 h2("5.13 Ocultar las claves y ordenar el modelo")
 for b in pasos([
-    ("Ocultar las claves de los hechos", "En el panel Datos, dentro de cada tabla "
-     "<font face='Mono'>fact_…</font>, clic derecho sobre cada columna que termine en "
-     "<font face='Mono'>_key</font> → <b>Ocultar</b>. Son internas: nadie debe arrastrarlas a un "
-     "gráfico."),
+    ("Ocultar las claves de los hechos", "En el panel <b>Datos</b> abre cada tabla "
+     "<font face='Mono'>fact_…</font>, haz clic en la columna que termina en "
+     "<font face='Mono'>_key</font> y en la pestaña <b>Herramientas de columnas</b> cambia "
+     "<b>Está oculta</b> a <b>Sí</b>. (En otras versiones: clic derecho sobre la columna → "
+     "<b>Ocultar</b>.) Son internas: nadie debe arrastrarlas a un gráfico."),
+]):
+    A(b)
+for b in tb(["Tabla de hechos", "Columnas que terminan en _key (ocultarlas todas)"],
+            [["fact_venta_detalle", "venta_detalle_key · fecha_pedido_key · fecha_envio_key · producto_key · cliente_key · territorio_key · canal_key · oferta_key · vendedor_key · estado_pedido_key"],
+             ["fact_venta_pedido", "pedido_key · fecha_pedido_key · cliente_key · territorio_key · canal_key · vendedor_key · estado_pedido_key · moneda_key · envio_key"],
+             ["fact_meta_ventas", "meta_key · territorio_key · fecha_key"],
+             ["fact_cuota_vendedor", "todas las que terminen en _key (vendedor_key · fecha_key y su clave propia)"],
+             ["fact_inventario_snapshot", "todas las que terminen en _key (su clave propia · fecha_key · producto_key · ubicacion_key)"],
+             ["fact_motivo_pedido", "su clave propia y motivo_key"],
+             ["fact_pronostico", "pronostico_key · corrida_key · fecha_key"],
+             ["fact_segmento_producto", "segmento_key · corrida_key · producto_key · fecha_key"],
+             ["fact_score_cliente", "score_key · corrida_key · cliente_key · fecha_corte_key"]],
+            [4.6, 12.6]):
+    A(b)
+for b in box("Ocultar no rompe las medidas",
+             "Las medidas DAX siguen usando columnas ocultas sin problema; solo dejan de verse "
+             "para arrastrarlas a visuales.", "tip"):
+    A(b)
+for b in pasos([
     ("Ordenar los meses", "Selecciona <font face='Mono'>dim_fecha[nombre_mes]</font> → pestaña "
      "<b>Herramientas de columnas</b> → <b>Ordenar por columna</b> → <b>mes</b>. "
      "Si no, los meses salen en orden alfabético."),
-    ("Comprobar el diagrama", "Vista <b>Modelo</b>: las dimensiones deben estar arriba y los "
-     "hechos abajo, con líneas continuas salvo la de fecha de envío."),
+    ("Comprobar el modelo", "Vista <b>Modelo</b>: dimensiones arriba, hechos abajo, líneas "
+     "continuas salvo la de fecha de envío (punteada). En <b>Administrar relaciones</b>: "
+     "31 relaciones, una sola inactiva."),
 ]):
     A(b)
 
 h2("5.14 Página 1 · Resumen gerencial (decisiones D1 y D2)")
+p("Antes de empezar: en esta página usarás medidas que ya creaste (5.11). Recuerda el "
+  "<b>truco del ratón</b> (los iconos solo se identifican con el Tooltip) y la <b>regla del "
+  "espacio vacío</b> (clic en el lienzo antes de insertar cada visual).")
 for b in pasos([
     ("Renombrar la página", "Abajo, doble clic sobre la pestaña «Página 1» y escribe "
      "<b>1 · Resumen gerencial</b>."),
     ("Poner el título", "Pestaña <b>Insertar</b> → <b>Cuadro de texto</b>. Escribe "
-     "«Resumen gerencial · D1 y D2». Ponle tamaño 20 y negrita."),
-    ("Primera tarjeta", "En el panel <b>Visualizaciones</b> haz clic en el ícono "
-     "<b>Tarjeta</b> (un rectángulo con «123»). Aparece un visual vacío en el lienzo."),
-    ("Asignar el dato", "Con el visual seleccionado, arrastra desde el panel Datos la medida "
-     "<b>Venta Neta</b> hasta el campo <b>Campos</b> del visual. Debe mostrar "
-     "<b>109 846 381</b>."),
-    ("Repetir 4 tarjetas más", "Haz clic en un espacio vacío del lienzo antes de insertar cada "
-     "una (si no, Power BI modifica la anterior). Usa: <b>Margen %</b> (8,53 %), "
-     "<b>Pedidos</b> (31 465), <b>Clientes con Compra</b> (19 119) y "
-     "<b>Cumplimiento Meta %</b> (139,9 %)."),
-    ("Gráfico de áreas", "Inserta el visual <b>Gráfico de áreas</b>. Eje X: "
-     "<font face='Mono'>dim_fecha[mes_inicio]</font>. Eje Y: <b>Venta Neta</b>."),
-    ("Barras horizontales", "Visual <b>Gráfico de barras horizontales</b>. Eje Y: "
+     "«Resumen gerencial · D1 y D2». Selecciónalo: tamaño 20 y negrita."),
+    ("Primera tarjeta", "Clic en un espacio vacío del lienzo → panel <b>Compilar</b> → icono "
+     "<b>Tarjeta</b>: un rectángulo con «123» (tooltip: «Tarjeta»). Aparece un visual vacío."),
+    ("Asignar Venta Neta", "Con el visual seleccionado, panel <b>Datos</b> → expande "
+     "<font face='Mono'>_Medidas</font> → haz clic en la medida <b>Venta Neta</b> "
+     "(o arrástrala al campo <b>Campos</b> del visual). Debe mostrar <b>109 846 381</b>."),
+    ("Las otras 4 tarjetas", "Haz clic en un espacio vacío. Repite «clic en el icono Tarjeta → "
+     "clic en la medida» para: <b>Margen %</b> (8,53 %), <b>Pedidos</b> (31 465), "
+     "<b>Clientes con Compra</b> (19 119) y <b>Cumplimiento Meta %</b> (139,9 %). "
+     "<b>Atajo:</b> con una tarjeta seleccionada, Ctrl+C y Ctrl+V; en la copia quita la medida "
+     "con la X y elige la siguiente. Arrástralas formando una fila arriba."),
+    ("Gráfico de áreas", "Clic en espacio vacío → icono <b>Gráfico de áreas</b> (tooltip "
+     "«Gráfico de áreas»; montaña rellena). Eje X: <font face='Mono'>dim_fecha[mes_inicio]</font> "
+     "arrastrada al campo <b>Eje X</b>. Valores: <b>Venta Neta</b> arrastrada a <b>Valores</b> "
+     "(o Eje Y)."),
+    ("Barras horizontales (Top 10)", "Clic en espacio vacío → icono <b>Gráfico de barras "
+     "agrupadas</b> (tooltip «Gráfico de barras agrupadas»; varias barras horizontales azules. "
+     "En español: «barras» = horizontales, «columnas» = verticales). Eje Y: "
      "<font face='Mono'>dim_territorio[territory_name]</font>. Eje X: <b>Venta Neta</b>. "
-     "En el panel <b>Filtros</b>, sobre el campo territory_name, elige "
-     "<b>Tipo de filtro: N superior</b>, mostrar 10, por valor Venta Neta → <b>Aplicar filtro</b>."),
-    ("Anillo", "Visual <b>Gráfico de anillos</b>. Leyenda: "
-     "<font face='Mono'>dim_canal[canal_corto]</font>. Valores: <b>Venta Neta</b>. "
+     "Filtro Top 10: panel <b>Filtros</b> (embudo a la izquierda) → «Filtros de este objeto "
+     "visual» → <b>+ Agregar campo de datos</b> → territory_name → cambia <b>Tipo de filtro</b> "
+     "a <b>N superior</b> (Top N) → Mostrar <b>10</b> → <b>Por valor</b>: arrastra "
+     "<b>Venta Neta</b> → <b>Aplicar filtro</b>."),
+    ("Anillo", "Clic en espacio vacío → icono <b>Gráfico de anillos</b> (círculo con un hueco). "
+     "Leyenda: <font face='Mono'>dim_canal[canal_corto]</font>. Valores: <b>Venta Neta</b>. "
      "Debe verse Online 26,7 % y Revendedor 73,3 %."),
-    ("Columnas apiladas", "Eje: <font face='Mono'>dim_territorio[zona_comercial]</font>. "
-     "Valores: <b>Venta Neta</b> y <b>Margen Bruto</b>."),
-    ("Columnas por categoría", "Eje: <font face='Mono'>dim_producto[categoria]</font>. "
-     "Valor: <b>Venta Neta</b>."),
-    ("Segmentadores", "Inserta el visual <b>Segmentación de datos</b> tres veces, con "
-     "<font face='Mono'>dim_fecha[anio]</font>, "
-     "<font face='Mono'>dim_canal[canal_corto]</font> y "
-     "<font face='Mono'>dim_territorio[zona_comercial]</font>."),
-    ("Pie de página", "Insertar → Cuadro de texto: «Fuente: capa Oro · INF432_PF_G47»."),
+    ("Columnas apiladas", "Clic en espacio vacío → icono <b>Gráfico de columnas apiladas</b>. "
+     "Eje X: <font face='Mono'>dim_territorio[zona_comercial]</font>. Valores: <b>Venta Neta</b> "
+     "y <b>Margen Bruto</b> (arrastra las dos)."),
+    ("Columnas por categoría", "Clic en espacio vacío → icono <b>Gráfico de columnas "
+     "agrupadas</b> (barras verticales). Eje X: <font face='Mono'>dim_producto[categoria]</font>. "
+     "Valores: <b>Venta Neta</b>."),
+    ("Segmentadores", "Tres veces: clic en espacio vacío → icono <b>Segmentación de datos</b> "
+     "(tooltip «Segmentación de datos»; un embudo dentro de un rectángulo). "
+     "S1: <font face='Mono'>dim_fecha[anio]</font> · S2: <font face='Mono'>dim_canal[canal_corto]</font> · "
+     "S3: <font face='Mono'>dim_territorio[zona_comercial]</font>."),
+    ("Pie de página", "Insertar → Cuadro de texto: «Fuente: capa Oro · INF432_PF_G47», "
+     "abajo. Para mover o redimensionar cualquier visual, arrástralo por su interior o por las "
+     "esquinas del marco."),
 ]):
     A(b)
 for b in box("Comprobar la página 1",
              "Abre <font face='Mono'>powerbi/datos_paginas/p1_ventas_mes_canal_territorio.csv</font> "
              "con Excel y compara. La venta total debe ser <b>109 846 381</b> y el margen "
-             "<b>9 371 904</b>. Compara también con la imagen "
-             "<font face='Mono'>powerbi/paginas/pagina_1.png</font>.", "ok"):
+             "<b>9 371 904</b> (8,53 %). Compara también con la imagen "
+             "<font face='Mono'>powerbi/paginas/pagina_1.png</font>. Si un número no coincide, "
+             "revisa que no haya quedado algún segmentador filtrado (los segmentadores "
+             "seleccionados filtran toda la página).", "ok"):
     A(b)
 
 h2("5.15 Páginas 2 a 6")
-p("El procedimiento es idéntico: <b>+</b> junto a las pestañas de abajo para crear la página, "
-  "renombrarla, insertar el título, y luego cada visual con sus campos. La especificación completa "
-  "está en <font face='Mono'>powerbi/04_paginas.md</font>; aquí va el resumen de qué poner.")
+p("El procedimiento es idéntico para cada página: <b>+</b> junto a las pestañas de abajo crea la "
+  "página · doble clic para renombrarla → <b>Insertar → Cuadro de texto</b> con el título → los "
+  "visuales en el orden indicado. Recuerda en cada icono el <b>Tooltip</b> (pasa el ratón 1 "
+  "segundo) y la <b>regla del espacio vacío</b> antes de insertar. Para no repetir la maquetación "
+  "de las 5 tarjetas en las 6 páginas: crea las 5 tarjetas en la página 2 idénticas a la 1 con "
+  "Ctrl+C/Ctrl+V y cambia solo la medida.")
+p("Iconos que usarás (tooltip exacto en español): <b>Tarjeta</b> · <b>Gráfico de líneas</b> · "
+  "<b>Gráfico de áreas</b> · <b>Gráfico de barras agrupadas</b> (horizontales) · "
+  "<b>Gráfico de columnas agrupadas</b> (verticales) · <b>Gráfico de columnas apiladas</b> · "
+  "<b>Gráfico de anillos</b> · <b>Dispersión</b> · <b>Tabla</b> · <b>Matriz</b> · "
+  "<b>Segmentación de datos</b> · <b>Gráfico de embudo</b>.", )
 h3("Página 2 · Tiempo y producto (D4)")
-for b in tb(["Visual", "Campos que hay que arrastrar"],
-            [["5 tarjetas", "productos con venta · % del top 20 % · Margen % · Productos Quiebre Inminente (53) · exceso de stock (72)"],
-             ["Líneas", "Eje: dim_fecha[mes_inicio] · Leyenda: dim_producto[categoria] · Valor: Venta Neta"],
-             ["Barras horizontales", "vw_productos_metricas[product_name], N superior 10 por venta_neta_12m"],
-             ["Columnas", "Eje: dim_fecha[mes] (1 a 12) · Valor: Venta Neta"],
-             ["Tabla", "product_number, product_name, categoria, unidades_12m, venta_neta_12m, margen_pct, cobertura_semanas"],
-             ["Segmentadores", "categoría, subcategoría, año"]],
-            [4.0, 13.2]):
+for b in tb(["Visual (tooltip)", "Configuración"],
+            [["5 tarjetas (Tarjeta)", "PRODUCTOS CON VENTA (DISTINCTCOUNT de product_key vendidos) · % del top 20 % · Margen % · Productos Quiebre Inminente (53) · exceso de stock (72). Si no sabes qué campos usar, reproduce las tarjetas con las medidas auxiliares y columnas de segmentación disponibles."],
+             ["Líneas (Gráfico de líneas)", "Clic en espacio vacío → Eje X (campo Eje X): dim_fecha[mes_inicio] · Leyenda (campo Leyenda): dim_producto[categoria] · Valores (campo Valores): Venta Neta."],
+             ["Barras horizontales (Gráfico de barras agrupadas)", "Eje Y: vw_productos_metricas[product_name] · Eje X: venta_neta_12m (columna) · Filtro de este objeto visual: product_name con N superior 10 por suma de venta_neta_12m → Aplicar filtro."],
+             ["Pareto (Gráfico de columnas y líneas), opcional", "Eje X: product_name ordenado por venta_neta_12m descendente · Valores: % acumulado de venta (medida auxiliar o columna calculada en vw_productos_metricas)."],
+             ["Columnas (Gráfico de columnas agrupadas)", "Eje X: dim_fecha[mes] (1–12) · Valores: Venta Neta."],
+             ["Tabla (Tabla)", "product_number · product_name · categoria · unidades_12m · venta_neta_12m · margen_pct · cobertura_semanas (vw_productos_metricas)."],
+             ["Segmentadores (Segmentación de datos)", "dim_producto[categoria] · dim_producto[subcategoria] · dim_fecha[anio]."]],
+            [4.6, 12.6]):
     A(b)
 h3("Página 3 · Clientes y geografía (D3)")
-for b in tb(["Visual", "Campos"],
-            [["5 tarjetas", "clientes · valor medio · recencia mediana % recurrentes · países"],
-             ["Barras horizontales", "vw_clientes_rfm[pais] × suma de monto"],
-             ["Dispersión", "X: recencia_dias · Y: monto · Detalle: account_number"],
-             ["Columnas", "decil de valor × suma de monto"],
-             ["Columnas", "tipo_cliente × conteo de clientes"],
-             ["Segmentadores", "país, territorio, tipo de cliente"]],
-            [4.0, 13.2]):
+for b in tb(["Visual (tooltip)", "Configuración"],
+            [["5 tarjetas (Tarjeta)", "clientes (19 119) · valor medio · recencia mediana · % recurrentes · países · (medidas auxiliares o DISTINCTCOUNT/AVERAGE sobre vw_clientes_rfm)"],
+             ["Barras horizontales (Gráfico de barras agrupadas)", "Eje Y: vw_clientes_rfm[pais] · Eje X: suma de monto."],
+             ["Dispersión (Dispersión)", "Eje X: recencia_dias · Eje Y: monto · Detalle: account_number (cada punto = un cliente)."],
+             ["Columnas (Gráfico de columnas agrupadas)", "Eje X: decil de valor (columna en vw_clientes_rfm o grupo de monto por intervalo) · Valores: suma de monto."],
+             ["Columnas (Gráfico de columnas agrupadas)", "Eje X: tipo_cliente · Valores: conteo de clientes."],
+             ["Segmentadores (Segmentación de datos)", "vw_clientes_rfm[pais] · dim_territorio[zona_comercial] (o territory_name) · vw_clientes_rfm[tipo_cliente]."]],
+            [4.6, 12.6]):
     A(b)
 h3("Página 4 · Pronóstico (D1) — la página que más pesa")
-for b in tb(["Visual", "Campos"],
-            [["5 tarjetas", "semanas de la serie (155) · MAPE Prueba % del elegido (8,21 %) · Pronostico 8 Semanas (3 846 107) · Pronostico Piso 95 (3 477 571) · Pronostico Techo 95 (4 236 082)"],
-             ["Líneas", "Eje: fact_pronostico[semana_inicio] · Leyenda: modelo · Valores: yhat, yhat_lo95, yhat_hi95"],
-             ["Líneas (real)", "vw_serie_semanal_online[semana_inicio] × venta_neta, para superponer la historia"],
-             ["Barras horizontales", "modelo × MAPE Prueba %, con filtro de visual tipo = PRUEBA"],
-             ["Tabla", "modelo · MAPE Prueba % · Cobertura Intervalo 95 %"],
-             ["Tarjeta destacada", "Reserva Reposicion USD (389 976)"]],
-            [4.0, 13.2]):
+for b in pasos([
+    ("Crear la página", "<b>+</b> junto a las pestañas → doble clic → nombre: <b>4 · Pronóstico</b>."),
+    ("Título", "Insertar → Cuadro de texto: «Pronóstico de ventas · D1». 20 pt negrita."),
+    ("Filtro de página obligatorio", "Panel <b>Filtros</b> → «Filtros de esta página» → añade "
+     "<font face='Mono'>fact_pronostico[corrida_key]</font> → tipo <b>Básico</b> → marca la "
+     "corrida elegida (<font face='Mono'>PROPHET_v1_G47</font> o la corrida vigente de tu "
+     "<font face='Mono'>dim_corrida_modelo</font>). Así el gráfico de cada modelo no se mezcla."),
+]):
+    A(b)
+for b in tb(["Visual (tooltip)", "Configuración"],
+            [["5 tarjetas (Tarjeta)", "semanas de la serie (155) · MAPE Prueba % del elegido (8,21 %) · Pronostico 8 Semanas (3 846 107) · Pronostico Piso 95 (3 477 571) · Pronostico Techo 95 (4 236 082)"],
+             ["Líneas (Gráfico de líneas)", "Eje X: fact_pronostico[semana_inicio] · Leyenda: modelo · Valores: yhat, yhat_lo95, yhat_hi95 (las tres series en el mismo visual)."],
+             ["Líneas historia (Gráfico de líneas)", "Eje X: vw_serie_semanal_online[semana_inicio] · Valores: venta_neta — superpone la venta real a las curvas de pronóstico."],
+             ["Barras (Gráfico de barras agrupadas)", "Eje Y: modelo · Eje X: MAPE Prueba % · Filtro de este objeto visual: tipo = PRUEBA"],
+             ["Tabla (Tabla)", "modelo · MAPE Prueba % · Cobertura Intervalo 95 % (esta última por modelo, usando Cobertura Intervalo 95 % con la corrida correspondiente)"],
+             ["Tarjeta destacada (Tarjeta, tamaño mayor)", "Reserva Reposicion USD (389 976) — visual aparte con fondo de color"]],
+            [4.6, 12.6]):
     A(b)
 for b in box("Cómo dibujar la banda del intervalo",
              "Power BI no tiene un visual de banda nativo. Dos opciones válidas: "
@@ -1291,37 +1432,42 @@ for b in box("Cómo dibujar la banda del intervalo",
              "se entiende igual de bien.", "tip"):
     A(b)
 h3("Página 5 · Cumplimiento del plan comercial (D2)")
-for b in tb(["Visual", "Campos"],
-            [["5 tarjetas", "Meta Ingresos (35 750 000) · venta real · Cumplimiento Meta % (139,9 %) · Territorios Bajo Meta · Presupuesto Marketing"],
-             ["Líneas", "vw_cumplimiento_meta[anio_mes] × meta_ingresos y venta_real"],
-             ["Barras horizontales", "territory_name × cumplimiento, con formato condicional rojo si es menor a 100 %"],
-             ["Columnas agrupadas", "zona_comercial × meta y real"],
-             ["Tabla", "territory_name, anio_mes, meta_ingresos, venta_real, cumplimiento, Semaforo Meta"],
-             ["Segmentadores", "zona comercial, territorio, año-mes"]],
-            [4.0, 13.2]):
+for b in tb(["Visual (tooltip)", "Configuración"],
+            [["5 tarjetas (Tarjeta)", "Meta Ingresos (35 750 000) · venta real · Cumplimiento Meta % (139,9 %) · Territorios Bajo Meta · Presupuesto Marketing"],
+             ["Líneas (Gráfico de líneas)", "Eje X: vw_cumplimiento_meta[anio_mes] · Valores: meta_ingresos y venta_real (dos series)."],
+             ["Barras horizontales (Gráfico de barras agrupadas)", "Eje Y: territory_name · Eje X: cumplimiento · Filtro N superior desactivado; formato condicional rojo por debajo del 100 % (ver nota)"],
+             ["Columnas agrupadas (Gráfico de columnas agrupadas)", "Eje X: zona_comercial · Valores: meta_ingresos y venta_real (dos series)"],
+             ["Tabla (Tabla)", "territory_name · anio_mes · meta_ingresos · venta_real · cumplimiento · Semaforo Meta"],
+             ["Segmentadores (Segmentación de datos)", "zona_comercial · territory_name · anio_mes"]],
+            [4.6, 12.6]):
     A(b)
 for b in box("Cómo poner el semáforo en rojo",
-             "Selecciona la tabla → panel Visualizaciones → pestaña <b>Formato</b> (el pincel) → "
+             "Selecciona la tabla → panel <b>Compilar</b> → pestaña <b>Formato</b> (la brocha) → "
              "<b>Elementos de celda</b> → activa <b>Color de fondo</b> o <b>Color de fuente</b> → "
              "pulsa <b>fx</b> → en «Estilo de formato» elige <b>Reglas</b> → «Si el valor es menor "
              "que 1 entonces rojo». Así se ve de un golpe qué territorio no llega.", "tip"):
     A(b)
 h3("Página 6 · Segmentos y recompra (D3 y D4)")
-for b in tb(["Visual", "Campos"],
-            [["5 tarjetas", "4 segmentos · 207 productos · 5 909 clientes con score · lift del 1er decil (3,14) · captura del top 30 % (64,3 %)"],
-             ["Columnas y línea", "Eje: fact_segmento_producto[etiqueta_segmento] · Columna: venta_neta_12m · Línea: margen_pct"],
-             ["Columnas", "decil de probabilidad × Tasa Recompra Real, con Lift Recompra"],
-             ["Barras horizontales", "etiqueta_segmento × Cobertura Mediana Semanas"],
-             ["Histograma", "fact_score_cliente[prob_recompra] agrupado en intervalos de 0,05"],
-             ["Tabla de trabajo", "account_number, prob_recompra, Tramo Campaña, recencia_dias, monto"],
-             ["Segmentadores", "dim_corrida_modelo[codigo_corrida], segmento, tramo de campaña"]],
-            [4.0, 13.2]):
+for b in tb(["Visual (tooltip)", "Configuración"],
+            [["5 tarjetas (Tarjeta)", "4 segmentos · 207 productos segmentados · 5 909 clientes con score · lift del 1er decil (3,14) · captura del top 30 % (64,3 %)"],
+             ["Columnas + línea (Gráfico de columnas y líneas)", "Eje X: fact_segmento_producto[etiqueta_segmento] · Columna (Eje Y de la columna): venta_neta_12m · Línea (Eje Y de la línea): margen_pct"],
+             ["Columnas (Gráfico de columnas agrupadas)", "Eje X: decil de probabilidad (grupo por intervalo de prob_recompra) · Valores: Tasa Recompra Real · Leyenda o título: Lift Recompra"],
+             ["Barras horizontales (Gráfico de barras agrupadas)", "Eje Y: etiqueta_segmento · Eje X: Cobertura Mediana Semanas"],
+             ["Histograma (Gráfico de columnas agrupadas)", "fact_score_cliente[prob_recompra] en intervalos de 0,05 (ver nota) · Valores: recuento de clientes"],
+             ["Tabla de trabajo (Tabla)", "account_number · prob_recompra · Tramo Campaña · recencia_dias · monto · (ordena por prob_recompra de mayor a menor)"],
+             ["Segmentadores (Segmentación de datos)", "dim_corrida_modelo[codigo_corrida] · fact_segmento_producto[etiqueta_segmento] · fact_score_cliente[Tramo Campaña]"]],
+            [4.6, 12.6]):
     A(b)
 for b in box("Cómo hacer el histograma",
              "Clic derecho sobre <font face='Mono'>prob_recompra</font> en el panel Datos → "
              "<b>Nuevo grupo</b> → Tipo de grupo: <b>Intervalo</b> (Bin) → Tamaño del intervalo: "
              "<b>0,05</b> → Aceptar. Se crea una columna nueva; arrástrala al eje de un gráfico "
              "de columnas y pon el conteo de clientes como valor.", "tip"):
+    A(b)
+for b in box("Sincronizar segmentadores entre páginas",
+             "Si repites el mismo segmentador en varias páginas (por ejemplo año), usa "
+             "<b>Ver → Sincronización de segmentaciones</b>: marca las páginas en las que debe "
+             "actuar. Evita tener que filtrar página por página en la defensa.", "tip"):
     A(b)
 
 h2("5.16 Comprobar las cifras de las 6 páginas")
@@ -1333,6 +1479,14 @@ for b in tb(["Página", "Archivo de comprobación", "Cifra que debe coincidir"],
              ["5", "datos_paginas/p5_cumplimiento.csv", "meta 35 750 000 · cumplimiento 139,9 %"],
              ["6", "datos_paginas/p6_segmentos.csv y p6_scores.csv", "4 segmentos · 207 productos · 5 909 scores"]],
             [1.3, 8.5, 7.4]):
+    A(b)
+for b in box("Además, el modelo final debe cumplir",
+             "<b>Administrar relaciones → exactamente 31 relaciones, una sola inactiva</b> "
+             "(fecha_envio_key) · las medidas viven todas en <font face='Mono'>_Medidas</font> "
+             "con icono fx · ninguna columna <font face='Mono'>_key</font> de los hechos queda "
+             "visible · <font face='Mono'>dim_fecha</font> marcada como tabla de fechas · "
+             "<font face='Mono'>nombre_mes</font> ordenado por <font face='Mono'>mes</font>.",
+             "ok"):
     A(b)
 h2("5.17 Guardar el .pbix y exportar el PDF")
 for b in pasos([
@@ -1353,6 +1507,9 @@ for b in pasos([
 h2("5.18 Cómo demostrar en la defensa que solo se usa Oro")
 for b in pasos([
     ("Abrir Power Query", "Inicio → <b>Transformar datos</b>."),
+    ("Comprobar que solo quedan 26 consultas + 2 parámetros", "Panel Consultas: deben verse las "
+     "26 (dim_*, fact_*, vw_*) y <font face='Mono'>ServidorDW</font> y <font face='Mono'>BaseDW</font>. "
+     "Ninguna consulta empieza con «Oro »."),
     ("Abrir el Editor avanzado de cualquier consulta", "Por ejemplo dim_fecha o fact_venta_detalle."),
     ("Señalar la línea", "Se ve <font face='Mono'>Sql.Database(ServidorDW, BaseDW)</font> y "
      "después <font face='Mono'>{[Schema=\"Oro\", Item=\"…\"]}[Data]</font>. "
