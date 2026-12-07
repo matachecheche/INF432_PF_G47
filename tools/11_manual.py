@@ -1383,9 +1383,9 @@ p("Iconos que usarás (tooltip exacto): <b>Tarjeta</b> · <b>Gráfico de líneas
   "(horizontales) · <b>Gráfico de anillos</b> · <b>Dispersión</b> (puntos) · <b>Tabla</b> · "
   "<b>Segmentación de datos</b>.")
 h3("Antes de las páginas 2, 3, 4 y 6: crear 11 medidas nuevas (5.11)")
-p("Estas medidas no estaban en el archivo .dax: créalas igual que las demás (5.11), en la tabla "
-  "<font face='Mono'>_Medidas</font>. Se usan en las páginas indicadas y quedan ahí para el "
-  "informe de defensa.")
+p("Estas medidas están al final de <font face='Mono'>powerbi/03_medidas_DAX.dax</font>, "
+  "sección «MEDIDAS NUEVAS · páginas 2, 3, 4 y 6» (medidas 25 a 35): créalas igual que "
+  "las demás (5.11), en la tabla <font face='Mono'>_Medidas</font>.")
 for b in tb(["Medida nueva", "Fórmula DAX", "Página"],
             [["Productos con Venta", "Productos con Venta = DISTINCTCOUNT ( fact_venta_detalle[producto_key] )", "2"],
              ["Top 20 %", "Top 20 % = VAR Top20 = TOPN ( 20, ADDCOLUMNS ( VALUES ( fact_venta_detalle[producto_key] ), \"v\", CALCULATE ( [Venta Neta] ) ), [v], DESC ) RETURN DIVIDE ( SUMX ( Top20, [v] ), [Venta Neta] )", "2"],

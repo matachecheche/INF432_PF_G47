@@ -168,6 +168,61 @@ Lift Recompra = DIVIDE ( [Tasa Recompra Real], CALCULATE ( [Tasa Recompra Real],
 Cobertura Mediana Semanas = MEDIAN ( fact_segmento_producto[cobertura_semanas] )
 
 // ============================================================================
+// MEDIDAS NUEVAS · páginas 2, 3, 4 y 6 · creadas para el informe final
+// Mismo procedimiento (Inicio -> Nueva medida), viven en la tabla "_Medidas".
+// ============================================================================
+
+// 25 (entero) · productos distintos con venta en el filtro actual (página 2)
+Productos con Venta = DISTINCTCOUNT ( fact_venta_detalle[producto_key] )
+
+// 26 (porcentaje, 1 decimal) · participación en ventas de los 20 productos más vendidos (página 2)
+Top 20 % =
+VAR Top20 =
+    TOPN (
+        20,
+        ADDCOLUMNS ( VALUES ( fact_venta_detalle[producto_key] ), "v", CALCULATE ( [Venta Neta] ) ),
+        [v], DESC
+    )
+RETURN DIVIDE ( SUMX ( Top20, [v] ), [Venta Neta] )
+
+// 27 (entero) · productos con más de 26 semanas de cobertura de stock (página 2)
+Exceso de Stock =
+CALCULATE (
+    DISTINCTCOUNT ( fact_segmento_producto[producto_key] ),
+    fact_segmento_producto[cobertura_semanas] > 26
+)
+
+// 28 (entero) · clientes RFM distintos (página 3)
+Clientes = DISTINCTCOUNT ( vw_clientes_rfm[cliente_key] )
+
+// 29 (USD, 0 decimales) · ticket medio por cliente RFM (página 3)
+Valor Medio = AVERAGE ( vw_clientes_rfm[monto] )
+
+// 30 (entero) · mediana de días desde la última compra (página 3)
+Recencia Mediana = MEDIAN ( vw_clientes_rfm[recencia_dias] )
+
+// 31 (porcentaje, 1 decimal) · proporción de clientes con 2 o más pedidos (página 3)
+% Recurrentes =
+VAR R =
+    CALCULATE (
+        COUNTROWS ( vw_clientes_rfm ),
+        vw_clientes_rfm[frecuencia] >= 2
+    )
+RETURN DIVIDE ( R, COUNTROWS ( vw_clientes_rfm ) )
+
+// 32 (entero) · países distintos en la base de clientes (página 3)
+Países = DISTINCTCOUNT ( vw_clientes_rfm[pais] )
+
+// 33 (entero) · semanas con datos en la serie Online (página 4)
+Semanas Serie = DISTINCTCOUNT ( vw_serie_semanal_online[semana_inicio] )
+
+// 34 (entero) · productos con score de segmentación (página 6)
+Productos Segmentados = DISTINCTCOUNT ( fact_segmento_producto[producto_key] )
+
+// 35 (entero) · clientes con score de recompra (página 6)
+Clientes con Score = COUNTROWS ( fact_score_cliente )
+
+// ============================================================================
 // COLUMNAS CALCULADAS (no medidas) · crear con Nueva columna
 // ============================================================================
 

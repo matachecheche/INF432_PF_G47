@@ -32,7 +32,9 @@ Lienzo: 16:9 (1280×720 px) · título arriba a la izquierda · fila de 5 tarjet
 - [ ] 24 medidas + 4 auxiliares en `_Medidas` (icono fx).
 - [ ] Claves `*_key` de los hechos ocultas; `dim_fecha[nombre_mes]` ordenado por `mes`.
 
-## Medidas nuevas que hay que crear (en `_Medidas`, igual que §5.11)
+## Medidas nuevas (ya están en `powerbi/03_medidas_DAX.dax`, medidas 25–35)
+
+Créalas en `_Medidas` igual que las demás (§5.11). También están aquí para consulta:
 
 | Medida | DAX | Pág. |
 |---|---|---|
