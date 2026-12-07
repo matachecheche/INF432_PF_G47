@@ -85,7 +85,7 @@ Pestaña: `2 · Tiempo y producto` · Título: «Tiempo y producto · D4»
 6. **Tabla**: `product_number` · `product_name` · `categoria` · `unidades_12m` · `venta_neta_12m` · `margen_pct` · `cobertura_semanas`.
 7. **Segmentación de datos** ×3: `dim_producto[categoria]` · `dim_producto[subcategoria]` · `dim_fecha[anio]`.
 
-**Verificar contra:** `datos_paginas/p2_productos.csv` → Bikes 42 750 976 · 53 en quiebre.
+**Verificar contra:** `datos_paginas/p2_productos.csv` → Bikes 42 302 676 · 53 en quiebre.
 
 ## Página 3 · Clientes y geografía  → D3
 

@@ -1433,7 +1433,7 @@ for b in pasos([
     A(b)
 for b in box("Comprobar la página 2",
              "<font face='Mono'>powerbi/datos_paginas/p2_productos.csv</font>: Bikes "
-             "<b>42 750 976</b> · productos en quiebre <b>53</b>. Compara con "
+             "<b>42 302 676</b> · productos en quiebre <b>53</b>. Compara con "
              "<font face='Mono'>powerbi/paginas/pagina_2.png</font>.", "ok"):
     A(b)
 
@@ -1591,7 +1591,7 @@ for b in box("Sincronizar segmentadores entre páginas",
 h2("5.16 Comprobar las cifras de las 6 páginas")
 for b in tb(["Página", "Archivo de comprobación", "Cifra que debe coincidir"],
             [["1", "datos_paginas/p1_ventas_mes_canal_territorio.csv", "Venta 109 846 381 · margen 8,53 %"],
-             ["2", "datos_paginas/p2_productos.csv", "Bikes 42 750 976 · 53 en quiebre"],
+             ["2", "datos_paginas/p2_productos.csv", "Bikes 42 302 676 · 53 en quiebre"],
              ["3", "datos_paginas/p3_clientes_rfm.csv", "19 119 clientes con compra"],
              ["4", "datos_paginas/p4_pronosticos.csv", "Prophet 8,21 % · 3 846 107 a 8 semanas"],
              ["5", "datos_paginas/p5_cumplimiento.csv", "meta 35 750 000 · cumplimiento 139,9 %"],
