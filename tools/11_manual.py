@@ -1371,98 +1371,216 @@ for b in box("Comprobar la página 1",
              "seleccionados filtran toda la página).", "ok"):
     A(b)
 
-h2("5.15 Páginas 2 a 6")
-p("El procedimiento es idéntico para cada página: <b>+</b> junto a las pestañas de abajo crea la "
-  "página · doble clic para renombrarla → <b>Insertar → Cuadro de texto</b> con el título → los "
-  "visuales en el orden indicado. Recuerda en cada icono el <b>Tooltip</b> (pasa el ratón 1 "
-  "segundo) y la <b>regla del espacio vacío</b> antes de insertar. Para no repetir la maquetación "
-  "de las 5 tarjetas en las 6 páginas: crea las 5 tarjetas en la página 2 idénticas a la 1 con "
-  "Ctrl+C/Ctrl+V y cambia solo la medida.")
-p("Iconos que usarás (tooltip exacto en español): <b>Tarjeta</b> · <b>Gráfico de líneas</b> · "
-  "<b>Gráfico de áreas</b> · <b>Gráfico de barras agrupadas</b> (horizontales) · "
-  "<b>Gráfico de columnas agrupadas</b> (verticales) · <b>Gráfico de columnas apiladas</b> · "
-  "<b>Gráfico de anillos</b> · <b>Dispersión</b> · <b>Tabla</b> · <b>Matriz</b> · "
-  "<b>Segmentación de datos</b> · <b>Gráfico de embudo</b>.", )
+h2("5.15 Páginas 2 a 6 — paso a paso")
+p("Cada página se construye exactamente como la 1: pulsa <b>+</b> junto a las pestañas de abajo "
+  "para crear la página · doble clic para renombrarla · <b>Insertar → Cuadro de texto</b> para el "
+  "título · después los visuales, uno por uno, siempre con clic en un <b>espacio vacío</b> del "
+  "lienzo antes de cada icono y usando el <b>Tooltip</b> (pasar el ratón 1 segundo) para "
+  "identificarlos. Con Ctrl+C/Ctrl+V duplicas un visual configurado y solo cambias el campo.")
+p("Iconos que usarás (tooltip exacto): <b>Tarjeta</b> · <b>Gráfico de líneas</b> · "
+  "<b>Gráfico de columnas y líneas</b> (combinado) · <b>Gráfico de columnas agrupadas</b> "
+  "(verticales) · <b>Gráfico de columnas apiladas</b> · <b>Gráfico de barras agrupadas</b> "
+  "(horizontales) · <b>Gráfico de anillos</b> · <b>Dispersión</b> (puntos) · <b>Tabla</b> · "
+  "<b>Segmentación de datos</b>.")
+h3("Antes de las páginas 2, 3, 4 y 6: crear 11 medidas nuevas (5.11)")
+p("Estas medidas no estaban en el archivo .dax: créalas igual que las demás (5.11), en la tabla "
+  "<font face='Mono'>_Medidas</font>. Se usan en las páginas indicadas y quedan ahí para el "
+  "informe de defensa.")
+for b in tb(["Medida nueva", "Fórmula DAX", "Página"],
+            [["Productos con Venta", "Productos con Venta = DISTINCTCOUNT ( fact_venta_detalle[producto_key] )", "2"],
+             ["Top 20 %", "Top 20 % = VAR Top20 = TOPN ( 20, ADDCOLUMNS ( VALUES ( fact_venta_detalle[producto_key] ), \"v\", CALCULATE ( [Venta Neta] ) ), [v], DESC ) RETURN DIVIDE ( SUMX ( Top20, [v] ), [Venta Neta] )", "2"],
+             ["Exceso de Stock", "Exceso de Stock = CALCULATE ( DISTINCTCOUNT ( fact_segmento_producto[producto_key] ), fact_segmento_producto[cobertura_semanas] > 26 )", "2"],
+             ["Clientes", "Clientes = DISTINCTCOUNT ( vw_clientes_rfm[cliente_key] )", "3"],
+             ["Valor Medio", "Valor Medio = AVERAGE ( vw_clientes_rfm[monto] )", "3"],
+             ["Recencia Mediana", "Recencia Mediana = MEDIAN ( vw_clientes_rfm[recencia_dias] )", "3"],
+             ["% Recurrentes", "% Recurrentes = VAR R = CALCULATE ( COUNTROWS ( vw_clientes_rfm ), vw_clientes_rfm[frecuencia] >= 2 ) RETURN DIVIDE ( R, COUNTROWS ( vw_clientes_rfm ) )", "3"],
+             ["Países", "Países = DISTINCTCOUNT ( vw_clientes_rfm[pais] )", "3"],
+             ["Semanas Serie", "Semanas Serie = DISTINCTCOUNT ( vw_serie_semanal_online[semana_inicio] )", "4"],
+             ["Productos Segmentados", "Productos Segmentados = DISTINCTCOUNT ( fact_segmento_producto[producto_key] )", "6"],
+             ["Clientes con Score", "Clientes con Score = COUNTROWS ( fact_score_cliente )", "6"]],
+            [3.6, 11.4, 1.4], mono_cols=(1,)):
+    A(b)
+
 h3("Página 2 · Tiempo y producto (D4)")
-for b in tb(["Visual (tooltip)", "Configuración"],
-            [["5 tarjetas (Tarjeta)", "PRODUCTOS CON VENTA (DISTINCTCOUNT de product_key vendidos) · % del top 20 % · Margen % · Productos Quiebre Inminente (53) · exceso de stock (72). Si no sabes qué campos usar, reproduce las tarjetas con las medidas auxiliares y columnas de segmentación disponibles."],
-             ["Líneas (Gráfico de líneas)", "Clic en espacio vacío → Eje X (campo Eje X): dim_fecha[mes_inicio] · Leyenda (campo Leyenda): dim_producto[categoria] · Valores (campo Valores): Venta Neta."],
-             ["Barras horizontales (Gráfico de barras agrupadas)", "Eje Y: vw_productos_metricas[product_name] · Eje X: venta_neta_12m (columna) · Filtro de este objeto visual: product_name con N superior 10 por suma de venta_neta_12m → Aplicar filtro."],
-             ["Pareto (Gráfico de columnas y líneas), opcional", "Eje X: product_name ordenado por venta_neta_12m descendente · Valores: % acumulado de venta (medida auxiliar o columna calculada en vw_productos_metricas)."],
-             ["Columnas (Gráfico de columnas agrupadas)", "Eje X: dim_fecha[mes] (1–12) · Valores: Venta Neta."],
-             ["Tabla (Tabla)", "product_number · product_name · categoria · unidades_12m · venta_neta_12m · margen_pct · cobertura_semanas (vw_productos_metricas)."],
-             ["Segmentadores (Segmentación de datos)", "dim_producto[categoria] · dim_producto[subcategoria] · dim_fecha[anio]."]],
-            [4.6, 12.6]):
-    A(b)
-h3("Página 3 · Clientes y geografía (D3)")
-for b in tb(["Visual (tooltip)", "Configuración"],
-            [["5 tarjetas (Tarjeta)", "clientes (19 119) · valor medio · recencia mediana · % recurrentes · países · (medidas auxiliares o DISTINCTCOUNT/AVERAGE sobre vw_clientes_rfm)"],
-             ["Barras horizontales (Gráfico de barras agrupadas)", "Eje Y: vw_clientes_rfm[pais] · Eje X: suma de monto."],
-             ["Dispersión (Dispersión)", "Eje X: recencia_dias · Eje Y: monto · Detalle: account_number (cada punto = un cliente)."],
-             ["Columnas (Gráfico de columnas agrupadas)", "Eje X: decil de valor (columna en vw_clientes_rfm o grupo de monto por intervalo) · Valores: suma de monto."],
-             ["Columnas (Gráfico de columnas agrupadas)", "Eje X: tipo_cliente · Valores: conteo de clientes."],
-             ["Segmentadores (Segmentación de datos)", "vw_clientes_rfm[pais] · dim_territorio[zona_comercial] (o territory_name) · vw_clientes_rfm[tipo_cliente]."]],
-            [4.6, 12.6]):
-    A(b)
-h3("Página 4 · Pronóstico (D1) — la página que más pesa")
 for b in pasos([
-    ("Crear la página", "<b>+</b> junto a las pestañas → doble clic → nombre: <b>4 · Pronóstico</b>."),
-    ("Título", "Insertar → Cuadro de texto: «Pronóstico de ventas · D1». 20 pt negrita."),
-    ("Filtro de página obligatorio", "Panel <b>Filtros</b> → «Filtros de esta página» → añade "
-     "<font face='Mono'>fact_pronostico[corrida_key]</font> → tipo <b>Básico</b> → marca la "
-     "corrida elegida (<font face='Mono'>PROPHET_v1_G47</font> o la corrida vigente de tu "
-     "<font face='Mono'>dim_corrida_modelo</font>). Así el gráfico de cada modelo no se mezcla."),
+    ("Crear la página", "Pulsa el botón <b>+</b> junto a las pestañas de abajo → doble clic en "
+     "la pestaña nueva → escribe <b>2 · Tiempo y producto</b>."),
+    ("Título", "<b>Insertar → Cuadro de texto</b> → «Tiempo y producto · D4». Selecciónalo: "
+     "tamaño 20 y negrita."),
+    ("Las 5 tarjetas", "Clic en un espacio vacío → icono <b>Tarjeta</b> → <b>_Medidas</b> → "
+     "clic en la medida (repite 5 veces; o haz Ctrl+C/Ctrl+V sobre la primera y cambia la "
+     "medida con la X): <b>Productos con Venta</b> · <b>Top 20 %</b> · <b>Margen %</b> · "
+     "<b>Productos Quiebre Inminente</b> (53) · <b>Exceso de Stock</b> (72)."),
+    ("Líneas por mes y categoría", "Clic en espacio vacío → icono <b>Gráfico de líneas</b> "
+     "(tooltip «Gráfico de líneas»; zigzag). <b>Eje X</b>: arrastra <font face='Mono'>dim_fecha[mes_inicio]</font>. "
+     "<b>Leyenda</b>: <font face='Mono'>dim_producto[categoria]</font>. <b>Valores</b>: <b>Venta Neta</b>."),
+    ("Top 10 productos", "Clic en espacio vacío → icono <b>Gráfico de barras agrupadas</b> "
+     "(barras horizontales). <b>Eje Y</b>: <font face='Mono'>vw_productos_metricas[product_name]</font>. "
+     "<b>Eje X</b>: <font face='Mono'>venta_neta_12m</font>. Panel <b>Filtros</b> → «Filtros de "
+     "este objeto visual» → <b>+ Agregar campo de datos</b> → product_name → <b>Tipo de filtro</b>: "
+     "<b>N superior</b> → <b>Mostrar</b> 10 → <b>Por valor</b>: suma de <font face='Mono'>venta_neta_12m</font> → <b>Aplicar filtro</b>."),
+    ("Columnas por mes (estacionalidad)", "Clic en espacio vacío → icono <b>Gráfico de columnas "
+     "agrupadas</b>. <b>Eje X</b>: <font face='Mono'>dim_fecha[mes]</font> (1 a 12). <b>Valores</b>: <b>Venta Neta</b>."),
+    ("Tabla de detalle", "Clic en espacio vacío → icono <b>Tabla</b> (tooltip «Tabla»; cuadrícula "
+     "de líneas). Arrastra en este orden: <font face='Mono'>product_number</font> · "
+     "<font face='Mono'>product_name</font> · <font face='Mono'>categoria</font> · "
+     "<font face='Mono'>unidades_12m</font> · <font face='Mono'>venta_neta_12m</font> · "
+     "<font face='Mono'>margen_pct</font> · <font face='Mono'>cobertura_semanas</font>."),
+    ("Segmentadores", "Clic en espacio vacío → icono <b>Segmentación de datos</b>, tres veces: "
+     "<font face='Mono'>dim_producto[categoria]</font> · <font face='Mono'>dim_producto[subcategoria]</font> · "
+     "<font face='Mono'>dim_fecha[anio]</font>."),
 ]):
     A(b)
-for b in tb(["Visual (tooltip)", "Configuración"],
-            [["5 tarjetas (Tarjeta)", "semanas de la serie (155) · MAPE Prueba % del elegido (8,21 %) · Pronostico 8 Semanas (3 846 107) · Pronostico Piso 95 (3 477 571) · Pronostico Techo 95 (4 236 082)"],
-             ["Líneas (Gráfico de líneas)", "Eje X: fact_pronostico[semana_inicio] · Leyenda: modelo · Valores: yhat, yhat_lo95, yhat_hi95 (las tres series en el mismo visual)."],
-             ["Líneas historia (Gráfico de líneas)", "Eje X: vw_serie_semanal_online[semana_inicio] · Valores: venta_neta — superpone la venta real a las curvas de pronóstico."],
-             ["Barras (Gráfico de barras agrupadas)", "Eje Y: modelo · Eje X: MAPE Prueba % · Filtro de este objeto visual: tipo = PRUEBA"],
-             ["Tabla (Tabla)", "modelo · MAPE Prueba % · Cobertura Intervalo 95 % (esta última por modelo, usando Cobertura Intervalo 95 % con la corrida correspondiente)"],
-             ["Tarjeta destacada (Tarjeta, tamaño mayor)", "Reserva Reposicion USD (389 976) — visual aparte con fondo de color"]],
-            [4.6, 12.6]):
+for b in box("Comprobar la página 2",
+             "<font face='Mono'>powerbi/datos_paginas/p2_productos.csv</font>: Bikes "
+             "<b>42 750 976</b> · productos en quiebre <b>53</b>. Compara con "
+             "<font face='Mono'>powerbi/paginas/pagina_2.png</font>.", "ok"):
     A(b)
-for b in box("Cómo dibujar la banda del intervalo",
-             "Power BI no tiene un visual de banda nativo. Dos opciones válidas: "
-             "<b>(a)</b> un gráfico de líneas con las tres series yhat, yhat_lo95 y yhat_hi95, "
-             "donde las dos del intervalo se ponen en línea punteada y color claro; o "
-             "<b>(b)</b> un <b>gráfico de áreas apiladas</b> con la serie piso y la diferencia "
-             "techo−piso, dando a la primera relleno transparente. La opción (a) es más rápida y "
-             "se entiende igual de bien.", "tip"):
+
+h3("Página 3 · Clientes y geografía (D3)")
+for b in pasos([
+    ("Crear la página", "Botón <b>+</b> junto a las pestañas → doble clic → <b>3 · Clientes y "
+     "geografía</b>."),
+    ("Título", "<b>Insertar → Cuadro de texto</b> → «Clientes y geografía · D3» · 20 pt negrita."),
+    ("Las 5 tarjetas", "Clic en espacio vacío → icono <b>Tarjeta</b> → <b>_Medidas</b> → "
+     "clic en la medida, 5 veces: <b>Clientes</b> (19 119) · <b>Valor Medio</b> · "
+     "<b>Recencia Mediana</b> · <b>% Recurrentes</b> · <b>Países</b>."),
+    ("Clientes por país", "Clic en espacio vacío → icono <b>Gráfico de barras agrupadas</b>. "
+     "<b>Eje Y</b>: <font face='Mono'>vw_clientes_rfm[pais]</font>. <b>Eje X</b>: "
+     "<font face='Mono'>monto</font> (suma)."),
+    ("Dispersión recencia × monto", "Clic en espacio vacío → icono <b>Dispersión</b> "
+     "(tooltip «Dispersión»; puntos sueltos). <b>Eje X</b>: <font face='Mono'>recencia_dias</font>. "
+     "<b>Eje Y</b>: <font face='Mono'>monto</font>. <b>Detalle</b>: <font face='Mono'>account_number</font>."),
+    ("Columnas por decil de valor", "Clic en espacio vacío → icono <b>Gráfico de columnas "
+     "agrupadas</b>. <b>Eje X</b>: crea un grupo sobre <font face='Mono'>monto</font>: clic derecho "
+     "en monto del panel Datos → <b>Nuevo grupo</b> → Tipo: <b>Intervalo</b> → Tamaño del intervalo: "
+     "<b>250 000</b> → Aceptar y usa el grupo creado como Eje. <b>Valores</b>: suma de <font face='Mono'>monto</font>."),
+    ("Columnas por tipo de cliente", "Clic en espacio vacío → icono <b>Gráfico de columnas "
+     "agrupadas</b>. <b>Eje X</b>: <font face='Mono'>vw_clientes_rfm[tipo_cliente]</font>. "
+     "<b>Valores</b>: recuento de clientes (usa <b>Clientes</b> o «Recuento de account_number»)."),
+    ("Segmentadores", "Icono <b>Segmentación de datos</b>, tres veces: "
+     "<font face='Mono'>vw_clientes_rfm[pais]</font> · <font face='Mono'>dim_territorio[zona_comercial]</font> · "
+     "<font face='Mono'>vw_clientes_rfm[tipo_cliente]</font>."),
+]):
     A(b)
+for b in box("Comprobar la página 3",
+             "<font face='Mono'>powerbi/datos_paginas/p3_clientes_rfm.csv</font>: "
+             "<b>19 119</b> clientes con compra. Compara con "
+             "<font face='Mono'>powerbi/paginas/pagina_3.png</font>.", "ok"):
+    A(b)
+
+h3("Página 4 · Pronóstico (D1) — la página que más pesa")
+for b in pasos([
+    ("Crear la página", "Botón <b>+</b> junto a las pestañas → doble clic → <b>4 · Pronóstico</b>."),
+    ("Título", "<b>Insertar → Cuadro de texto</b> → «Pronóstico de ventas · D1» · 20 pt negrita."),
+    ("Filtro de página obligatorio", "Panel <b>Filtros</b> → «Filtros de esta página» → "
+     "<b>+ Agregar campo de datos</b> → <font face='Mono'>fact_pronostico[corrida_key]</font> → "
+     "tipo <b>Básico</b> → marca la corrida elegida (<font face='Mono'>PROPHET_v1_G47</font> o la "
+     "vigente en <font face='Mono'>dim_corrida_modelo</font>). Así las gráficas no mezclan modelos."),
+    ("Las 5 tarjetas", "Clic en espacio vacío → icono <b>Tarjeta</b> → medida, 5 veces: "
+     "<b>Semanas Serie</b> (155) · <b>MAPE Prueba %</b> (8,21 %) · <b>Pronostico 8 Semanas</b> "
+     "(3 846 107) · <b>Pronostico Piso 95</b> (3 477 571) · <b>Pronostico Techo 95</b> (4 236 082)."),
+    ("Líneas de pronóstico y banda", "Clic en espacio vacío → icono <b>Gráfico de líneas</b>. "
+     "<b>Eje X</b>: <font face='Mono'>fact_pronostico[semana_inicio]</font>. <b>Leyenda</b>: "
+     "<font face='Mono'>modelo</font>. <b>Valores</b>: <font face='Mono'>yhat</font> · "
+     "<font face='Mono'>yhat_lo95</font> · <font face='Mono'>yhat_hi95</font> (las tres). "
+     "Sugerencia: en las dos del intervalo, activa línea punteada y color claro (Formato → "
+     "Elementos de celda / Series de líneas)."),
+    ("Líneas de historia real", "Clic en espacio vacío → icono <b>Gráfico de líneas</b>, ahora: "
+     "<b>Eje X</b>: <font face='Mono'>vw_serie_semanal_online[semana_inicio]</font>. <b>Valores</b>: "
+     "<font face='Mono'>venta_neta</font>. Es la venta real semanal; se entiende junto al anterior."),
+    ("Comparación de modelos", "Clic en espacio vacío → icono <b>Gráfico de barras agrupadas</b>. "
+     "<b>Eje Y</b>: <font face='Mono'>modelo</font>. <b>Eje X</b>: <b>MAPE Prueba %</b>. Panel "
+     "<b>Filtros</b> → «Filtros de este objeto visual» → <font face='Mono'>tipo</font> → "
+     "<b>Básico</b> → marca solo <b>PRUEBA</b>."),
+    ("Tabla resumen", "Clic en espacio vacío → icono <b>Tabla</b>. <font face='Mono'>modelo</font> · "
+     "<b>MAPE Prueba %</b> · <b>Cobertura Intervalo 95 %</b>."),
+    ("Tarjeta destacada de reserva", "Clic en espacio vacío → icono <b>Tarjeta</b>, más grande "
+     "(arrástrala por las esquinas): <b>Reserva Reposicion USD</b> (389 976). Fondo de color "
+     "(Formato → Fondo) para destacarla."),
+]):
+    A(b)
+for b in box("Comprobar la página 4",
+             "<font face='Mono'>powerbi/datos_paginas/p4_pronosticos.csv</font>: Prophet "
+             "<b>8,21 %</b> · pronóstico 8 semanas <b>3 846 107</b>. Compara con "
+             "<font face='Mono'>powerbi/paginas/pagina_4.png</font>.", "ok"):
+    A(b)
+
 h3("Página 5 · Cumplimiento del plan comercial (D2)")
-for b in tb(["Visual (tooltip)", "Configuración"],
-            [["5 tarjetas (Tarjeta)", "Meta Ingresos (35 750 000) · venta real · Cumplimiento Meta % (139,9 %) · Territorios Bajo Meta · Presupuesto Marketing"],
-             ["Líneas (Gráfico de líneas)", "Eje X: vw_cumplimiento_meta[anio_mes] · Valores: meta_ingresos y venta_real (dos series)."],
-             ["Barras horizontales (Gráfico de barras agrupadas)", "Eje Y: territory_name · Eje X: cumplimiento · Filtro N superior desactivado; formato condicional rojo por debajo del 100 % (ver nota)"],
-             ["Columnas agrupadas (Gráfico de columnas agrupadas)", "Eje X: zona_comercial · Valores: meta_ingresos y venta_real (dos series)"],
-             ["Tabla (Tabla)", "territory_name · anio_mes · meta_ingresos · venta_real · cumplimiento · Semaforo Meta"],
-             ["Segmentadores (Segmentación de datos)", "zona_comercial · territory_name · anio_mes"]],
-            [4.6, 12.6]):
+for b in pasos([
+    ("Crear la página", "Botón <b>+</b> junto a las pestañas → doble clic → <b>5 · Cumplimiento "
+     "de meta</b>."),
+    ("Título", "<b>Insertar → Cuadro de texto</b> → «Cumplimiento del plan comercial · D2» · "
+     "20 pt negrita."),
+    ("Las 5 tarjetas", "Clic en espacio vacío → icono <b>Tarjeta</b> → medida, 5 veces: "
+     "<b>Meta Ingresos</b> (35 750 000) · <b>Venta Neta</b> · <b>Cumplimiento Meta %</b> "
+     "(139,9 %) · <b>Territorios Bajo Meta</b> · <b>Presupuesto Marketing</b>."),
+    ("Líneas meta vs real", "Clic en espacio vacío → icono <b>Gráfico de líneas</b>. "
+     "<b>Eje X</b>: <font face='Mono'>vw_cumplimiento_meta[anio_mes]</font>. <b>Valores</b>: "
+     "<font face='Mono'>venta_real</font> y <font face='Mono'>meta_ingresos</font>."),
+    ("Barras por territorio", "Clic en espacio vacío → icono <b>Gráfico de barras agrupadas</b>. "
+     "<b>Eje Y</b>: <font face='Mono'>territory_name</font>. <b>Eje X</b>: <font face='Mono'>cumplimiento</font>. "
+     "Formato condicional rojo si baja de 1: Formato (brocha) → <b>Elementos de celda</b> → "
+     "<b>Color de fuente</b> → <b>fx</b> → <b>Reglas</b> → «Si valor < 1, rojo»."),
+    ("Columnas por zona comercial", "Clic en espacio vacío → icono <b>Gráfico de columnas "
+     "agrupadas</b>. <b>Eje X</b>: <font face='Mono'>zona_comercial</font>. <b>Valores</b>: "
+     "<font face='Mono'>venta_real</font> y <font face='Mono'>meta_ingresos</font>."),
+    ("Tabla con semáforo", "Clic en espacio vacío → icono <b>Tabla</b>. Arrastra: "
+     "<font face='Mono'>territory_name</font> · <font face='Mono'>anio_mes</font> · "
+     "<font face='Mono'>meta_ingresos</font> · <font face='Mono'>venta_real</font> · "
+     "<font face='Mono'>cumplimiento</font> · <b>Semaforo Meta</b>."),
+    ("Segmentadores", "Icono <b>Segmentación de datos</b>, tres veces: "
+     "<font face='Mono'>zona_comercial</font> · <font face='Mono'>territory_name</font> · "
+     "<font face='Mono'>anio_mes</font>."),
+]):
     A(b)
-for b in box("Cómo poner el semáforo en rojo",
-             "Selecciona la tabla → panel <b>Compilar</b> → pestaña <b>Formato</b> (la brocha) → "
-             "<b>Elementos de celda</b> → activa <b>Color de fondo</b> o <b>Color de fuente</b> → "
-             "pulsa <b>fx</b> → en «Estilo de formato» elige <b>Reglas</b> → «Si el valor es menor "
-             "que 1 entonces rojo». Así se ve de un golpe qué territorio no llega.", "tip"):
+for b in box("Comprobar la página 5",
+             "<font face='Mono'>powerbi/datos_paginas/p5_cumplimiento.csv</font>: meta "
+             "<b>35 750 000</b> · cumplimiento <b>139,9 %</b>. Compara con "
+             "<font face='Mono'>powerbi/paginas/pagina_5.png</font>.", "ok"):
     A(b)
+
 h3("Página 6 · Segmentos y recompra (D3 y D4)")
-for b in tb(["Visual (tooltip)", "Configuración"],
-            [["5 tarjetas (Tarjeta)", "4 segmentos · 207 productos segmentados · 5 909 clientes con score · lift del 1er decil (3,14) · captura del top 30 % (64,3 %)"],
-             ["Columnas + línea (Gráfico de columnas y líneas)", "Eje X: fact_segmento_producto[etiqueta_segmento] · Columna (Eje Y de la columna): venta_neta_12m · Línea (Eje Y de la línea): margen_pct"],
-             ["Columnas (Gráfico de columnas agrupadas)", "Eje X: decil de probabilidad (grupo por intervalo de prob_recompra) · Valores: Tasa Recompra Real · Leyenda o título: Lift Recompra"],
-             ["Barras horizontales (Gráfico de barras agrupadas)", "Eje Y: etiqueta_segmento · Eje X: Cobertura Mediana Semanas"],
-             ["Histograma (Gráfico de columnas agrupadas)", "fact_score_cliente[prob_recompra] en intervalos de 0,05 (ver nota) · Valores: recuento de clientes"],
-             ["Tabla de trabajo (Tabla)", "account_number · prob_recompra · Tramo Campaña · recencia_dias · monto · (ordena por prob_recompra de mayor a menor)"],
-             ["Segmentadores (Segmentación de datos)", "dim_corrida_modelo[codigo_corrida] · fact_segmento_producto[etiqueta_segmento] · fact_score_cliente[Tramo Campaña]"]],
-            [4.6, 12.6]):
+for b in pasos([
+    ("Crear la página", "Botón <b>+</b> junto a las pestañas → doble clic → <b>6 · Segmentos "
+     "y recompra</b>."),
+    ("Título", "<b>Insertar → Cuadro de texto</b> → «Segmentos y recompra · D3 y D4» · 20 pt negrita."),
+    ("Las 5 tarjetas", "Clic en espacio vacío → icono <b>Tarjeta</b> → medida, 5 veces: "
+     "<b>Productos Segmentados</b> (207) · <b>Clientes con Score</b> (5 909) · <b>Lift Recompra</b> · "
+     "<b>Prob Recompra Media</b> · una <b>Tarjeta de varias filas</b> o <b>Cuadro de texto</b> con "
+     "la cifra del informe para el 1er decil (lift 3,14 · captura 64,3 %). Los 4 segmentos se ven "
+     "igual en el gráfico siguiente."),
+    ("Columnas + línea por segmento", "Clic en espacio vacío → icono <b>Gráfico de columnas y "
+     "líneas</b> (tooltip combinado; columnas con una línea encima). <b>Eje X</b>: "
+     "<font face='Mono'>fact_segmento_producto[etiqueta_segmento]</font>. <b>Columna (eje Y "
+     "izquierdo)</b>: <font face='Mono'>venta_neta_12m</font> (suma). <b>Línea (eje Y derecho)</b>: "
+     "<font face='Mono'>margen_pct</font> (promedio)."),
+    ("Columnas por decil de probabilidad", "Clic en espacio vacío → icono <b>Gráfico de columnas "
+     "agrupadas</b>. <b>Eje X</b>: crea un grupo sobre <font face='Mono'>prob_recompra</font> del "
+     "panel Datos → clic derecho → <b>Nuevo grupo</b> → <b>Intervalo</b> → tamaño <b>0,1</b>. "
+     "<b>Valores</b>: <b>Tasa Recompra Real</b>."),
+    ("Cobertura por segmento", "Clic en espacio vacío → icono <b>Gráfico de barras agrupadas</b>. "
+     "<b>Eje Y</b>: <font face='Mono'>etiqueta_segmento</font>. <b>Eje X</b>: <b>Cobertura Mediana "
+     "Semanas</b>."),
+    ("Histograma de probabilidad", "Clic en espacio vacío → icono <b>Gráfico de columnas "
+     "agrupadas</b>. <b>Eje X</b>: grupo <font face='Mono'>prob_recompra</font> con intervalo "
+     "<b>0,05</b> (clic derecho → <b>Nuevo grupo</b> → Intervalo → 0,05). <b>Valores</b>: recuento "
+     "de clientes."),
+    ("Tabla de trabajo de campaña", "Clic en espacio vacío → icono <b>Tabla</b>. Arrastra: "
+     "<font face='Mono'>account_number</font> · <font face='Mono'>prob_recompra</font> · "
+     "<b>Tramo Campaña</b> · <font face='Mono'>recencia_dias</font> · <font face='Mono'>monto</font>. "
+     "Ordena por prob_recompra de mayor a menor (clic en el encabezado de la columna prob_recompra → "
+     "<b>Ordenar descendente</b>)."),
+    ("Segmentadores", "Icono <b>Segmentación de datos</b>, tres veces: "
+     "<font face='Mono'>dim_corrida_modelo[codigo_corrida]</font> · "
+     "<font face='Mono'>fact_segmento_producto[etiqueta_segmento]</font> · "
+     "<font face='Mono'>fact_score_cliente[Tramo Campaña]</font>."),
+]):
     A(b)
-for b in box("Cómo hacer el histograma",
-             "Clic derecho sobre <font face='Mono'>prob_recompra</font> en el panel Datos → "
-             "<b>Nuevo grupo</b> → Tipo de grupo: <b>Intervalo</b> (Bin) → Tamaño del intervalo: "
-             "<b>0,05</b> → Aceptar. Se crea una columna nueva; arrástrala al eje de un gráfico "
-             "de columnas y pon el conteo de clientes como valor.", "tip"):
+for b in box("Comprobar la página 6",
+             "<font face='Mono'>powerbi/datos_paginas/p6_segmentos.csv</font> y "
+             "<font face='Mono'>p6_scores.csv</font>: 4 segmentos · 207 productos · 5 909 scores. "
+             "Compara con <font face='Mono'>powerbi/paginas/pagina_6.png</font>.", "ok"):
     A(b)
 for b in box("Sincronizar segmentadores entre páginas",
              "Si repites el mismo segmentador en varias páginas (por ejemplo año), usa "
